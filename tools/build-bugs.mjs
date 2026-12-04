@@ -29,6 +29,7 @@ const DIFF = { Easy: 'Beginner', Medium: 'Intermediate', Hard: 'Experienced' };
 const SEV = { P1: 'Critical', P2: 'Major', P3: 'Minor', P4: 'Cosmetic' };
 const trk = p => p.track || 'Frontend';
 const tl = t => TRACK_LABEL[t] || t + ' testing';
+const tlow = t => (t === 'API' || t === 'AI') ? tl(t) : tl(t).toLowerCase();
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const SEV_WHY = {
@@ -62,19 +63,44 @@ const FOOT = `<footer class="site">
   <p>© 2026 QuizzifyTech. Free daily tech quizzes for testers and developers.</p>
 </footer>`;
 
-function page(path, title, desc, body, ld) {
+// Google shows about 60 characters of a title and about 155 of a description, so keep both inside that.
+const TITLE_MAX = 60, DESC_MAX = 155;
+// First option that fits wins; a long bug title is used on its own so its meaning stays whole.
+const fitTitle = (...opts) => opts.find(o => o.length <= TITLE_MAX) || opts[opts.length - 1];
+const sentence = s => { s = String(s).trim(); return /[.!?…]$/.test(s) ? s : s + '.'; };
+const cut = (s, n) => s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[\s,;:–-]+$/, '') + '…';
+// Adds whole sentences while they fit, so the description never stops mid-word.
+// A part can be a list of choices, longest first: the first one that still fits is used.
+function fitDesc(...parts) {
+  let out = '';
+  for (const p of parts) {
+    for (const c of [].concat(p)) { const next = out ? out + ' ' + c : c; if (next.length <= DESC_MAX) { out = next; break; } }
+  }
+  return out || cut(String([].concat(parts[0])[0]), DESC_MAX);
+}
+
+function page(path, title, desc, body, ld, type = 'article') {
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} | QuizzifyTech</title>
+<title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}${path}">
-<meta property="og:title" content="${esc(title)} | QuizzifyTech">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="QuizzifyTech">
+<meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${path}">
 <meta property="og:image" content="${SITE}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QuizzifyTech: Can you spot the bug? A free daily quiz for QA testers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${SITE}og.png">
 ${FAV}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,7 +133,10 @@ TRACKS.forEach(t => { byTrack[t] = PUZZLES.filter(p => trk(p) === t); });
 PUZZLES.forEach(p => {
   const r = p.rep, t = trk(p), list = byTrack[t], i = list.indexOf(p);
   const related = [1, 2, 3].map(k => list[(i + k) % list.length]).filter(x => x !== p);
-  const desc = `${tl(t)} bug: ${r.title}. Expected ${r.expected}; actual ${r.actual}. Steps to reproduce, why it matters and a testing tip.`.slice(0, 300);
+  const title = fitTitle(`${r.title}: ${tlow(t)} bug | QuizzifyTech`, `${r.title} | QuizzifyTech`, `${r.title}: ${tlow(t)} bug`, r.title);
+  const desc = fitDesc(sentence(r.title),
+    [`Expected: ${sentence(r.expected)} Actual: ${sentence(r.actual)}`, `Actual result: ${sentence(r.actual)}`, `Expected result: ${sentence(r.expected)}`],
+    [`Steps to reproduce and ${/^[AEIOU]/.test(tlow(t)) ? "an" : "a"} ${tlow(t)} tip.`, 'Steps to reproduce and a testing tip.']);
   const body = `
 <p class="crumbs"><a href="/bugs/">Bug library</a> › <a href="/bugs/#${t.toLowerCase()}">${esc(tl(t))}</a></p>
 <article>
@@ -149,8 +178,14 @@ ${(GUIDES[p.id] || []).length ? `<section class="more">
 <ul class="buglist">${related.map(x => `<li><a href="/bugs/${x.id}.html">${esc(x.rep.title)}</a><span>${x.sev} · ${DIFF[x.diff]}</span></li>`).join('')}</ul>
 <p><a href="/bugs/">See all ${PUZZLES.length} bugs</a></p>
 </section>`;
-  const ld = { '@context': 'https://schema.org', '@type': 'TechArticle', headline: r.title, description: desc, url: SITE + 'bugs/' + p.id + '.html', about: tl(t), isPartOf: { '@type': 'WebSite', name: 'QuizzifyTech', url: SITE } };
-  fs.writeFileSync(`bugs/${p.id}.html`, page(`bugs/${p.id}.html`, r.title, desc, body, ld));
+  const url = SITE + 'bugs/' + p.id + '.html';
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'TechArticle', headline: r.title, description: desc, url, about: tl(t), isPartOf: { '@type': 'WebSite', name: 'QuizzifyTech', url: SITE } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Bug library', item: SITE + 'bugs/' },
+      { '@type': 'ListItem', position: 2, name: tl(t), item: SITE + 'bugs/#' + t.toLowerCase() },
+      { '@type': 'ListItem', position: 3, name: r.title, item: url } ] } ] };
+  fs.writeFileSync(`bugs/${p.id}.html`, page(`bugs/${p.id}.html`, title, desc, body, ld));
 });
 
 const idx = `
@@ -175,7 +210,7 @@ ${TRACKS.map(t => `
 ${['Easy', 'Medium', 'Hard'].map(d => { const l = byTrack[t].filter(p => p.diff === d); return l.length ? `<h3>${DIFF[d]}</h3>
 <ul class="buglist">${l.map(x => `<li><a href="/bugs/${x.id}.html">${esc(x.rep.title)}</a><span>${x.sev} · ${esc(x.area)}</span></li>`).join('')}</ul>` : ''; }).join('\n')}
 </section>`).join('\n')}`;
-fs.writeFileSync('bugs/index.html', page('bugs/', 'Bug library: ' + PUZZLES.length + ' software bugs explained', `${PUZZLES.length} real-world software bugs for testers, with steps to reproduce, expected vs actual results, severity and testing tips. Frontend, backend, API, database and AI testing.`, idx));
+fs.writeFileSync('bugs/index.html', page('bugs/', `Software bug examples: ${PUZZLES.length} bugs explained | QuizzifyTech`, `${PUZZLES.length} real software bug examples for testers, each with steps to reproduce, expected vs actual result, severity and a testing tip.`, idx, null, 'website'));
 
 writeSitemap(PUZZLES.map(p => p.id));
 console.log('Built', PUZZLES.length, 'bug pages, bugs/index.html and sitemap.xml');
