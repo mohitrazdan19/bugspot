@@ -606,6 +606,21 @@ body { overflow-x: clip; }
 .wc-go { width: 100%; border: 0; border-radius: 14px; padding: 15px; font: 700 17px var(--display); color: #fff; background: linear-gradient(135deg, #5b5bf7, #9b4dff); box-shadow: 0 10px 24px rgba(91, 91, 247, .35); cursor: pointer; }
 .wc-go:hover { filter: brightness(1.06); }
 .wc-foot { text-align: center; margin-top: 12px; font-size: 13px; color: var(--dim); }
+/* Level choice on the welcome card */
+.wc-q { margin: 0 0 10px; font: 800 17px var(--display); color: var(--ink); }
+.wc-lv { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; margin-top: 10px; padding: 13px 14px; border: 2px solid color-mix(in srgb, #5b5bf7 22%, transparent); border-radius: 16px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; transition: border-color .15s, transform .15s, box-shadow .15s; }
+.wc-lv:hover, .wc-lv:focus-visible { border-color: #7c5cff; box-shadow: 0 10px 22px -10px rgba(124, 92, 255, .55); transform: translateY(-1px); }
+.wc-lv > span:nth-child(2) { flex: 1; }
+.wc-lv b { display: block; font: 800 16px var(--display); }
+.wc-lv b + span { display: block; font-size: 13px; color: var(--dim); margin-top: 2px; }
+.wc-lvi { flex: none; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 21px; background: #e6f8ef; }
+.wc-lv[data-lv="x"] .wc-lvi { background: #ffe9dd; }
+.wc-arr { font-weight: 800; color: #7c5cff; }
+/* Beginner / Expert switch on the Today's Quiz card */
+.lvsw { display: inline-flex; gap: 4px; padding: 4px; margin: 4px 0 12px; border-radius: 999px; background: color-mix(in srgb, #7c5cff 10%, var(--surface)); }
+.lvsw button { border: 0; border-radius: 999px; padding: 7px 14px; font: 700 14px var(--display, inherit); color: var(--dim); background: transparent; cursor: pointer; }
+.lvsw button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px rgba(45, 35, 80, .14); }
+.lvsw button:focus-visible { outline: 2px solid #7c5cff; outline-offset: 2px; }
 @media (max-width: 380px) { .wc-top h2 { font-size: 26px; } }
 @media (prefers-reduced-motion: reduce) { .wc, .wc-card { transition: none; } }
 </style>
@@ -870,13 +885,18 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); }
         <p>8 real-world bugs every day, made for testers. Takes about 2 minutes.</p>
       </div>
       <div class="wc-body">
-        <ul class="wc-steps">
+        <ul id="wcSteps" class="wc-steps">
           <li><span class="wc-ic" aria-hidden="true">👆</span><div><b>Tap what's wrong</b><span>A fake app screen hides one bug.</span></div></li>
           <li><span class="wc-ic" aria-hidden="true">🐞</span><div><b>3 tries per bug</b><span>Fewer tries, more points. Max 800 a day.</span></div></li>
           <li><span class="wc-ic" aria-hidden="true">🔥</span><div><b>Build a streak</b><span>New set every day. Share your score.</span></div></li>
         </ul>
+        <div id="wcPick" class="wc-pick" role="group" aria-labelledby="wcQ" hidden>
+          <p id="wcQ" class="wc-q">Pick your level</p>
+          <button class="wc-lv" type="button" data-lv="b"><span class="wc-lvi" aria-hidden="true">🌱</span><span><b>Beginner</b><span>Easier bugs. Great if you are new to testing.</span></span><span class="wc-arr" aria-hidden="true">→</span></button>
+          <button class="wc-lv" type="button" data-lv="x"><span class="wc-lvi" aria-hidden="true">🔥</span><span><b>Expert</b><span>Tough logic, data, API and security bugs.</span></span><span class="wc-arr" aria-hidden="true">→</span></button>
+        </div>
         <button id="wcGo" class="wc-go" type="button">Start today's 8 bugs →</button>
-        <div class="wc-foot">Free · No sign-up</div>
+        <div id="wcFoot" class="wc-foot">Free · No sign-up</div>
       </div>
     </div>
   </div>
@@ -4334,19 +4354,23 @@ function shuffleIdx(a, r) {
 }
 // From NEW_ROTATION_FROM: each level walks through its puzzles in a shuffled order and only starts a new
 // shuffle once every puzzle has been used, so a puzzle does not come back until the rest of its level has been seen.
+const ROT_MEMO = {};
 function rotationOrder(idxs, e, k, salt) {
-  const N = idxs.length, perm = shuffleIdx(idxs, rng((e + 1) * 2654435761 + salt));
+  const N = idxs.length, memo = salt + '|' + k + '|' + N + '|' + e + '|' + idxs[0] + '|' + idxs[N - 1];
+  if (ROT_MEMO[memo]) return ROT_MEMO[memo];
+  const perm = shuffleIdx(idxs, rng((e + 1) * 2654435761 + salt));
   if (e > 0 && N >= 4 * k) {
-    // Keep the last puzzles of the previous round out of the first days of this one.
-    const tail = shuffleIdx(idxs, rng(e * 2654435761 + salt)).slice(-2 * k);
-    let j = 2 * k;
-    for (let i = 0; i < 2 * k; i++) {
+    // Keep the second half of the previous round out of the first half of this one, so a puzzle
+    // does not come back within a few days when a new round starts.
+    const m = Math.floor(N / 2), tail = rotationOrder(idxs, e - 1, k, salt).slice(-m);
+    let j = m;
+    for (let i = 0; i < m; i++) {
       if (!tail.includes(perm[i])) continue;
       while (tail.includes(perm[j])) j++;
       const t = perm[i]; perm[i] = perm[j]; perm[j] = t; j++;
     }
   }
-  return perm;
+  return (ROT_MEMO[memo] = perm);
 }
 function rotatePick(idxs, k, n, salt) {
   const N = idxs.length;
@@ -4374,7 +4398,26 @@ function legacySet(n, by) {
 // (shuffled) until every level has run through them, then the normal rotation carries on over all puzzles.
 // Add the `since` date of each new batch here.
 const FRESH_BATCHES = ['2026-11-25'];
-function freshSet(by, n) {
+// Today's Quiz levels. The player picks one (asked once, kept in this browser as bugspot.level) and gets
+// that level's 8 bugs, ordered easier to harder. Everyone on the same level gets the same 8 on a date.
+// mix: [puzzle difficulty, how many, rotation salt]. Without a level, dailySet gives the old mixed set.
+const MIXED = [['Easy', 3, 1], ['Medium', 3, 2], ['Hard', 2, 3]];
+const DAILY_LV = {
+  b: { name: 'Beginner', icon: '🌱', blurb: 'Easier bugs. Great if you are new to testing.', mix: [['Easy', 5, 1], ['Medium', 3, 2]] },
+  x: { name: 'Expert', icon: '🔥', blurb: 'Tough logic, data, API and security bugs.', mix: [['Medium', 3, 12], ['Hard', 5, 3]] },
+};
+let LV = '';
+try { LV = localStorage.getItem('bugspot.level') || ''; } catch (e) { /* ignore */ }
+if (!DAILY_LV[LV]) LV = '';
+const curLv = () => LV || 'b';
+function setLevel(v) {
+  if (!DAILY_LV[v]) return;
+  LV = v;
+  try { localStorage.setItem('bugspot.level', v); } catch (e) { /* ignore */ }
+}
+// Progress for each level is kept apart: '2026-12-10|x'. (Plain dates are days from before levels.)
+const dKey = (d, lv) => dayKey(d) + '|' + (lv || curLv());
+function freshSet(by, n, mix) {
   const F = FRESH_BATCHES.filter(f => Date.parse(f) / 86400000 <= n).sort().pop();
   if (!F) return null;
   const f = Date.parse(F) / 86400000, m = n - f;
@@ -4382,18 +4425,19 @@ function freshSet(by, n) {
     const a = by[d].filter(i => PUZZLES[i].since === F);
     return { a: shuffleIdx(a, rng((f + salt) * 2654435761)), k, days: Math.floor(a.length / k) };
   };
-  const L = [lv('Easy', 3, 1), lv('Medium', 3, 2), lv('Hard', 2, 3)];
+  const L = mix.map(([d, k, salt]) => lv(d, k, salt));
   if (m >= Math.min(...L.map(l => l.days))) return null;
   return [].concat(...L.map(l => l.a.slice(m * l.k, m * l.k + l.k)));
 }
-function dailySet(d) {
+function dailySet(d, lv) {
   const by = { Easy: [], Medium: [], Hard: [] };
   const n = dayNum(d);
   PUZZLES.forEach((p, i) => { if (by[p.diff] && (!p.since || n >= Date.parse(p.since) / 86400000)) by[p.diff].push(i); });
-  if (n < NEW_ROTATION_FROM) return legacySet(n, by);
-  const fresh = freshSet(by, n);
+  const mix = DAILY_LV[lv] ? DAILY_LV[lv].mix : MIXED;
+  if (!DAILY_LV[lv] && n < NEW_ROTATION_FROM) return legacySet(n, by);
+  const fresh = freshSet(by, n, mix);
   if (fresh) return fresh;
-  return [].concat(rotatePick(by.Easy, 3, n, 1), rotatePick(by.Medium, 3, n, 2), rotatePick(by.Hard, 2, n, 3));
+  return [].concat(...mix.map(([diff, k, salt]) => rotatePick(by[diff], k, n, salt)));
 }
 
 // ---------- saved progress ----------
@@ -4423,6 +4467,7 @@ try {
 if (!save.ps) {
   try {
     for (const key in save.days) {
+      if (key.indexOf('|') >= 0) continue;
       const [y, m, d] = key.split('-').map(Number), set = dailySet(new Date(y, m - 1, d)), r = save.days[key].r || {};
       for (const slot in r) {
         const p = PUZZLES[set[slot]];
@@ -4434,7 +4479,7 @@ if (!save.ps) {
 }
 
 function snapshot() {
-  const keys = Object.keys(save.days).sort().slice(-14);
+  const keys = Object.keys(save.days).sort().slice(-28);
   const days = {};
   keys.forEach(k => { days[k] = save.days[k]; });
   save.days = days;
@@ -4548,7 +4593,7 @@ function rerender() { if (S.view !== 'play') setView(S.view); }
 try { localStorage.removeItem('bugspot.join'); } catch (e) { /* ignore */ } // old team invite codes
 
 // ---------- state ----------
-const S = { view: 'daily', idx: 0, from: 'daily', slot: 0, dayKey: '', used: 0, hint: false, t0: 0, done: false, found: false, tickTimer: 0 };
+const S = { view: 'daily', idx: 0, from: 'daily', slot: 0, dayKey: '', lv: '', used: 0, hint: false, t0: 0, done: false, found: false, tickTimer: 0 };
 
 function say(t) { $('live').textContent = t; }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -4589,7 +4634,7 @@ function renderDaily() {
   S.from = 'daily';
   $('tabDaily').setAttribute('aria-selected', 'true');
   $('tabPractice').setAttribute('aria-selected', 'false');
-  const today = new Date(), key = dayKey(today), set = dailySet(today), day = getDay(key);
+  const today = new Date(), lv = curLv(), set = dailySet(today, lv), day = getDay(dKey(today, lv));
   const n = avail(), t = tally(day), next = nextSlot(day);
   const sq = set.map((idx, i) => {
     const r = day.r[i];
@@ -4620,13 +4665,20 @@ function renderDaily() {
       (r ? '<span class="n">#' + p2(i + 1) + '</span><span class="a">' + p.area : '<span class="a">Puzzle ' + p2(i + 1)) + '</span><span class="d">' + tl(trk(p)) + ' · ' + dl(p.diff) + '</span><span class="stt ' + stc + '">' + (r || locked ? status : 'Play ›') + '</span></button>';
   }).join('');
   $('view').innerHTML =
-    '<section class="card hero"><p class="eyebrow">Today’s Quiz · ' + dayLabel(today) + '</p>' +
+    '<section class="card hero"><p class="eyebrow">Today’s Quiz · ' + dayLabel(today) + '</p>' + levelSwitch(lv) +
     '<div class="slots" role="img" aria-label="' + t.found + ' of ' + n + ' found">' + sq + '</div>' + head + lede +
     '<div class="stack" style="margin-top:16px">' + primary + second + '</div>' +
     '<p class="meta" style="margin-top:14px">Next set in <b id="cd">' + nextBugIn() + '</b> · Streak <b>' + liveStreak() + '</b> ' + (liveStreak() === 1 ? 'day' : 'days') + '</p></section>' +
     '<div class="sumrow"><h2>Today’s bugs</h2><span class="meta"><b>' + t.done + '</b> / ' + n + ' played</span></div>' +
     '<div class="grid">' + tiles + '</div>' +
     (gated() ? '<p class="note callout" style="margin-top:12px">Guests play ' + FREE + ' bugs a day. Sign in free to play all ' + SLOTS + ' and unlock practice levels.</p>' : '');
+  $('view').querySelectorAll('.lvsw button').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.lv === curLv()) return;
+    setLevel(b.dataset.lv);
+    track('level_pick', { lv: b.dataset.lv, from: 'switch' });
+    renderDaily();
+    say(DAILY_LV[curLv()].name + ' level. ' + SLOTS + ' new bugs.');
+  }));
   const go = $('go'); if (go) go.addEventListener('click', () => startPlay(set[next], 'daily', next));
   const gs = $('goSign'); if (gs) gs.addEventListener('click', () => showSignIn('', 'hero'));
   const sh = $('shareBtn'); if (sh) sh.addEventListener('click', () => showShare());
@@ -4639,14 +4691,20 @@ function renderDaily() {
   S.tickTimer = setInterval(() => { const c = $('cd'); if (c) c.textContent = nextBugIn(); }, 30000);
 }
 
+// Beginner / Expert switch on the Today's Quiz card. Each level keeps its own progress for the day.
+function levelSwitch(lv) {
+  return '<div class="lvsw" role="radiogroup" aria-label="Quiz level">' + Object.keys(DAILY_LV).map(k =>
+    '<button type="button" role="radio" data-lv="' + k + '" aria-checked="' + (k === lv) + '">' + DAILY_LV[k].icon + ' ' + DAILY_LV[k].name + '</button>').join('') + '</div>';
+}
+
 // Short share links that quietly note where the link was shared: https://quizzifytech.com/wa opens the home page
 // and counts the visit as WhatsApp. The pages live in /wa, /li ... (made by tools/make-short-links.py).
 const SHORT = { whatsapp: 'wa', friends: 'f', linkedin: 'li', x: 'x', telegram: 'tg', reddit: 'r', facebook: 'fb', instagram: 'ig', share: 's' };
 const siteFor = src => CONFIG.SITE.replace(/\/?$/, '/') + (SHORT[src] || '');
 function shareText(src) {
-  const today = new Date(), day = getDay(dayKey(today)), set = dailySet(today), n = avail(), t = tally(day);
+  const today = new Date(), day = getDay(dKey(today)), set = dailySet(today, curLv()), n = avail(), t = tally(day);
   const sq = set.map((x, i) => { const r = day.r[i]; return r ? (r.f ? '🟩' : '🟥') : (i >= n ? '🔒' : '⬜'); }).join('');
-  return BRAND + ' · Today’s Quiz · ' + dayLabel(today) + '\n' + sq + '\n🏆 ' + t.pts + '/' + n * MAX_PTS + ' points · ' + t.found + ' of ' + n + ' bugs found' +
+  return BRAND + ' · Today’s Quiz (' + DAILY_LV[curLv()].name + ') · ' + dayLabel(today) + '\n' + sq + '\n🏆 ' + t.pts + '/' + n * MAX_PTS + ' points · ' + t.found + ' of ' + n + ' bugs found' +
     '\nCan you spot them? ' + siteFor(src || 'share');
 }
 
@@ -4662,14 +4720,14 @@ function copyText(text, btn) {
 
 // Result picture for sharing (1200 x 630, the size social sites preview best).
 function drawShareCard() {
-  const today = new Date(), day = getDay(dayKey(today)), set = dailySet(today), n = avail(), t = tally(day);
+  const today = new Date(), day = getDay(dKey(today)), set = dailySet(today, curLv()), n = avail(), t = tally(day);
   const c = document.createElement('canvas'); c.width = 1200; c.height = 630;
   const g = c.getContext('2d');
   const sans = '-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
   g.fillStyle = '#eceff6'; g.fillRect(0, 0, 1200, 630);
   g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(60, 60, 1080, 510, 36); g.fill();
   g.fillStyle = '#101729'; g.font = '800 54px ' + sans; g.textBaseline = 'alphabetic';
-  g.fillText(BRAND + ' · Today’s Quiz', 110, 150);
+  g.fillText(BRAND + ' · ' + DAILY_LV[curLv()].name, 110, 150);
   // little bug icon, top right of the card
   g.save(); g.translate(1020, 150); g.strokeStyle = '#d6283a'; g.lineWidth = 7; g.lineCap = 'round';
   [-1, 1].forEach(d => [-22, 0, 22].forEach(y => { g.beginPath(); g.moveTo(d * 26, y); g.lineTo(d * 52, y + (y ? y / 2 : 0) - 4); g.stroke(); }));
@@ -4734,17 +4792,17 @@ function shareTargets() {
 
 const PLATFORM = { LinkedIn: ['in', '#0a66c2'], X: ['X', '#111111'], WhatsApp: ['WA', '#1fa855'], Telegram: ['TG', '#229ed9'], Reddit: ['r/', '#ff4500'] };
 function scoreCard() {
-  const today = new Date(), day = getDay(dayKey(today)), set = dailySet(today), n = avail(), t = tally(day);
+  const today = new Date(), day = getDay(dKey(today)), set = dailySet(today, curLv()), n = avail(), t = tally(day);
   const sq = set.map((x, i) => { const r = day.r[i]; return '<i class="sl ' + (r ? (r.f ? 'g' : 'r') : 'l') + '">' + (i >= n && !r ? '🔒' : '') + '</i>'; }).join('');
   const max = n * MAX_PTS, verdict = t.pts >= max ? 'Flawless hunt!' : t.pts >= max * 0.75 ? 'Sharp eyes' : t.pts >= max * 0.4 ? 'Not bad' : 'Bugs everywhere';
   const streak = liveStreak();
-  return '<section class="card hero scard">' + (t.found ? '<div class="conf" aria-hidden="true">' + '<i></i>'.repeat(12) + '</div>' : '') + '<p class="eyebrow">Today’s Quiz · ' + dayLabel(today) + '</p>' +
+  return '<section class="card hero scard">' + (t.found ? '<div class="conf" aria-hidden="true">' + '<i></i>'.repeat(12) + '</div>' : '') + '<p class="eyebrow">Today’s Quiz · ' + DAILY_LV[curLv()].name + ' · ' + dayLabel(today) + '</p>' +
     '<div class="big">' + t.pts + '<small>/' + max + ' pts</small></div><div class="verdict">' + verdict + ' · ' + t.found + ' of ' + n + ' found</div>' +
     '<div class="sqs" aria-hidden="true">' + sq + '</div>' +
     (streak ? '<div class="hchips"><span class="hchip">🔥 <b>' + streak + '</b> day streak</span></div>' : '') + '</section>';
 }
 function showShare() {
-  track('share');
+  track('share', { lv: curLv() });
   const text = shareText();
   openSheet({
     sev: null, id: 'Today’s Quiz result', status: '', title: 'Share your result',
@@ -4831,12 +4889,12 @@ function renderPractice() {
 // ---------- play ----------
 function startPlay(idx, from, slot) {
   if (from === 'practice' && gated()) { showSignIn('', 'practice'); return; }
-  track('puzzle_start', { id: (PUZZLES[idx] || {}).id, mode: from });
+  track('puzzle_start', from === 'daily' ? { id: (PUZZLES[idx] || {}).id, mode: from, lv: curLv() } : { id: (PUZZLES[idx] || {}).id, mode: from });
   S.idx = idx; S.from = from; S.slot = slot | 0; S.used = 0; S.hint = false; S.done = false; S.found = false; S.t0 = performance.now();
   if (from === 'daily') {
     if (S.slot >= avail()) { showSignIn('', 'daily'); return; }
     // Keep tries and hint across a refresh so a puzzle cannot be retried that way.
-    S.dayKey = dayKey(new Date());
+    S.lv = curLv(); S.dayKey = dKey(new Date(), S.lv);
     const day = getDay(S.dayKey);
     if (day.p && day.p.slot === S.slot) { S.used = Math.min(2, day.p.used | 0); S.hint = !!day.p.hint; }
     else { day.p = { slot: S.slot, used: 0, hint: false }; persist(); }
@@ -4896,7 +4954,7 @@ function onTap(e) {
 // What the main button does after a bug is finished.
 function afterAction(from, idx, slot) {
   if (from === 'daily') {
-    const today = new Date(), set = dailySet(today), day = getDay(S.dayKey || dayKey(today)), next = nextSlot(day);
+    const today = new Date(), set = dailySet(today, curLv()), day = getDay(dKey(today)), next = nextSlot(day);
     if (next >= 0) return { label: 'Next bug', fn: () => startPlay(set[next], 'daily', next) };
     if (gated()) return { label: 'Sign in to unlock ' + (SLOTS - FREE) + ' more', fn: () => showSignIn('', 'after3') };
     return { label: 'Share result', fn: () => showShare() };
@@ -4911,7 +4969,7 @@ function finish(found) {
   const time = performance.now() - S.t0;
   const p = PUZZLES[S.idx];
   const tries = found ? S.used + 1 : 3;
-  track(found ? 'puzzle_found' : 'puzzle_fail', { id: p.id, mode: S.from, tries });
+  track(found ? 'puzzle_found' : 'puzzle_fail', S.from === 'daily' ? { id: p.id, mode: S.from, tries, lv: S.lv } : { id: p.id, mode: S.from, tries });
   document.querySelectorAll('#screen [data-bug]').forEach(el => el.classList.add('found'));
   let st = 0;
   if (found) { st = 4 - tries; if (S.hint) st = Math.max(1, st - 1); }
@@ -4923,9 +4981,10 @@ function finish(found) {
     if (found && !day.sk) {
       // The first bug found each day keeps the streak going.
       day.sk = 1;
-      const t = new Date(), y = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 1);
-      save.streak = save.last === key ? save.streak : (save.last === dayKey(y) ? save.streak + 1 : 1);
-      save.last = key;
+      // The streak counts dates, whichever level was played.
+      const t = new Date(), y = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 1), date = dayKey(t);
+      save.streak = save.last === date ? save.streak : (save.last === dayKey(y) ? save.streak + 1 : 1);
+      save.last = date;
     }
   }
   persist();
@@ -4952,10 +5011,10 @@ function showReport(idx, found, tries, time, from, slot) {
     '<div class="ea"><div><h3>Expected</h3><p>' + esc(r.expected) + '</p></div><div><h3>Actual</h3><p>' + esc(r.actual) + '</p></div></div>' +
     '<div class="tip"><b>Tester tip</b>' + esc(r.tip) + '</div>';
   const act = afterAction(from, idx, slot);
-  const dayDone = from === 'daily' && nextSlot(getDay(dayKey(new Date()))) < 0;
+  const dayDone = from === 'daily' && nextSlot(getDay(dKey(new Date()))) < 0;
   openSheet({
     sev: p.sev, id: 'BUG-' + (1000 + idx * 7),
-    status: (found ? 'Found in ' + tries + (tries === 1 ? ' try' : ' tries') + ' · ' + fmtT(time) : 'Not found this time') + (from === 'daily' ? ' · +' + pointsFor(found, tries, (getDay(dayKey(new Date())).r[slot] || {}).h) + ' points' : '') + ' · ' + tl(trk(p)),
+    status: (found ? 'Found in ' + tries + (tries === 1 ? ' try' : ' tries') + ' · ' + fmtT(time) : 'Not found this time') + (from === 'daily' ? ' · +' + pointsFor(found, tries, (getDay(dKey(new Date())).r[slot] || {}).h) + ' points' : '') + ' · ' + tl(trk(p)),
     ok: found, title: r.title, body,
     buttons: [{ label: act.label, primary: true, fn: act.fn }, { label: 'Close', fn: dayDone ? goHome : closeSheet }],
     onClose: dayDone ? goHome : null,
@@ -5023,9 +5082,18 @@ function loadPlayersToday() {
     if (wcCount >= 3) $('wcLive').textContent = wcCount + ' testers played today';
   }).catch(() => {});
 }
+// mode: true = "How to play" again; 'pick' = ask the level (first visit, or a returning player with no level yet).
+let wcPickMode = false;
 function showWelcome(again) {
   const w = $('welcome');
   loadPlayersToday();
+  wcPickMode = again === 'pick';
+  const returning = wcPickMode && !firstVisit;
+  $('wcPick').hidden = !wcPickMode;
+  $('wcGo').hidden = wcPickMode;
+  $('wcSteps').hidden = returning;
+  $('wcT').innerHTML = returning ? 'New: Beginner<br>or Expert? 🐞' : 'Can you spot<br>the bug? 🐞';
+  $('wcFoot').textContent = wcPickMode ? 'Free · No sign-up · Switch level any time' : 'Free · No sign-up';
   $('wcGo').textContent = again === true ? 'Got it' : 'Start today\'s 8 bugs →';
   w.hidden = false;
   requestAnimationFrame(() => w.classList.add('show'));
@@ -5035,11 +5103,26 @@ function hideWelcome() {
   w.classList.remove('show');
   w.hidden = true;
 }
-$('wcGo').addEventListener('click', hideWelcome);
-$('welcome').addEventListener('click', e => { if (e.target === $('welcome')) hideWelcome(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('welcome').hidden) hideWelcome(); });
+// After the level is picked (or the card is closed without a pick, which plays Beginner for now and asks
+// again next visit), Today's Quiz shows that level. First-time players go straight into puzzle 1.
+function afterPick(v) {
+  const was = wcPickMode;
+  wcPickMode = false;
+  hideWelcome();
+  if (!was) return;
+  if (v) { setLevel(v); track('level_pick', { lv: v, from: firstVisit ? 'first' : 'returning' }); }
+  setView('daily');
+  if (firstVisit) {
+    const set = dailySet(new Date(), curLv());
+    if (set.length && avail() > 0) startPlay(set[0], 'daily', 0);
+  }
+}
+$('wcPick').querySelectorAll('.wc-lv').forEach(b => b.addEventListener('click', () => afterPick(b.dataset.lv)));
+$('wcGo').addEventListener('click', () => afterPick());
+$('welcome').addEventListener('click', e => { if (e.target === $('welcome')) afterPick(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('welcome').hidden) afterPick(); });
 
-track('visit', firstVisit ? { first: 1 } : undefined);
+track('visit', firstVisit ? { first: 1 } : (LV ? { lv: LV } : undefined));
 setView('daily');
 // New players go straight into puzzle 1 so the game itself is the first thing they see.
 // Back returns to the daily list.
@@ -5052,11 +5135,10 @@ try {
 if (deepIdx >= 0) {
   setView('practice');
   startPlay(deepIdx, 'practice', 0);
-} else if (firstVisit) {
-  const set = dailySet(new Date());
-  if (set.length && avail() > 0) startPlay(set[0], 'daily', 0);
-  // A short welcome card explains the game before the first tap.
-  showWelcome();
+} else if (firstVisit || !LV) {
+  // A short welcome card explains the game and asks the level once; the choice is kept in this browser.
+  // First-time players then go straight into puzzle 1 of that level (see afterPick).
+  showWelcome('pick');
 }
 
 if (typeof __TEST__ !== 'undefined') __TEST__({ S, save, startPlay, setView, onTap, PUZZLES });
