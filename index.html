@@ -839,6 +839,31 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); }
 .sitefoot a { color: var(--dim); text-decoration: underline; text-underline-offset: 2px; min-height: 24px; display: inline-flex; align-items: center; }
 .sitefoot p { margin: 0; }
 .about a { color: #5b3fe0; font-weight: 600; }
+
+/* Welcome card on laptops and desktops: wide, two columns (intro left, level choice right) so it fits without scrolling */
+@media (min-width: 760px) {
+  .wc-card { max-width: 820px; display: grid; grid-template-columns: 1.05fr 1fr; grid-template-areas: "top side" "steps side"; }
+  .wc-body { display: contents; }
+  .wc-top { grid-area: top; }
+  .wc-steps { grid-area: steps; margin: 0; padding: 20px 24px 24px; }
+  .wc-side { grid-area: side; padding: 26px 26px 24px; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--line, #eee); }
+  .wc-steps[hidden] + .wc-side { border-left: 0; }
+  .wc-card:has(.wc-steps[hidden]) { grid-template-areas: "top side"; }
+  .wc-q { font-size: 19px; }
+  .wc-lv { padding: 16px; }
+}
+/* Short screens: tighten the card so the level buttons stay in view */
+@media (max-height: 760px) {
+  .wc-top { padding-top: 18px; padding-bottom: 16px; }
+  .wc-top h2 { font-size: 26px; margin: 10px 0 6px; }
+  .wc-steps { gap: 9px; }
+  .wc-ic { width: 32px; height: 32px; font-size: 16px; }
+  .wc-lv { padding: 11px 13px; margin-top: 8px; }
+}
+@media (max-height: 680px) and (max-width: 759px) {
+  .wc-steps li > div > span { display: none; }
+  .wc-ic { width: 28px; height: 28px; }
+}
 </style>
 
 <div class="lab-bg" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -890,6 +915,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); }
           <li><span class="wc-ic" aria-hidden="true">🐞</span><div><b>3 tries per bug</b><span>Fewer tries, more points. Max 800 a day.</span></div></li>
           <li><span class="wc-ic" aria-hidden="true">🔥</span><div><b>Build a streak</b><span>New set every day. Share your score.</span></div></li>
         </ul>
+        <div class="wc-side">
         <div id="wcPick" class="wc-pick" role="group" aria-labelledby="wcQ" hidden>
           <p id="wcQ" class="wc-q">Pick your level</p>
           <button class="wc-lv" type="button" data-lv="b"><span class="wc-lvi" aria-hidden="true">🌱</span><span><b>Beginner</b><span>App and mobile screen bugs. Great if you are new to testing.</span></span><span class="wc-arr" aria-hidden="true">→</span></button>
@@ -897,6 +923,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); }
         </div>
         <button id="wcGo" class="wc-go" type="button">Start today's 8 bugs →</button>
         <div id="wcFoot" class="wc-foot">Free · No sign-up</div>
+        </div>
       </div>
     </div>
   </div>
