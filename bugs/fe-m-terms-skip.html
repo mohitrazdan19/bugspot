@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>“Create account” is active while the required terms box is unticked | QuizzifyTech</title>
+<meta name="description" content="Frontend testing bug: “Create account” is active while the required terms box is unticked. Expected Button disabled (or blocked) until the box is ticked; actual The button looks active and the account is created. Steps to reproduce, why it matters and a testing tip.">
+<link rel="canonical" href="https://quizzifytech.com/bugs/fe-m-terms-skip.html">
+<meta property="og:title" content="“Create account” is active while the required terms box is unticked | QuizzifyTech">
+<meta property="og:description" content="Frontend testing bug: “Create account” is active while the required terms box is unticked. Expected Button disabled (or blocked) until the box is ticked; actual The button looks active and the account is created. Steps to reproduce, why it matters and a testing tip.">
+<meta property="og:url" content="https://quizzifytech.com/bugs/fe-m-terms-skip.html">
+<meta property="og:image" content="https://quizzifytech.com/og.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"“Create account” is active while the required terms box is unticked","description":"Frontend testing bug: “Create account” is active while the required terms box is unticked. Expected Button disabled (or blocked) until the box is ticked; actual The button looks active and the account is created. Steps to reproduce, why it matters and a testing tip.","url":"https://quizzifytech.com/bugs/fe-m-terms-skip.html","about":"Frontend testing","isPartOf":{"@type":"WebSite","name":"QuizzifyTech","url":"https://quizzifytech.com/"}}</script>
+<script src="/gtm.js"></script>
+<meta name="google-adsense-account" content="ca-pub-3028142354862663">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3028142354862663" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+<div class="wrap">
+<header class="top"><a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.2c-2.6 0-4.4 1.9-4.4 4.6S9.4 19 12 19s4.4-3.6 4.4-6.2S14.6 8.2 12 8.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 8.2V19M9.3 6.4a2.7 2.7 0 0 1 5.4 0M7.6 12.3 4 10.6M16.4 12.3 20 10.6M8 16.4l-3.4 1.6M16 16.4l3.4 1.6"/></svg>QuizzifyTech</a><nav class="topnav"><a class="lnk lib" href="/bugs/">Bug library</a><a class="lnk" href="/articles/">Articles</a><a class="play" href="/">Play<span class="long"> today’s quiz</span></a></nav></header>
+<main>
+<p class="crumbs"><a href="/bugs/">Bug library</a> › <a href="/bugs/#frontend">Frontend testing</a></p>
+<article>
+<p class="eyebrow">Frontend testing · Sign up</p>
+<h1>“Create account” is active while the required terms box is unticked</h1>
+<p class="chips"><span class="chip sev-P2">P2 · Major</span><span class="chip">Intermediate</span><span class="chip">Sign up</span></p>
+
+<div class="note try"><p><strong>Want to find it yourself first?</strong> This page gives away the answer. Play this bug on a fake app screen and see if you can spot it in three tries.</p><p><a class="play" href="/?p=fe-m-terms-skip">Spot this bug</a></p></div>
+
+<h2>The clue</h2>
+<p>Can the user move on yet?</p>
+
+<h2>Steps to reproduce</h2>
+<ol><li>Fill in the name</li><li>Leave the terms box unticked</li><li>Tap Create account</li></ol>
+
+<h2>Expected result</h2>
+<p>Button disabled (or blocked) until the box is ticked</p>
+
+<h2>Actual result</h2>
+<p>The button looks active and the account is created</p>
+
+<h2>Why it matters</h2>
+<p>This is a major (P2) bug. The feature still works in part, but users get wrong information or a broken step, and many will notice. It should be fixed before or soon after release.</p>
+
+<h2>Testing tip</h2>
+<p>Leave each required item empty, one at a time, and try to submit. Also try it twice fast.</p>
+
+<h2>How to find bugs like this</h2>
+<p>Frontend bugs are the ones users see on the screen: wrong totals, labels that do not match, broken layouts, dates that cannot be right and buttons that say the wrong thing. When you test, try these checks:</p>
+<ul><li>Add up every total and compare numbers that should match.</li><li>Read every label, plural and date out loud.</li><li>Try the smallest and largest values a field allows.</li><li>Check the screen on a small phone and with long text.</li></ul>
+</article>
+
+<section class="more">
+<h2>More Frontend testing bugs</h2>
+<ul class="buglist"><li><a href="/bugs/fe-m-chat-order.html">A message sent at 11:52 appears after messages from 12:05 and 12:06</a><span>P3 · Intermediate</span></li><li><a href="/bugs/fe-m-otp-autofill.html">Autofilled code is 482931 but the SMS says 482913</a><span>P2 · Intermediate</span></li><li><a href="/bugs/fe-m-default-tip.html">A ₹100 tip is pre-selected on a ₹150 order</a><span>P2 · Intermediate</span></li></ul>
+<p><a href="/bugs/">See all 258 bugs</a></p>
+</section>
+</main>
+<footer class="site">
+  <nav aria-label="Site"><a href="/">Play</a><a href="/articles/">Articles</a><a href="/bugs/">Bug library</a><a href="/about.html">About</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></nav>
+  <p>© 2026 QuizzifyTech. Free daily tech quizzes for testers and developers.</p>
+</footer>
+</div>
+<script src="/notice.js" defer></script>
+</body>
+</html>
