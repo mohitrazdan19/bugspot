@@ -607,6 +607,8 @@ body { overflow-x: clip; }
 .wc-go:hover { filter: brightness(1.06); }
 .wc-foot { text-align: center; margin-top: 12px; font-size: 13px; color: var(--dim); }
 /* Level choice on the welcome card */
+html.wc-open, html.wc-open body { overflow: hidden; overscroll-behavior: none; }
+.wc { overscroll-behavior: contain; }
 .wc-q { margin: 0 0 10px; font: 800 17px var(--display); color: var(--ink); }
 .wc-lv { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; margin-top: 10px; padding: 13px 14px; border: 2px solid color-mix(in srgb, #5b5bf7 22%, transparent); border-radius: 16px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; transition: border-color .15s, transform .15s, box-shadow .15s; }
 .wc-lv:hover, .wc-lv:focus-visible { border-color: #7c5cff; box-shadow: 0 10px 22px -10px rgba(124, 92, 255, .55); transform: translateY(-1px); }
@@ -7041,12 +7043,14 @@ function showWelcome(again) {
   $('wcFoot').textContent = wcPickMode ? 'Free · No sign-up · Switch level any time' : 'Free · No sign-up';
   $('wcGo').textContent = again === true ? 'Got it' : 'Start today\'s 8 bugs →';
   w.hidden = false;
+  document.documentElement.classList.add('wc-open'); // the page behind the card must not scroll
   requestAnimationFrame(() => w.classList.add('show'));
 }
 function hideWelcome() {
   const w = $('welcome');
   w.classList.remove('show');
   w.hidden = true;
+  document.documentElement.classList.remove('wc-open');
 }
 // After the level is picked (or the card is closed without a pick, which plays Beginner for now and asks
 // again next visit), Today's Quiz shows that level. First-time players go straight into puzzle 1.
