@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Route tagged “Fastest” takes 41 min while the highway takes 33 min | QuizzifyTech</title>
+<meta name="description" content="Frontend testing bug: Route tagged “Fastest” takes 41 min while the highway takes 33 min. Expected The 33-min highway route is tagged Fastest; actual The 41-min Ring Road route is tagged Fastest (maybe it is the shortest in km). Steps to reproduce, why it matters and a testing tip.">
+<link rel="canonical" href="https://quizzifytech.com/bugs/fe-m-fastest-route.html">
+<meta property="og:title" content="Route tagged “Fastest” takes 41 min while the highway takes 33 min | QuizzifyTech">
+<meta property="og:description" content="Frontend testing bug: Route tagged “Fastest” takes 41 min while the highway takes 33 min. Expected The 33-min highway route is tagged Fastest; actual The 41-min Ring Road route is tagged Fastest (maybe it is the shortest in km). Steps to reproduce, why it matters and a testing tip.">
+<meta property="og:url" content="https://quizzifytech.com/bugs/fe-m-fastest-route.html">
+<meta property="og:image" content="https://quizzifytech.com/og.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Route tagged “Fastest” takes 41 min while the highway takes 33 min","description":"Frontend testing bug: Route tagged “Fastest” takes 41 min while the highway takes 33 min. Expected The 33-min highway route is tagged Fastest; actual The 41-min Ring Road route is tagged Fastest (maybe it is the shortest in km). Steps to reproduce, why it matters and a testing tip.","url":"https://quizzifytech.com/bugs/fe-m-fastest-route.html","about":"Frontend testing","isPartOf":{"@type":"WebSite","name":"QuizzifyTech","url":"https://quizzifytech.com/"}}</script>
+<script src="/gtm.js"></script>
+<meta name="google-adsense-account" content="ca-pub-3028142354862663">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3028142354862663" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+<div class="wrap">
+<header class="top"><a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.2c-2.6 0-4.4 1.9-4.4 4.6S9.4 19 12 19s4.4-3.6 4.4-6.2S14.6 8.2 12 8.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 8.2V19M9.3 6.4a2.7 2.7 0 0 1 5.4 0M7.6 12.3 4 10.6M16.4 12.3 20 10.6M8 16.4l-3.4 1.6M16 16.4l3.4 1.6"/></svg>QuizzifyTech</a><nav class="topnav"><a class="lnk lib" href="/bugs/">Bug library</a><a class="lnk" href="/articles/">Articles</a><a class="play" href="/">Play<span class="long"> today’s quiz</span></a></nav></header>
+<main>
+<p class="crumbs"><a href="/bugs/">Bug library</a> › <a href="/bugs/#frontend">Frontend testing</a></p>
+<article>
+<p class="eyebrow">Frontend testing · Maps</p>
+<h1>Route tagged “Fastest” takes 41 min while the highway takes 33 min</h1>
+<p class="chips"><span class="chip sev-P3">P3 · Minor</span><span class="chip">Intermediate</span><span class="chip">Maps</span></p>
+
+<div class="note try"><p><strong>Want to find it yourself first?</strong> This page gives away the answer. Play this bug on a fake app screen and see if you can spot it in three tries.</p><p><a class="play" href="/?p=fe-m-fastest-route">Spot this bug</a></p></div>
+
+<h2>The clue</h2>
+<p>Which route is really fastest?</p>
+
+<h2>Steps to reproduce</h2>
+<ol><li>Search for a route to the airport</li><li>Compare the options</li></ol>
+
+<h2>Expected result</h2>
+<p>The 33-min highway route is tagged Fastest</p>
+
+<h2>Actual result</h2>
+<p>The 41-min Ring Road route is tagged Fastest (maybe it is the shortest in km)</p>
+
+<h2>Why it matters</h2>
+<p>This is a minor (P3) bug. It does not stop anyone, but it looks careless and makes people trust the product less. It is usually fixed in a normal sprint.</p>
+
+<h2>Testing tip</h2>
+<p>Labels like Fastest, Cheapest, Best must be checked against the numbers shown next to them.</p>
+
+<h2>How to find bugs like this</h2>
+<p>Frontend bugs are the ones users see on the screen: wrong totals, labels that do not match, broken layouts, dates that cannot be right and buttons that say the wrong thing. When you test, try these checks:</p>
+<ul><li>Add up every total and compare numbers that should match.</li><li>Read every label, plural and date out loud.</li><li>Try the smallest and largest values a field allows.</li><li>Check the screen on a small phone and with long text.</li></ul>
+</article>
+
+<section class="more">
+<h2>More Frontend testing bugs</h2>
+<ul class="buglist"><li><a href="/bugs/fe-m-coupon-nochange.html">Coupon SAVE200 says “You saved ₹200” but the amount to pay is unchanged</a><span>P2 · Intermediate</span></li><li><a href="/bugs/fe-m-medicine-times.html">“Every 8 hours” reminders are 6 and 8 hours apart (8 AM, 2 PM, 10 PM)</a><span>P2 · Intermediate</span></li><li><a href="/bugs/fe-m-balance-maths.html">Balance shows ₹12,400 after paying ₹2,000 from ₹10,400 (should be ₹8,400)</a><span>P1 · Intermediate</span></li></ul>
+<p><a href="/bugs/">See all 258 bugs</a></p>
+</section>
+</main>
+<footer class="site">
+  <nav aria-label="Site"><a href="/">Play</a><a href="/articles/">Articles</a><a href="/bugs/">Bug library</a><a href="/about.html">About</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></nav>
+  <p>© 2026 QuizzifyTech. Free daily tech quizzes for testers and developers.</p>
+</footer>
+</div>
+<script src="/notice.js" defer></script>
+</body>
+</html>

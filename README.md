@@ -29,6 +29,14 @@ The game sends anonymous events (visit, puzzle start/found/missed, share) with a
 - Contact email on the pages is `hello@quizzifytech.com`. That mailbox must exist (Titan email on the domain).
 - `robots.txt` points to `sitemap.xml` and keeps `admin.html` out of search.
 
+## Today's Quiz levels (Beginner / Expert)
+
+- The player picks a level once (welcome card); it is saved in the browser as `bugspot.level` (`b` or `x`). A toggle on the Today's Quiz card switches it. Each level keeps its own progress per day (`YYYY-MM-DD|b`).
+- **Beginner**: app-screen bugs only (web and mobile, track Frontend), 4 Easy + 4 Medium a day.
+- **Expert**: 3 Medium bugs from Backend, API, Database and AI, then 5 Hard bugs from any track.
+- Mixes live in `DAILY_LV` in `index.html`. Easy Backend/API/Database/AI puzzles are only in Practice.
+- New batches: add the batch `since` date to `FRESH_BATCHES`. On each level, a new batch fills Today's Quiz alone for as many days as it has puzzles for, and a puzzle is not shown again within `RECENT_DAYS` days. Then run `node tools/build-bugs.mjs` and `node tools/build-articles.mjs`.
+
 ## Bug library (readable pages for search and AdSense)
 
 - `bugs/index.html` lists every puzzle by track and level; `bugs/<puzzle id>.html` is one page per bug (clue, steps, expected vs actual, why it matters, testing tip, related bugs). Linked from the footer, the About box and the About page.
