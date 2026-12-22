@@ -6,6 +6,7 @@ export default {
   topic: 'basics',
   kind: 'Interview prep',
   published: '2026-11-26',
+  updated: '2026-12-22',
   featured: true,
   lede: 'These are the questions freshers are asked most often in manual testing and QA interviews, with short answers you can say out loud and real bugs you can use as examples.',
   related: ['error-defect-bug-failure', 'bug-severity-vs-priority', 'test-cases-for-login-page', 'bug-life-cycle', 'how-to-write-a-bug-report', 'how-to-write-a-test-case'],
@@ -66,6 +67,20 @@ export default {
 {{bug:neg-qty}}
 {{bug:fe-expired-coupon}}
 
+<h2 id="experienced">Bonus: 10 questions for 2 to 5 years of experience</h2>
+<p>Once you have a year or two of work behind you, interviewers stop asking definitions and start asking what you did. Answer these with real examples from your projects.</p>
+<p><strong>36. How do you decide what to test when there is not enough time?</strong><br>Risk-based testing: start with what is used most and what costs the most if it breaks (payments, login, data loss), then recent changes, then areas with many past bugs. Say what you will not test and get the lead to agree.</p>
+<p><strong>37. How do you choose regression test cases for a release?</strong><br>Always the core flows (smoke set), then cases around the changed code, then areas that depend on it, then areas with a history of bugs. Keep the full regression for major releases.</p>
+<p><strong>38. Tell me about a critical bug you found. How did you find it?</strong><br>Use the shape: what the feature was, what made you suspicious, how you proved it (data, logs, API calls), the impact and what changed afterwards. A money or security example works best.</p>
+<p><strong>39. A bug you missed reached production. What do you do?</strong><br>Help reproduce and fix it first. Then a root cause review: why did testing miss it (no test case, wrong data, different environment)? Add the missing case to regression. Own it without blame.</p>
+<p><strong>40. How do you test an API without a UI?</strong><br>With Postman or a similar tool: check status codes, response body and types, required fields, error messages, auth, limits and pagination, and compare with the database.</p>
+{{bug:api-200}}
+<p><strong>41. What SQL do you use as a tester?</strong><br>SELECT with WHERE, JOIN, GROUP BY and COUNT to verify data after a test: was the order saved once, with the right status and amount? Also checks for duplicates and nulls.</p>
+<p><strong>42. How do you estimate testing effort?</strong><br>Break the feature into scenarios, estimate test design and execution per scenario, add time for environment issues, retesting and regression (often 20 to 30% extra), and give a range, not one number.</p>
+<p><strong>43. How do you handle a developer who keeps rejecting your bugs?</strong><br>Make reports impossible to argue with: exact steps, data, expected result tied to the requirement, and evidence. If it is a requirement question, bring in the product owner. Keep it about the product, not the person.</p>
+<p><strong>44. What metrics do you report?</strong><br>Test cases run, passed and failed; open bugs by severity; reopened bugs; bugs found after release (defect leakage). Explain what the numbers mean for the release, not just the numbers.</p>
+<p><strong>45. When would you suggest automating a test case?</strong><br>When it is stable, repeated often (regression, smoke), data-heavy or slow by hand. Keep exploratory, one-time and fast-changing UI checks manual.</p>
+
 <h2 id="prepare">How to prepare in one week</h2>
 <ul>
 <li><strong>Day 1 to 2:</strong> basics and types of testing (questions 1 to 15). Say each answer out loud.</li>
@@ -80,5 +95,6 @@ export default {
     ['How do I prepare for a manual testing interview?', 'Learn short answers to the common questions, practise writing test cases and bug reports for real apps, prepare two or three examples of bugs you found, and practise thinking out loud on scenario questions.'],
     ['Is manual testing a good career for freshers in India?', 'Yes, it is a common entry point into IT. Many testers later move into automation, API testing, performance testing or QA lead roles, so learning one automation tool alongside manual testing helps.'],
     ['What is the most important skill for a manual tester?', 'Attention to detail combined with clear writing: noticing that something is wrong, and describing it so precisely that a developer can reproduce it from the report alone.'],
+    ['What questions are asked to manual testers with 2 to 5 years of experience?', 'Fewer definitions and more real situations: how you prioritise with little time, how you pick regression cases, a critical bug you found, a bug you missed, API testing with Postman, SQL checks, estimation and the metrics you report.'],
   ],
 };

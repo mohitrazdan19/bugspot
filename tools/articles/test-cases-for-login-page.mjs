@@ -2,10 +2,11 @@ export default {
   slug: 'test-cases-for-login-page',
   title: '40 test cases for a login page (functional, negative, security and UI)',
   seoTitle: 'Test cases for login page: 40 examples with expected results',
-  description: 'Login page test cases with expected results: positive, negative, OTP, security and UI checks. Ready to use at work or in a QA interview.',
+  description: 'Login page test cases with expected results: positive, negative, security and UI, plus sign-up page and login API test cases.',
   topic: 'basics',
   kind: 'Checklist',
   published: '2026-11-26',
+  updated: '2026-12-22',
   lede: '“Write test cases for a login page” is the most asked practical question in QA interviews. Here are 40 test cases, grouped the way an experienced tester thinks about them.',
   related: ['how-to-write-a-test-case', 'manual-testing-interview-questions', 'how-to-write-a-bug-report'],
   libraryLinks: [['/bugs/password-plain.html', 'Password visible while the field says hidden', 'Bug library'], ['/bugs/otp-shown.html', 'OTP shown on the verification screen', 'Bug library']],
@@ -96,6 +97,45 @@ export default {
 <tr><td>40</td><td>Response time for login under normal load</td><td>Within the agreed limit, for example under 2 seconds</td></tr>
 </tbody></table></div>
 
+<h2 id="signup">Sign up page test cases</h2>
+<p>Interviewers often follow the login question with “and the sign-up page?”. These 12 cases cover what is different about creating an account.</p>
+<div class="tbl"><table>
+<thead><tr><th>#</th><th>Test case</th><th>Expected result</th></tr></thead>
+<tbody>
+<tr><td>S1</td><td>Sign up with valid name, email, mobile and password</td><td>Account created; welcome screen or verification email</td></tr>
+<tr><td>S2</td><td>Sign up with an email that already has an account</td><td>Refused with “An account with this email already exists” (or a neutral message plus an email to the owner)</td></tr>
+<tr><td>S3</td><td>Same email in different capital letters (Riya@Mail.com vs riya@mail.com)</td><td>Treated as the same email and refused</td></tr>
+<tr><td>S4</td><td>Password shorter than the minimum, for example 4 characters</td><td>Refused with the rule shown; strength meter says Weak</td></tr>
+<tr><td>S5</td><td>Password and Confirm password do not match</td><td>“Passwords do not match”; form not submitted</td></tr>
+<tr><td>S6</td><td>Invalid email formats: riya@, riya.mail.com, riya@mail</td><td>Each refused with a clear message</td></tr>
+<tr><td>S7</td><td>Mobile number with 9 digits, 11 digits and letters</td><td>Refused; 10-digit number accepted</td></tr>
+<tr><td>S8</td><td>Name with spaces, an apostrophe (D’Souza) and Hindi characters</td><td>Accepted and shown correctly later</td></tr>
+<tr><td>S9</td><td>Submit without ticking “I agree to the Terms” (if required)</td><td>Refused with a message next to the checkbox</td></tr>
+<tr><td>S10</td><td>Click the verification link twice, or after it expires</td><td>Second click says “Already verified”; expired link offers a new one</td></tr>
+<tr><td>S11</td><td>Double click Sign up quickly</td><td>Only one account is created</td></tr>
+<tr><td>S12</td><td>Check the database or admin view after sign-up</td><td>Password stored as a hash, never as plain text; email saved trimmed and in lower case</td></tr>
+</tbody></table></div>
+{{bug:db-dup-email}}
+{{bug:strength-strong}}
+
+<h2 id="api">Login API test cases</h2>
+<p>Behind the login screen is an API, usually <code>POST /login</code> or <code>POST /auth/token</code>. Testing it directly with Postman catches bugs the screen hides.</p>
+<div class="tbl"><table>
+<thead><tr><th>#</th><th>Request</th><th>Expected response</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td>Valid email and password</td><td>200 OK with a token or session cookie; no password or hash in the body</td></tr>
+<tr><td>A2</td><td>Wrong password</td><td>401 Unauthorized with a general message, never 500</td></tr>
+<tr><td>A3</td><td>Missing password field, or empty JSON</td><td>400 Bad Request saying what is missing</td></tr>
+<tr><td>A4</td><td>Same request over <code>http://</code></td><td>Refused or redirected to https; the password never travels unencrypted</td></tr>
+<tr><td>A5</td><td>20 wrong passwords in a minute</td><td>429 Too Many Requests or a temporary lock</td></tr>
+<tr><td>A6</td><td>Check the token’s expiry time</td><td>Short-lived (minutes or hours, as agreed), not months or years</td></tr>
+<tr><td>A7</td><td>Call a protected API with no token, then with an expired token</td><td>401 both times</td></tr>
+<tr><td>A8</td><td>Send password in the URL (<code>?password=</code>)</td><td>Refused; credentials only go in the request body</td></tr>
+</tbody></table></div>
+{{bug:api-http-login}}
+{{bug:api-token-expiry}}
+<p>More API checks like these are in our guide to <a href="/articles/common-api-bugs.html">common API bugs</a>.</p>
+
 <h2 id="interview">How to answer this in an interview</h2>
 <p>Do not read out forty cases. Interviewers want to see how you think. Say the groups first: “I would cover positive cases, negative cases, security, UI and accessibility, and performance.” Then give two or three strong examples from each group, and finish with one case most people forget, such as the same OTP working twice or the old session staying alive after a password change. If they ask for the format, use the columns from our guide on <a href="/articles/how-to-write-a-test-case.html">how to write a test case</a>.</p>
 `,
@@ -104,5 +144,11 @@ export default {
     ['What are negative test cases for a login page?', 'Wrong password, unregistered user, empty fields, invalid email format, password in the wrong case, very long input, a deleted account and wrong, expired or reused OTPs.'],
     ['What security test cases should a login page have?', 'Password masking, https with POST, no password in the URL, account lock after repeated failures, SQL injection and script injection checks, no stack traces in errors, and old sessions ending after a password change.'],
     ['Should the error message say whether the username or the password is wrong?', 'No. A general message such as “Email or password is incorrect” stops attackers from finding out which accounts exist.'],
+  ],
+  quiz: [
+    { q: 'Wrong password for an existing account and an unknown email should show…', options: ['Different messages, so the user knows which is wrong', 'The same general message', 'No message at all', 'A 500 error'], answer: 1, why: 'The same message stops attackers from finding out which emails have accounts.' },
+    { q: 'What status code should a login API return for a wrong password?', options: ['200 OK', '401 Unauthorized', '404 Not Found', '500 Internal Server Error'], answer: 1, why: '401 says the credentials were not accepted. A 500 means the server crashed, which is a bug.' },
+    { q: 'Which is a security test case, not a UI one?', options: ['Login button text is spelled correctly', 'Password field hides the characters and is not sent in the URL', 'Logo is centred', 'Tab order goes email, password, Login'], answer: 1, why: 'Hidden input and no password in the URL protect the credentials.' },
+    { q: 'A user signs up as Riya@Mail.com when riya@mail.com already exists. Expected?', options: ['A second account is created', 'Refused as the same email', 'The old account is deleted', 'The new one is saved in capitals'], answer: 1, why: 'Emails are not case sensitive for users, so this must count as a duplicate.' },
   ],
 };

@@ -6,6 +6,7 @@ export default {
   topic: 'basics',
   kind: 'Explainer',
   published: '2026-11-26',
+  updated: '2026-12-22',
   lede: 'Error, defect, bug, fault and failure are often used as if they mean the same thing. In testing they describe different moments in the same story. One shopping cart example makes the difference stick.',
   related: ['bug-life-cycle', 'manual-testing-interview-questions', 'bug-severity-vs-priority'],
   libraryLinks: [['/bugs/', 'Real defects with expected and actual results', 'Bug library']],
@@ -47,10 +48,37 @@ export default {
 </tbody></table></div>
 <p>One-line memory trick: <strong>Error → Defect / Bug → Failure.</strong> Developer’s mistake, found in testing, seen by users.</p>
 
-<h2 id="more">Two more words interviewers like</h2>
+<h2 id="examples">Three more examples from real apps</h2>
+<p>The same chain works for any bug. Practise by naming the error, the defect and the failure for each of these:</p>
+<div class="tbl"><table>
+<thead><tr><th>Error (human mistake)</th><th>Defect (found in testing)</th><th>Failure (if it reaches users)</th></tr></thead>
+<tbody>
+<tr><td>The developer calculated the refund from the list price, not the amount paid</td><td>Refund of ₹1,099 on an order that cost ₹899</td><td>The company pays out more than it earned on every coupon order</td></tr>
+<tr><td>The developer forgot to end old sessions when a password changes</td><td>An old session still works after the password was changed</td><td>Someone who stole a phone stays signed in even after the owner changes the password</td></tr>
+<tr><td>The login form was pointed at an <code>http://</code> address</td><td>The password travels unencrypted</td><td>Passwords can be read on public Wi-Fi</td></tr>
+</tbody></table></div>
+{{bug:refund-more}}
+{{bug:be-old-session}}
+{{bug:api-http-login}}
+
+<h2 id="incident">Issue vs incident vs defect vs bug</h2>
+<p>Two more words come up in interviews and at work, especially in support and production teams:</p>
+<div class="tbl"><table>
+<thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Issue</strong></td><td>Anything logged in the tracker: bugs, tasks, questions, ideas. Not every issue is a bug.</td><td>“Add a dark mode” is an issue, not a bug.</td></tr>
+<tr><td><strong>Incident</strong></td><td>Something unexpected that happened, usually in production, that needs investigation. The cause is not known yet.</td><td>“Payments failing for 20 minutes since 2 PM.”</td></tr>
+<tr><td><strong>Defect / bug</strong></td><td>A confirmed problem in the product: expected and actual do not match.</td><td>“Payment API times out when the bank takes over 5 seconds.”</td></tr>
+</tbody></table></div>
+<p>The key difference between an <strong>incident and a defect</strong>: an incident is the symptom, a defect is a confirmed cause in the product. An incident can turn out to be a defect, or something outside the code, such as a bank outage, bad data or a network problem. One incident can also reveal several defects.</p>
+
+<h2 id="terms">Other terms you may be asked about</h2>
 <ul>
-<li><strong>Issue:</strong> a general word for anything logged in the tracker, including bugs, tasks and questions. Not every issue is a bug.</li>
-<li><strong>Incident:</strong> something unexpected that happened, usually in production, that needs investigation. An incident may turn out to be a failure caused by a defect, or a problem with data, network or a third-party service.</li>
+<li><strong>Defect cascading:</strong> one defect causes others further along. Example: a wrong tax rate on the cart makes the invoice, the refund and the sales report wrong too. Fixing the first one fixes the rest.</li>
+<li><strong>Defect masking:</strong> one defect hides another. Example: a crash on the payment screen stops you from seeing that the receipt email has the wrong amount. Once the crash is fixed, the second bug appears.</li>
+<li><strong>Bad fix:</strong> a fix that does not fully solve the defect or creates a new one. It is the reason testers retest nearby values and run regression after every fix.</li>
+<li><strong>Error guessing:</strong> a test design technique, not a type of error. The tester uses experience to guess where mistakes are likely, such as 0, negative numbers, 31 February or a double click on Pay.</li>
+<li><strong>Root cause:</strong> the original reason behind a defect, often the error itself (an unclear requirement, a missed case, a wrong assumption).</li>
 </ul>
 
 <h2 id="interview">How to answer in an interview</h2>
@@ -60,6 +88,14 @@ export default {
     ['What is the difference between a bug and a defect?', 'There is no real difference. Defect is the formal word used in reports and standards, and bug is the everyday word. Both mean the actual result does not match the expected result.'],
     ['What is the difference between an error and a failure?', 'An error is a human mistake, usually while writing code or requirements. A failure is what happens when the resulting defect runs in real use and the system does something wrong that users can see.'],
     ['Does every defect cause a failure?', 'No. A defect causes a failure only when the faulty code actually runs with the conditions that trigger it. A defect on a screen nobody uses may never cause a failure.'],
+    ['What is the difference between an incident and a defect?', 'An incident is something unexpected that happened, usually in production, whose cause is not known yet. A defect is a confirmed problem in the product. An incident may be caused by a defect, or by something outside the code such as bad data or a third-party outage.'],
+    ['What is the difference between an error and a bug?', 'An error is the human mistake, such as a developer forgetting a rule. A bug is the defect that mistake leaves in the product, found because the actual result does not match the expected result.'],
     ['What is a fault in software testing?', 'A fault is the incorrect code or rule inside the product. The ISTQB glossary treats fault as a synonym for defect.'],
+  ],
+  quiz: [
+    { q: 'A business analyst writes the wrong discount rule in the requirement. What is that?', options: ['A failure', 'An error', 'An incident', 'A defect'], answer: 1, why: 'It is a human mistake. Errors are not only made by developers.' },
+    { q: 'A tester sees ₹500 in the cart where ₹1,000 was expected. What do they log?', options: ['A failure', 'An incident', 'A defect (bug)', 'An error'], answer: 2, why: 'Expected and actual do not match during testing, so it is a defect, usually called a bug.' },
+    { q: 'Customers in production pay half price because of that bug. What is this?', options: ['A failure', 'A fault', 'An error', 'Error guessing'], answer: 0, why: 'The defect ran in real use and users saw the wrong behaviour. That is a failure.' },
+    { q: 'Support reports “checkout is down since 2 PM” and nobody knows why yet. What is it?', options: ['A defect', 'An incident', 'A bad fix', 'Defect masking'], answer: 1, why: 'The cause is not known yet. It may turn out to be a defect, or a bank or network outage.' },
   ],
 };

@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bug life cycle in software testing: every status explained | QuizzifyTech</title>
+<title>Bug life cycle in software testing: diagram, statuses, Jira | QuizzifyTech</title>
 <meta name="description" content="The defect life cycle from New to Closed: what each status means, who moves the bug, and how Rejected, Deferred, Duplicate and Reopened fit in.">
 <link rel="canonical" href="https://quizzifytech.com/articles/bug-life-cycle.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="QuizzifyTech">
-<meta property="og:title" content="Bug life cycle in software testing: every status explained">
+<meta property="og:title" content="Bug life cycle in software testing: diagram, statuses, Jira">
 <meta property="og:description" content="The defect life cycle from New to Closed: what each status means, who moves the bug, and how Rejected, Deferred, Duplicate and Reopened fit in.">
 <meta property="og:url" content="https://quizzifytech.com/articles/bug-life-cycle.html">
 <meta property="og:image" content="https://quizzifytech.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="article:published_time" content="2026-11-26">
-<meta property="article:modified_time" content="2026-11-26">
+<meta property="article:modified_time" content="2026-12-22">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/pages.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Bug life cycle (defect life cycle) explained with every status","description":"The defect life cycle from New to Closed: what each status means, who moves the bug, and how Rejected, Deferred, Duplicate and Reopened fit in.","image":"https://quizzifytech.com/og.png","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Organization","name":"QuizzifyTech","url":"https://quizzifytech.com/"},"publisher":{"@type":"Organization","name":"QuizzifyTech","url":"https://quizzifytech.com/"},"mainEntityOfPage":"https://quizzifytech.com/articles/bug-life-cycle.html","articleSection":"Testing basics","wordCount":970}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Bug life cycle (defect life cycle) explained with every status","description":"The defect life cycle from New to Closed: what each status means, who moves the bug, and how Rejected, Deferred, Duplicate and Reopened fit in.","image":"https://quizzifytech.com/og.png","datePublished":"2026-11-26","dateModified":"2026-12-22","author":{"@type":"Organization","name":"QuizzifyTech","url":"https://quizzifytech.com/"},"publisher":{"@type":"Organization","name":"QuizzifyTech","url":"https://quizzifytech.com/"},"mainEntityOfPage":"https://quizzifytech.com/articles/bug-life-cycle.html","articleSection":"Testing basics","wordCount":1810}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Articles","item":"https://quizzifytech.com/articles/"},{"@type":"ListItem","position":2,"name":"Bug life cycle (defect life cycle) explained with every status","item":"https://quizzifytech.com/articles/bug-life-cycle.html"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the bug life cycle in software testing?","acceptedAnswer":{"@type":"Answer","text":"It is the set of statuses a bug moves through, from New to Closed: New, Assigned, Open, Fixed, Retest, Verified and Closed, with side paths such as Rejected, Duplicate, Deferred and Reopened."}},{"@type":"Question","name":"Is the bug life cycle the same as the defect life cycle?","acceptedAnswer":{"@type":"Answer","text":"Yes. The two names are used for the same thing."}},{"@type":"Question","name":"When is a bug reopened?","acceptedAnswer":{"@type":"Answer","text":"When the tester retests the fix and the bug is still there, or when the same bug comes back in a later build."}},{"@type":"Question","name":"What is the difference between Deferred and Rejected?","acceptedAnswer":{"@type":"Answer","text":"Deferred means it is a real bug that will be fixed in a later release. Rejected means the team decided the behaviour is correct, so it is not a bug."}},{"@type":"Question","name":"Who closes a bug?","acceptedAnswer":{"@type":"Answer","text":"Usually the tester, after verifying the fix in the test environment. Some teams let the test lead do the final close."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the bug life cycle in software testing?","acceptedAnswer":{"@type":"Answer","text":"It is the set of statuses a bug moves through, from New to Closed: New, Assigned, Open, Fixed, Retest, Verified and Closed, with side paths such as Rejected, Duplicate, Deferred and Reopened."}},{"@type":"Question","name":"Is the bug life cycle the same as the defect life cycle?","acceptedAnswer":{"@type":"Answer","text":"Yes. The two names are used for the same thing."}},{"@type":"Question","name":"When is a bug reopened?","acceptedAnswer":{"@type":"Answer","text":"When the tester retests the fix and the bug is still there, or when the same bug comes back in a later build."}},{"@type":"Question","name":"What is the difference between Deferred and Rejected?","acceptedAnswer":{"@type":"Answer","text":"Deferred means it is a real bug that will be fixed in a later release. Rejected means the team decided the behaviour is correct, so it is not a bug."}},{"@type":"Question","name":"What is the bug life cycle in Jira?","acceptedAnswer":{"@type":"Answer","text":"A new Jira project usually has To Do, In Progress and Done. Teams add statuses such as In Review, Ready for QA and Reopened for bugs, and record how the bug ended in the Resolution field (Fixed, Won’t Do, Duplicate or Cannot Reproduce)."}},{"@type":"Question","name":"Who closes a bug?","acceptedAnswer":{"@type":"Answer","text":"Usually the tester, after verifying the fix in the test environment. Some teams let the test lead do the final close."}}]}</script>
 <script src="/gtm.js"></script>
 <meta name="google-adsense-account" content="ca-pub-3028142354862663">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3028142354862663" crossorigin="anonymous"></script>
@@ -37,15 +37,23 @@
 <p class="eyebrow">Testing basics · Explainer</p>
 <h1>Bug life cycle (defect life cycle) explained with every status</h1>
 <p class="lede">Every bug goes on a journey from the moment a tester finds it to the moment it is closed. This guide walks through each status, who owns it and the questions interviewers ask about it.</p>
-<div class="author"><i>Q</i><span><strong>QuizzifyTech team</strong><br><time datetime="2026-11-26">Published 26 Nov 2026</time> · 5 min read</span></div>
+<div class="author"><i>Q</i><span><strong>QuizzifyTech team</strong><br><time datetime="2026-12-22">Updated 22 Dec 2026</time> · 9 min read</span></div>
 <div class="cover c-career"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M7 8h1.5M7 11h1.5M15.5 8H17M15.5 11H17"/></svg><b>Testing basics</b></div>
-<nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#flow">The main flow at a glance</a></li><li><a href="#statuses">Every status, one by one</a></li><li><a href="#side">The side paths: Rejected, Duplicate, Deferred, Not a bug</a></li><li><a href="#retest">Retesting a fix the right way</a></li><li><a href="#reopened">Why bugs get reopened</a></li><li><a href="#interview">Interview questions on the bug life cycle</a></li></ol></nav>
+<nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#flow">Bug life cycle diagram</a></li><li><a href="#statuses">Every status, one by one</a></li><li><a href="#side">The side paths: Rejected, Duplicate, Deferred, Not a bug</a></li><li><a href="#jira">Bug life cycle in Jira</a></li><li><a href="#retest">Retesting a fix the right way</a></li><li><a href="#reopened">Why bugs get reopened</a></li><li><a href="#journey">One bug’s journey, start to finish</a></li><li><a href="#interview">Interview questions on the bug life cycle</a></li><li><a href="#quiz">Quick check: 4 questions</a></li></ol></nav>
 
 <p>The <strong>bug life cycle</strong>, also called the <strong>defect life cycle</strong>, is the set of statuses a bug moves through in a tracker such as Jira, from New to Closed. Knowing it helps you in two ways: at work you always know whose turn it is, and in interviews it is one of the most asked manual testing questions.</p>
 
-<h2 id="flow">The main flow at a glance</h2>
-<p>Most bugs follow this happy path:</p>
-<p><strong>New → Assigned → Open → Fixed → Retest → Verified → Closed</strong></p>
+<h2 id="flow">Bug life cycle diagram</h2>
+<p>The top row is the happy path most bugs follow. The rows below show where a bug can leave it.</p>
+<div class="flow" role="img" aria-label="Bug life cycle diagram: New, Assigned, Open, Fixed, Retest, Verified, Closed. Side paths: Rejected, Duplicate, Deferred, Cannot reproduce, and Reopened back to Assigned.">
+<span class="lbl">Main flow</span>
+<span class="st">New</span><span class="ar">→</span><span class="st">Assigned</span><span class="ar">→</span><span class="st">Open</span><span class="ar">→</span><span class="st">Fixed</span><span class="ar">→</span><span class="st">Retest</span><span class="ar">→</span><span class="st">Verified</span><span class="ar">→</span><span class="st end">Closed</span>
+<span class="lbl">Leaves the flow after New or Assigned</span>
+<span class="st side">Rejected</span><span class="st side">Duplicate</span><span class="st side">Deferred</span><span class="st side">Cannot reproduce</span>
+<span class="lbl">Fails retest</span>
+<span class="st">Retest</span><span class="ar">→</span><span class="st side">Reopened</span><span class="ar">→</span><span class="st">Assigned</span><span class="ar">→</span><span class="st">Open</span><span class="ar">→</span><span class="st">…</span>
+</div>
+<p>In words: <strong>New → Assigned → Open → Fixed → Retest → Verified → Closed</strong>.</p>
 <p>Some bugs leave the path: they are rejected, deferred, marked duplicate, or fail retest and go back as Reopened. Tools and companies use slightly different names (for example “In Progress” instead of Open, or “Ready for QA” instead of Retest), but the idea is the same.</p>
 
 <h2 id="statuses">Every status, one by one</h2>
@@ -72,6 +80,26 @@
 <p>A typo on the home page might be deferred in one team and fixed the same day in another. That is the difference between <a href="/articles/bug-severity-vs-priority.html">severity and priority</a>.</p>
 <div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/cta-typo.html">Typo on the main button: “Sing in”<br><span class="byline">P4 · Cosmetic · Beginner</span></a><a class="go" href="/?p=cta-typo">Spot this bug →</a></div>
 
+<h2 id="jira">Bug life cycle in Jira</h2>
+<p>Jira is the tracker most Indian IT teams use, and its default workflow is shorter than the textbook one. A new Jira project usually starts with only three statuses: <strong>To Do → In Progress → Done</strong>. Teams then add their own steps for bugs. The textbook statuses map onto Jira like this:</p>
+<div class="tbl"><table>
+<thead><tr><th>Textbook status</th><th>What you usually see in Jira</th></tr></thead>
+<tbody>
+<tr><td>New</td><td>To Do, Open or Backlog (the bug is created but not picked up)</td></tr>
+<tr><td>Assigned</td><td>Still To Do, with the <strong>Assignee</strong> field set to a developer</td></tr>
+<tr><td>Open / In progress</td><td>In Progress</td></tr>
+<tr><td>Fixed</td><td>In Review or Code Review, then Resolved</td></tr>
+<tr><td>Retest</td><td>Ready for QA, QA, In Testing or Ready to Test</td></tr>
+<tr><td>Verified / Closed</td><td>Done or Closed, with a <strong>Resolution</strong> set</td></tr>
+<tr><td>Reopened</td><td>Reopened, or moved back to To Do / In Progress</td></tr>
+</tbody></table></div>
+<p>Two Jira details trip up new testers:</p>
+<ul>
+<li><strong>Status and Resolution are different fields.</strong> Status says where the bug is in the flow. Resolution says how it ended. Common resolutions are Fixed or Done, Won’t Fix or Won’t Do, Duplicate and Cannot Reproduce. So a rejected bug is usually <em>Status: Closed, Resolution: Won’t Do</em>, not a separate status.</li>
+<li><strong>Only some people can make some moves.</strong> Many teams set the workflow so that only QA can move a bug from Ready for QA to Done. If you cannot see a button, the workflow does not allow that move for your role.</li>
+</ul>
+<p>In an interview, give the textbook flow first, then add one line: “In Jira our team used To Do, In Progress, Ready for QA and Done, with the resolution set when we closed it.” That shows you have used a real tracker.</p>
+
 <h2 id="retest">Retesting a fix the right way</h2>
 <p>When a bug comes back as Retest, do three things before you mark it Verified:</p>
 <ol>
@@ -94,21 +122,42 @@
 </ul>
 <div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/be-stale-cache.html">Cache still shows the old price 40 minutes after it changed<br><span class="byline">P2 · Major · Intermediate</span></a><a class="go" href="/?p=be-stale-cache">Spot this bug →</a></div>
 
+<h2 id="journey">One bug’s journey, start to finish</h2>
+<p>Here is how one real-looking bug moves through the cycle, including a reopen. The bug: a refund of ₹1,099 is issued for an order where the customer paid ₹899 after a coupon.</p>
+<div class="tbl"><table>
+<thead><tr><th>Day</th><th>Status</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td>Mon</td><td><strong>New</strong></td><td>Tester logs it: “Refund uses the list price (₹1,099), not the amount paid (₹899)”, with the order ID and a screenshot. Severity Critical, because the company loses money on every coupon refund.</td></tr>
+<tr><td>Mon</td><td><strong>Assigned</strong></td><td>In triage the lead sets Priority High and assigns it to the payments developer.</td></tr>
+<tr><td>Tue</td><td><strong>Open → Fixed</strong></td><td>The developer changes the refund to use the paid amount and merges the fix.</td></tr>
+<tr><td>Wed</td><td><strong>Retest → Reopened</strong></td><td>The tester checks the same order: correct. Then tries an order with two coupons: refund is still too high. Moved to Reopened with the build number and the new order ID.</td></tr>
+<tr><td>Thu</td><td><strong>Fixed → Retest</strong></td><td>The developer fixes the general rule (refund = amount actually charged) and adds a unit test.</td></tr>
+<tr><td>Fri</td><td><strong>Verified → Closed</strong></td><td>One coupon, two coupons, no coupon and a partial refund all pass. A quick regression of checkout passes. Closed.</td></tr>
+</tbody></table></div>
+<p>The reopen on Wednesday is the part interviewers like to hear: the first fix was too narrow, and trying nearby values caught it.</p>
+<div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/refund-more.html">Refund (₹1,099) is higher than the amount paid (₹899)<br><span class="byline">P1 · Critical · Intermediate</span></a><a class="go" href="/?p=refund-more">Spot this bug →</a></div>
+
 <h2 id="interview">Interview questions on the bug life cycle</h2>
 <p><strong>Q: Explain the bug life cycle.</strong> Draw or list the main flow, New to Closed, then mention the side paths: Rejected, Duplicate, Deferred and Reopened. Say who owns each step.</p>
 <p><strong>Q: What do you do if a developer rejects your bug?</strong> Re-check the requirement and reproduce it once more. If you still believe it is a bug, add evidence and ask the product owner or lead to decide. Stay factual and polite.</p>
 <p><strong>Q: What is the difference between Deferred and Rejected?</strong> Deferred means it is a real bug that will be fixed later. Rejected means the team decided it is not a bug.</p>
 <p><strong>Q: Can a tester close a bug?</strong> Yes, in most teams the tester closes the bug after verifying the fix. Some teams leave the final close to the lead.</p>
-
+<section class="quiz" aria-labelledby="quiz"><h2 id="quiz">Quick check: 4 questions</h2>
+<p class="byline">Pick your answer, then tap “Show answer”.</p>
+<ol><li><p class="q">A developer says the behaviour is correct and matches the requirement. Which status fits?</p><ol class="opts" type="A"><li>Deferred</li><li>Rejected / Not a bug</li><li>Reopened</li><li>Duplicate</li></ol><details><summary>Show answer</summary><p><strong>B. Rejected / Not a bug</strong> Deferred is for real bugs fixed later. When the team agrees it is not a bug, it is Rejected.</p></details></li>
+<li><p class="q">You retest a fix and the bug is still there. What do you do?</p><ol class="opts" type="A"><li>Close it and log a new bug</li><li>Mark it Verified</li><li>Move it to Reopened with the build number you tested</li><li>Move it to Deferred</li></ol><details><summary>Show answer</summary><p><strong>C. Move it to Reopened with the build number you tested</strong> Reopen the same ticket so the history stays in one place, and say which build you tested and what you saw.</p></details></li>
+<li><p class="q">In Jira, where do you record that a bug was closed as a duplicate?</p><ol class="opts" type="A"><li>In the Status field</li><li>In the Resolution field</li><li>In the Priority field</li><li>In the Summary</li></ol><details><summary>Show answer</summary><p><strong>B. In the Resolution field</strong> Status says where the bug is. Resolution says how it ended: Fixed, Won’t Do, Duplicate or Cannot Reproduce.</p></details></li>
+<li><p class="q">Which status means the bug is real but will be fixed in a later release?</p><ol class="opts" type="A"><li>Deferred</li><li>Rejected</li><li>Cannot reproduce</li><li>Closed</li></ol><details><summary>Show answer</summary><p><strong>A. Deferred</strong> Deferred (or Postponed) is a priority decision, usually for low-impact bugs close to a release.</p></details></li></ol></section>
 <h2 id="faq">Frequently asked questions</h2>
 <details class="faq" open><summary>What is the bug life cycle in software testing?</summary><p>It is the set of statuses a bug moves through, from New to Closed: New, Assigned, Open, Fixed, Retest, Verified and Closed, with side paths such as Rejected, Duplicate, Deferred and Reopened.</p></details>
 <details class="faq"><summary>Is the bug life cycle the same as the defect life cycle?</summary><p>Yes. The two names are used for the same thing.</p></details>
 <details class="faq"><summary>When is a bug reopened?</summary><p>When the tester retests the fix and the bug is still there, or when the same bug comes back in a later build.</p></details>
 <details class="faq"><summary>What is the difference between Deferred and Rejected?</summary><p>Deferred means it is a real bug that will be fixed in a later release. Rejected means the team decided the behaviour is correct, so it is not a bug.</p></details>
+<details class="faq"><summary>What is the bug life cycle in Jira?</summary><p>A new Jira project usually has To Do, In Progress and Done. Teams add statuses such as In Review, Ready for QA and Reopened for bugs, and record how the bug ended in the Resolution field (Fixed, Won’t Do, Duplicate or Cannot Reproduce).</p></details>
 <details class="faq"><summary>Who closes a bug?</summary><p>Usually the tester, after verifying the fix in the test environment. Some teams let the test lead do the final close.</p></details>
 </article>
 <section class="more related"><h2>Keep reading</h2>
-<ul class="buglist"><li><a href="/articles/how-to-write-a-bug-report.html">How to write a bug report, with a real example and template</a><span>Testing basics · 7 min</span></li><li><a href="/articles/bug-severity-vs-priority.html">Bug severity vs priority, explained with real examples</a><span>Testing basics · 6 min</span></li><li><a href="/articles/error-defect-bug-failure.html">Error vs defect vs bug vs failure: the difference in one example</a><span>Testing basics · 4 min</span></li><li><a href="/bugs/">Real bugs to practise with</a><span>Bug library</span></li></ul></section>
+<ul class="buglist"><li><a href="/articles/how-to-write-a-bug-report.html">How to write a bug report, with a real example and template</a><span>Testing basics · 7 min</span></li><li><a href="/articles/bug-severity-vs-priority.html">Bug severity vs priority, explained with real examples</a><span>Testing basics · 6 min</span></li><li><a href="/articles/error-defect-bug-failure.html">Error vs defect vs bug vs failure: the difference in one example</a><span>Testing basics · 8 min</span></li><li><a href="/bugs/">Real bugs to practise with</a><span>Bug library</span></li></ul></section>
 </main>
 <footer class="site">
   <nav aria-label="Site"><a href="/">Play</a><a href="/articles/">Articles</a><a href="/bugs/">Bug library</a><a href="/about.html">About</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></nav>

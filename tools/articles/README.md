@@ -19,3 +19,4 @@ FAQs and sent to Google as FAQ data), `related` (other article slugs) and `libra
 
 In `body`, `<h2 id="...">` headings make the table of contents, `{{bug:<puzzle id>}}` adds a
 "Real example" card for a Bug library puzzle, and `{{try}}` adds the "Play today's quiz" banner.
+- {{quiz}} places the Quick check questions (from the `quiz` field: [{ q, options, answer: index from 0, why }]). Without it they go at the end of the body, before the FAQ.
