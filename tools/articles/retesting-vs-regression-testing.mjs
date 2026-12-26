@@ -1,7 +1,7 @@
 export default {
   slug: 'retesting-vs-regression-testing',
   title: 'Retesting vs regression testing: what each one checks, with examples',
-  seoTitle: 'Retesting vs regression testing: difference with examples',
+  seoTitle: 'Retesting vs regression testing with examples',
   description: 'Retesting checks that a fixed bug is really fixed. Regression testing checks the fix did not break anything else. Examples, a table and interview answers.',
   topic: 'basics',
   kind: 'Explainer',

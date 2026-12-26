@@ -1,7 +1,7 @@
 export default {
   slug: 'smoke-vs-sanity-testing',
   title: 'Smoke vs sanity testing: the difference, with a real release example',
-  seoTitle: 'Smoke vs sanity testing: difference with examples (QA guide)',
+  seoTitle: 'Smoke vs sanity testing with examples',
   description: 'Smoke testing checks a new build is stable enough to test. Sanity testing checks one fix or change works. Examples, a checklist and interview answers.',
   topic: 'basics',
   kind: 'Explainer',
