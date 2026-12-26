@@ -8,7 +8,7 @@ export default {
   published: '2026-11-26',
   updated: '2026-12-22',
   lede: 'A test case is a small, repeatable experiment: do these steps with this data, and expect this result. Here is the standard format, a worked example and the habits that make test cases useful.',
-  related: ['boundary-value-analysis', 'test-cases-for-login-page', 'how-to-write-a-bug-report', 'manual-testing-interview-questions'],
+  related: ['test-scenarios-examples', 'boundary-value-analysis', 'equivalence-partitioning', 'test-cases-for-login-page', 'checkout-bugs', 'how-to-write-a-bug-report'],
   libraryLinks: [['/bugs/#frontend', 'Frontend bugs to turn into test cases', 'Bug library']],
   body: `
 <p>Many new testers think test cases are paperwork. They are not. A good test case is what lets anyone on the team, on any day, check the same thing the same way and get a clear pass or fail. It is also how you prove what was tested when a bug reaches production.</p>

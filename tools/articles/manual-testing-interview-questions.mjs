@@ -9,7 +9,7 @@ export default {
   updated: '2026-12-22',
   featured: true,
   lede: 'These are the questions freshers are asked most often in manual testing and QA interviews, with short answers you can say out loud and real bugs you can use as examples.',
-  related: ['api-testing-interview-questions', 'smoke-vs-sanity-testing', 'error-defect-bug-failure', 'bug-severity-vs-priority', 'test-cases-for-login-page', 'bug-life-cycle', 'how-to-write-a-bug-report', 'how-to-write-a-test-case'],
+  related: ['test-scenarios-examples', 'stlc-phases', 'api-testing-interview-questions', 'smoke-vs-sanity-testing', 'error-defect-bug-failure', 'bug-severity-vs-priority', 'test-cases-for-login-page', 'bug-life-cycle', 'how-to-write-a-bug-report', 'how-to-write-a-test-case'],
   libraryLinks: [['/', 'Practise spotting bugs: today’s 8-bug quiz', 'Free, no sign-up']],
   body: `
 <p>Most fresher interviews for QA, manual testing and software tester roles follow the same pattern: basics first, then test cases and bugs, then process, then one or two “how would you test this?” scenarios. The answers below are short on purpose. Say the one-line answer, then add an example. Examples are what make an interviewer remember you.</p>
@@ -40,7 +40,7 @@ export default {
 <p><strong>17. What is the difference between a test case and a test scenario?</strong><br>A scenario is what to test in one line. A test case is exactly how, with steps and an expected result.</p>
 <p><strong>18. What is boundary value analysis?</strong><br>Testing at the edges of allowed ranges, because that is where bugs hide. For an age field of 18 to 60, test 17, 18, 60 and 61. <a href="/articles/boundary-value-analysis.html">Boundary value analysis with examples</a>.</p>
 {{bug:age-250}}
-<p><strong>19. What is equivalence partitioning?</strong><br>Dividing inputs into groups that should behave the same and testing one value from each group, to cut the number of tests without losing coverage.</p>
+<p><strong>19. What is <a href="/articles/equivalence-partitioning.html">equivalence partitioning</a>?</strong><br>Dividing inputs into groups that should behave the same and testing one value from each group, to cut the number of tests without losing coverage.</p>
 <p><strong>20. What is a traceability matrix (RTM)?</strong><br>A table that maps each requirement to its test cases, so you can prove every requirement was tested.</p>
 <p><strong>21. Write test cases for a login page.</strong><br>Name the groups first: positive, negative, security, UI and performance. Then give examples from each. <a href="/articles/test-cases-for-login-page.html">40 login page test cases</a>.</p>
 
@@ -55,14 +55,14 @@ export default {
 <p><strong>28. What do you do if a bug cannot be reproduced?</strong><br>Note the exact environment, data and time, check the logs, record a video, and try other devices or accounts. Log it with everything you know and mark how often it happens.</p>
 
 <h2 id="process">SDLC, STLC and Agile</h2>
-<p><strong>29. What is the STLC?</strong><br>Software testing life cycle: requirement analysis, test planning, test case design, test environment setup, test execution and test closure.</p>
+<p><strong>29. What is the STLC?</strong><br>Software testing life cycle: requirement analysis, test planning, test case design, test environment setup, test execution and test closure. See <a href="/articles/stlc-phases.html">STLC phases explained with an example</a> for what happens in each one.</p>
 <p><strong>30. What is the difference between SDLC and STLC?</strong><br>SDLC covers building the whole product, from requirements to maintenance. STLC is the testing part inside it.</p>
 <p><strong>31. What is a test plan?</strong><br>A document that says what will be tested, how, by whom, on which environments, with what entry and exit criteria, risks and schedule.</p>
 <p><strong>32. What is the role of a tester in Agile?</strong><br>Testers join from the start of each sprint: they review user stories, help write acceptance criteria, test as features are built and keep regression running. Testing is not a separate phase at the end.</p>
 <p><strong>33. What are entry and exit criteria?</strong><br>Entry criteria must be met before testing starts (for example, build deployed and smoke test passed). Exit criteria say when testing can stop (for example, all high-priority cases run and no open critical bugs).</p>
 
 <h2 id="scenarios">Scenario questions</h2>
-<p><strong>34. How would you test a pen / a lift / a water bottle?</strong><br>This checks how you think, not your knowledge of pens. Ask questions first (who uses it, what is it for), then list functional, non-functional, negative and safety checks. Structure beats a long list.</p>
+<p><strong>34. How would you test a pen / a lift / a water bottle?</strong><br>This checks how you think, not your knowledge of pens. Ask questions first (who uses it, what is it for), then list functional, non-functional, negative and safety checks. Structure beats a long list. Full scenario lists for an ATM, a pen and a lift are in <a href="/articles/test-scenarios-examples.html">test scenarios for ATM, pen and lift</a>.</p>
 <p><strong>35. How would you test a shopping cart?</strong><br>Start with the maths: add the totals yourself, check discounts, tax and delivery. Then quantities (0, negative, very large), stock limits, coupons that expired, prices changing between cart and checkout, and what happens if the payment fails.</p>
 {{bug:neg-qty}}
 {{bug:fe-expired-coupon}}

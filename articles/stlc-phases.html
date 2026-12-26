@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STLC phases in software testing, with an example | QuizzifyTech</title>
+<meta name="description" content="The 6 phases of the software testing life cycle (STLC), with entry and exit criteria, deliverables and one real project. Plus STLC vs SDLC for interviews.">
+<link rel="canonical" href="https://quizzifytech.com/articles/stlc-phases.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QuizzifyTech">
+<meta property="og:title" content="STLC phases in software testing, with an example">
+<meta property="og:description" content="The 6 phases of the software testing life cycle (STLC), with entry and exit criteria, deliverables and one real project. Plus STLC vs SDLC for interviews.">
+<meta property="og:url" content="https://quizzifytech.com/articles/stlc-phases.html">
+<meta property="og:image" content="https://quizzifytech.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:modified_time" content="2026-12-26">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"STLC phases: the software testing life cycle explained with one real project","description":"The 6 phases of the software testing life cycle (STLC), with entry and exit criteria, deliverables and one real project. Plus STLC vs SDLC for interviews.","image":"https://quizzifytech.com/og.png","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@type":"Organization","@id":"https://quizzifytech.com/#organization","name":"QuizzifyTech","url":"https://quizzifytech.com/","logo":{"@type":"ImageObject","url":"https://quizzifytech.com/logo-512.png","width":512,"height":512}},"publisher":{"@type":"Organization","@id":"https://quizzifytech.com/#organization","name":"QuizzifyTech","url":"https://quizzifytech.com/","logo":{"@type":"ImageObject","url":"https://quizzifytech.com/logo-512.png","width":512,"height":512}},"mainEntityOfPage":"https://quizzifytech.com/articles/stlc-phases.html","articleSection":"Testing basics","wordCount":1834}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quizzifytech.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://quizzifytech.com/articles/"},{"@type":"ListItem","position":3,"name":"STLC phases: the software testing life cycle explained with one real project","item":"https://quizzifytech.com/articles/stlc-phases.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the 6 phases of STLC?","acceptedAnswer":{"@type":"Answer","text":"Requirement analysis, test planning, test case design, test environment setup, test execution and test cycle closure."}},{"@type":"Question","name":"What is the difference between STLC and SDLC?","acceptedAnswer":{"@type":"Answer","text":"SDLC is the life cycle for building the whole product. STLC covers only the testing activities and runs inside the SDLC, starting as early as requirement analysis."}},{"@type":"Question","name":"Which STLC phase is the most important?","acceptedAnswer":{"@type":"Answer","text":"Requirement analysis gives the best value, because a gap found in a requirement is the cheapest bug to fix. Execution is where most bugs are found."}},{"@type":"Question","name":"What is a deliverable in STLC?","acceptedAnswer":{"@type":"Answer","text":"The output of a phase, such as the test plan, test cases, the RTM, bug reports or the test summary report."}},{"@type":"Question","name":"Does STLC apply in Agile?","acceptedAnswer":{"@type":"Answer","text":"Yes. The same phases happen in every sprint, in a lighter and faster form."}}]}</script>
+<script src="/gtm.js"></script>
+<meta name="google-adsense-account" content="ca-pub-3028142354862663">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3028142354862663" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+<div class="wrap">
+<header class="top"><a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.2c-2.6 0-4.4 1.9-4.4 4.6S9.4 19 12 19s4.4-3.6 4.4-6.2S14.6 8.2 12 8.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 8.2V19M9.3 6.4a2.7 2.7 0 0 1 5.4 0M7.6 12.3 4 10.6M16.4 12.3 20 10.6M8 16.4l-3.4 1.6M16 16.4l3.4 1.6"/></svg>QuizzifyTech</a><nav class="topnav"><a class="lnk lib" href="/bugs/">Bug library</a><a class="lnk" href="/articles/" aria-current="page">Articles</a><a class="play" href="/">Play<span class="long"> today’s quiz</span></a></nav></header>
+<main class="post">
+<p class="crumbs"><a href="/">Home</a> › <a href="/articles/">Articles</a> › <a href="/articles/#basics">Testing basics</a></p>
+<article>
+<p class="eyebrow">Testing basics · Explainer</p>
+<h1>STLC phases: the software testing life cycle explained with one real project</h1>
+<p class="lede">The software testing life cycle (STLC) is the order in which a test team does its work: understand what to test, plan it, write the tests, get an environment ready, run the tests and close the cycle. Here is each phase, followed through one food delivery feature from the first meeting to sign-off.</p>
+<div class="author"><i>Q</i><span><strong>QuizzifyTech team</strong><br><time datetime="2026-12-26">Published 26 Dec 2026</time> · 9 min read</span></div>
+<div class="cover c-career"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M7 8h1.5M7 11h1.5M15.5 8H17M15.5 11H17"/></svg><b>Testing basics</b></div>
+<nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#what">What is STLC?</a></li><li><a href="#requirement-analysis">Requirement analysis</a></li><li><a href="#test-planning">Test planning</a></li><li><a href="#test-design">Test case design</a></li><li><a href="#environment">Test environment setup</a></li><li><a href="#execution">Test execution</a></li><li><a href="#closure">Test cycle closure</a></li><li><a href="#summary">STLC phases at a glance</a></li><li><a href="#stlc-vs-sdlc">STLC vs SDLC</a></li><li><a href="#agile">STLC in Agile teams</a></li><li><a href="#interview">How to answer in an interview</a></li><li><a href="#quiz">Quick check: 3 questions</a></li></ol></nav>
+
+<p>“Explain STLC” is one of the first questions in almost every manual testing interview for freshers. Most answers list six names and stop. Interviewers are really listening for something else: do you know what actually happens in each phase, what you need before you start it and what you hand over when it ends? This guide answers that with one example feature, so you can describe STLC from experience instead of from a list.</p>
+
+<h2 id="what">What is STLC?</h2>
+<p><strong>STLC (software testing life cycle)</strong> is the sequence of activities a test team follows to test a piece of software, from studying the requirements to closing the testing. Each phase has <strong>entry criteria</strong> (what must be ready before it starts), <strong>activities</strong>, <strong>deliverables</strong> (what it produces) and <strong>exit criteria</strong> (what must be true before it ends).</p>
+<p>The six phases most teams and interviewers use are:</p>
+<ol>
+  <li>Requirement analysis</li>
+  <li>Test planning</li>
+  <li>Test case design (test case development)</li>
+  <li>Test environment setup</li>
+  <li>Test execution</li>
+  <li>Test cycle closure</li>
+</ol>
+<p>Our example: a food delivery app is adding <strong>“Schedule an order”</strong>, so customers can pick a delivery slot up to two days ahead. The team has two weeks.</p>
+
+<h2 id="requirement-analysis"><span class="n">1</span>Requirement analysis</h2>
+<p><strong>Goal:</strong> understand what has to be tested and find gaps in the requirement before anyone writes code or tests.</p>
+<p>The tester reads the user story and the designs and asks questions. For our feature the story says “customers can choose a slot in the next 48 hours”. Good questions at this stage:</p>
+<ul>
+  <li>Can a customer pick a slot that has already started, or one that ends in five minutes?</li>
+  <li>What happens to a scheduled order if the restaurant closes early?</li>
+  <li>Is the slot shown in the customer’s time zone or the restaurant’s?</li>
+  <li>Can a scheduled order be changed or cancelled, and is there a fee?</li>
+</ul>
+<p>Every answer becomes something testable. Every question nobody can answer is a bug caught before it was written, which is the cheapest bug there is.</p>
+<div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/fe-m-past-slot.html">Delivery can be booked for yesterday (Tue 15 Dec)<br><span class="byline">P2 · Major · Beginner</span></a><a class="go" href="/?p=fe-m-past-slot">Spot this bug →</a></div>
+<p><strong>Entry:</strong> requirement documents or user stories, designs. <strong>Deliverables:</strong> list of questions and answers, list of testable requirements, a first idea of what can be automated. <strong>Exit:</strong> the team agrees on what “done” means for the feature.</p>
+
+<h2 id="test-planning"><span class="n">2</span>Test planning</h2>
+<p><strong>Goal:</strong> decide how the testing will be done, by whom, by when and with what.</p>
+<p>The test lead (or the tester, on a small team) writes a short plan. For a two-week feature it might fit on one page:</p>
+<ul>
+  <li><strong>Scope:</strong> slot picker, checkout with a slot, order history, notifications. Out of scope: restaurant dashboard.</li>
+  <li><strong>Types of testing:</strong> functional, boundary tests on slot times, API tests on the slots endpoint, a regression run on normal checkout.</li>
+  <li><strong>Devices:</strong> two Android phones, one iPhone, the web app on Chrome.</li>
+  <li><strong>Schedule and people:</strong> who writes cases, who runs them, the day testing must end.</li>
+  <li><strong>Risks:</strong> time zones, slots near midnight, payment for orders delivered two days later.</li>
+  <li><strong>Entry and exit criteria for execution:</strong> for example, testing starts when the build passes smoke; it ends when no P1 or P2 bugs are open.</li>
+</ul>
+<p><strong>Deliverables:</strong> test plan, effort estimate. <strong>Exit:</strong> plan reviewed and agreed by the team.</p>
+
+<h2 id="test-design"><span class="n">3</span>Test case design</h2>
+<p><strong>Goal:</strong> write the test scenarios and test cases, and prepare test data.</p>
+<p>The tester first lists scenarios (“customer schedules an order for tomorrow evening”), then breaks each into test cases with steps and expected results. Techniques do most of the work here: <a href="/articles/boundary-value-analysis.html">boundary value analysis</a> gives the slot cases at exactly 48 hours, 48 hours and one minute, and the current time; <a href="/articles/equivalence-partitioning.html">equivalence partitioning</a> groups slots into past, open, full and too far ahead.</p>
+<p>A few cases from the set:</p>
+<div class="tbl"><table><thead><tr><th>ID</th><th>Test case</th><th>Expected result</th></tr></thead><tbody>
+<tr><td>SO-01</td><td>Pick a slot tomorrow at 7 PM and pay</td><td>Order confirmed with the chosen slot on screen, email and history</td></tr>
+<tr><td>SO-02</td><td>Try a slot exactly 48 hours ahead, then 48 h 30 min ahead</td><td>First allowed, second not offered</td></tr>
+<tr><td>SO-03</td><td>Open the picker at 9:55 PM when the 9:30–10:00 slot is running</td><td>That slot is not offered</td></tr>
+<tr><td>SO-04</td><td>Restaurant closes before the slot</td><td>Customer told before paying, or order cancelled and refunded with a message</td></tr>
+<tr><td>SO-05</td><td>Change the phone’s time zone after scheduling</td><td>Slot still shows the correct local delivery time</td></tr>
+</tbody></table></div>
+<p>The tester also writes a <strong>requirement traceability matrix (RTM)</strong>, a simple table that maps each requirement to the test cases that cover it, so nothing is missed. See <a href="/articles/how-to-write-a-test-case.html">how to write a test case</a> for the format.</p>
+<p><strong>Deliverables:</strong> test scenarios, test cases, test data, RTM. <strong>Exit:</strong> cases reviewed by another tester or the developer.</p>
+
+<h2 id="environment"><span class="n">4</span>Test environment setup</h2>
+<p><strong>Goal:</strong> get a place to test that behaves like production, with the right data.</p>
+<p>For our feature that means a test server with the new build, restaurants with different opening hours, test accounts, a sandbox payment gateway and phones with the test app installed. This phase often runs in parallel with test design, and it is often done by DevOps or developers, with the tester checking it.</p>
+<p>A classic mistake here is a test environment that is quietly different from production: a test payment key left in a live build, a different time zone on the server, or test data nobody cleaned up.</p>
+<div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/be-test-key-live.html">Production checkout uses a test payment key, so no real money is collected<br><span class="byline">P1 · Critical · Intermediate</span></a><a class="go" href="/?p=be-test-key-live">Spot this bug →</a></div>
+<p><strong>Deliverables:</strong> a ready environment and test data. <strong>Exit:</strong> a <a href="/articles/smoke-vs-sanity-testing.html">smoke test</a> on the environment passes.</p>
+
+<h2 id="execution"><span class="n">5</span>Test execution</h2>
+<p><strong>Goal:</strong> run the test cases, log bugs and retest fixes.</p>
+<p>The build arrives, passes smoke, and the tester runs the cases, marking each as passed, failed, blocked or not run. Every failure becomes a bug report with steps, expected and actual results, severity and priority. Read <a href="/articles/how-to-write-a-bug-report.html">how to write a bug report</a> for a good template.</p>
+<p>Bugs then move through the <a href="/articles/bug-life-cycle.html">bug life cycle</a>: the developer fixes them, the tester retests, and near the end the team runs regression on normal checkout to make sure nothing else broke. On day 8 our tester finds that orders scheduled just after midnight show up under the previous day in the daily report, because the server counts days in UTC while the customers are in India.</p>
+<div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/db-utc-day.html">Daily report counts orders by UTC date, so early-morning Indian orders go to the day before<br><span class="byline">P2 · Major · Experienced</span></a><a class="go" href="/?p=db-utc-day">Spot this bug →</a></div>
+<p><strong>Deliverables:</strong> test results, bug reports, updated RTM, daily status. <strong>Exit:</strong> the exit criteria from the plan are met, for example all cases run and no open P1 or P2 bugs.</p>
+
+<div class="tryit"><span class="bugicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.2c-2.6 0-4.4 1.9-4.4 4.6S9.4 19 12 19s4.4-3.6 4.4-6.2S14.6 8.2 12 8.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 8.2V19M9.3 6.4a2.7 2.7 0 0 1 5.4 0M7.6 12.3 4 10.6M16.4 12.3 20 10.6M8 16.4l-3.4 1.6M16 16.4l3.4 1.6"/></svg></span><p><strong>Think you would catch these?</strong><br>Today’s quiz hides 8 bugs in fake app screens. Free, no sign-up.</p><a class="play" href="/">Play today’s quiz</a></div>
+
+<h2 id="closure"><span class="n">6</span>Test cycle closure</h2>
+<p><strong>Goal:</strong> finish properly and learn for next time.</p>
+<p>The team writes a short test summary report: how many cases ran, passed and failed, which bugs are still open and why that is acceptable, and the risks left for release. Then a short retrospective: what went well, what slowed testing down (for example, “the environment was ready three days late”) and what to change next time. Useful test cases are added to the regression suite.</p>
+<p><strong>Deliverables:</strong> test summary report, lessons learned, updated regression suite. <strong>Exit:</strong> sign-off for release.</p>
+
+<h2 id="summary">STLC phases at a glance</h2>
+<div class="tbl"><table><thead><tr><th>Phase</th><th>Entry criteria</th><th>Deliverables</th></tr></thead><tbody>
+<tr><td>Requirement analysis</td><td>User stories, designs</td><td>Questions, testable requirements</td></tr>
+<tr><td>Test planning</td><td>Requirements understood</td><td>Test plan, estimate</td></tr>
+<tr><td>Test case design</td><td>Plan agreed</td><td>Scenarios, test cases, test data, RTM</td></tr>
+<tr><td>Environment setup</td><td>Plan, build details</td><td>Ready environment, smoke result</td></tr>
+<tr><td>Test execution</td><td>Cases ready, build passed smoke</td><td>Results, bug reports, status</td></tr>
+<tr><td>Test cycle closure</td><td>Exit criteria met</td><td>Summary report, lessons learned</td></tr>
+</tbody></table></div>
+
+<h2 id="stlc-vs-sdlc">STLC vs SDLC</h2>
+<p><strong>SDLC (software development life cycle)</strong> covers building the whole product: requirements, design, development, testing, deployment and maintenance. <strong>STLC</strong> covers only the testing work, and it runs inside the SDLC. Testing is one phase of SDLC, but STLC starts much earlier than that phase, because testers begin at requirement analysis.</p>
+<div class="tbl"><table><thead><tr><th></th><th>SDLC</th><th>STLC</th></tr></thead><tbody>
+<tr><td><strong>Covers</strong></td><td>The whole product, from idea to maintenance</td><td>Only testing activities</td></tr>
+<tr><td><strong>Main people</strong></td><td>Whole team: business, developers, testers, operations</td><td>Testers and test leads</td></tr>
+<tr><td><strong>Main output</strong></td><td>Working software</td><td>Confidence in its quality: results, bugs, reports</td></tr>
+<tr><td><strong>Relation</strong></td><td>The bigger cycle</td><td>Runs inside it, in parallel with development</td></tr>
+</tbody></table></div>
+
+<h2 id="agile">STLC in Agile teams</h2>
+<p>In Scrum the six phases do not disappear; they shrink and repeat every sprint. Requirement analysis happens in backlog refinement, planning in sprint planning, test design while developers code, execution as each story is finished, and closure in the sprint review and retrospective. The test plan might be a page in the wiki rather than a formal document, but someone still decides scope, risks and when testing is done.</p>
+
+<h2 id="interview">How to answer in an interview</h2>
+<p><strong>Q: What is STLC?</strong> “STLC is the sequence of testing activities: requirement analysis, test planning, test case design, environment setup, test execution and test closure. Each phase has entry and exit criteria and deliverables.” Then give one line from your own project for two of the phases.</p>
+<p><strong>Q: What are entry and exit criteria?</strong> Entry criteria are the conditions to start a phase, such as “build passed smoke”. Exit criteria are the conditions to finish it, such as “all cases run and no open P1 bugs”.</p>
+<p><strong>Q: What is an RTM?</strong> A requirement traceability matrix maps each requirement to its test cases, so you can prove every requirement is tested.</p>
+<section class="quiz" aria-labelledby="quiz"><h2 id="quiz">Quick check: 3 questions</h2>
+<p class="byline">Pick your answer, then tap “Show answer”.</p>
+<ol><li><p class="q">In which STLC phase do you write the requirement traceability matrix?</p><ol class="opts" type="A"><li>Test planning</li><li>Test case design</li><li>Test execution</li><li>Test closure</li></ol><details><summary>Show answer</summary><p><strong>B. Test case design</strong> The RTM maps requirements to test cases, so it is written with the cases.</p></details></li>
+<li><p class="q">Which is a typical entry criterion for test execution?</p><ol class="opts" type="A"><li>Test summary report signed</li><li>Build has passed smoke testing</li><li>All bugs closed</li><li>Release is live</li></ol><details><summary>Show answer</summary><p><strong>B. Build has passed smoke testing</strong> Execution starts once the build is testable, which a smoke test confirms.</p></details></li>
+<li><p class="q">You ask “what happens if the restaurant closes before the scheduled slot?” Which phase is this?</p><ol class="opts" type="A"><li>Requirement analysis</li><li>Environment setup</li><li>Test execution</li><li>Test closure</li></ol><details><summary>Show answer</summary><p><strong>A. Requirement analysis</strong> Questioning gaps in the requirement is the heart of requirement analysis.</p></details></li></ol></section>
+<h2 id="faq">Frequently asked questions</h2>
+<details class="faq" open><summary>What are the 6 phases of STLC?</summary><p>Requirement analysis, test planning, test case design, test environment setup, test execution and test cycle closure.</p></details>
+<details class="faq"><summary>What is the difference between STLC and SDLC?</summary><p>SDLC is the life cycle for building the whole product. STLC covers only the testing activities and runs inside the SDLC, starting as early as requirement analysis.</p></details>
+<details class="faq"><summary>Which STLC phase is the most important?</summary><p>Requirement analysis gives the best value, because a gap found in a requirement is the cheapest bug to fix. Execution is where most bugs are found.</p></details>
+<details class="faq"><summary>What is a deliverable in STLC?</summary><p>The output of a phase, such as the test plan, test cases, the RTM, bug reports or the test summary report.</p></details>
+<details class="faq"><summary>Does STLC apply in Agile?</summary><p>Yes. The same phases happen in every sprint, in a lighter and faster form.</p></details>
+</article>
+<section class="more related"><h2>Keep reading</h2>
+<ul class="buglist"><li><a href="/articles/how-to-write-a-test-case.html">How to write a test case, with format and examples</a><span>Testing basics · 9 min</span></li><li><a href="/articles/bug-life-cycle.html">Bug life cycle (defect life cycle) explained with every status</a><span>Testing basics · 9 min</span></li><li><a href="/articles/smoke-vs-sanity-testing.html">Smoke vs sanity testing: the difference, with a real release example</a><span>Testing basics · 9 min</span></li><li><a href="/articles/manual-testing-interview-questions.html">35 manual testing interview questions for freshers, with answers</a><span>Testing basics · 11 min</span></li><li><a href="/bugs/">Practise on real bugs in the Bug library</a><span>Bug library</span></li></ul></section>
+</main>
+<footer class="site">
+  <nav aria-label="Site"><a href="/">Play</a><a href="/articles/">Articles</a><a href="/bugs/">Bug library</a><a href="/about.html">About</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></nav>
+  <p>© 2026 QuizzifyTech. Free daily tech quizzes for testers and developers.</p>
+</footer>
+</div>
+<script src="/notice.js" defer></script>
+</body>
+</html>

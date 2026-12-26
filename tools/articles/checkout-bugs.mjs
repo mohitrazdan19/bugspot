@@ -1,14 +1,13 @@
 export default {
   slug: 'checkout-bugs',
-  title: '12 checkout bugs testers miss, and how to catch them',
-  seoTitle: '12 checkout bugs testers miss (cart, discount and payment testing)',
-  description: 'Totals that do not add up, discounts on the wrong base, prices that change at checkout and double charges. A practical checklist for testing carts and payments.',
+  title: 'Checkout testing: test cases and 12 cart and payment bugs testers miss',
+  seoTitle: 'Test cases for cart and checkout: 12 bugs testers miss',
+  description: 'Test cases for an e-commerce cart and checkout, plus 12 real bugs: wrong totals, discounts, GST, price changes and double charges. With a checklist.',
   topic: 'frontend',
   kind: 'Checklist',
-  published: '2026-11-24',
-  draft: true, // held back by Mohit 24 Nov; remove this line to publish (and set published to that day)
+  published: '2026-12-26',
   lede: 'The checkout is where an app makes its money, and where small bugs cost the most. Here are twelve checkout bugs that slip through testing, grouped by where they hide.',
-  related: ['common-api-bugs', 'bug-severity-vs-priority'],
+  related: ['test-cases-for-login-page', 'boundary-value-analysis', 'equivalence-partitioning', 'common-api-bugs'],
   libraryLinks: [['/bugs/#frontend', 'All Frontend bugs in the Bug library', 'Bug library']],
   body: `
 <p>A checkout screen looks simple: a few items, a total and a Pay button. But it brings together prices, offers, tax, delivery, stock, currency and a payment gateway, and each one can go wrong on its own. Most checkout bugs are not crashes. They are numbers that are slightly wrong, which is why they get past a quick look and why customers notice them first.</p>
@@ -76,6 +75,27 @@ export default {
 <p>Payment systems use an idempotency key so that the same request, sent twice, is only processed once. If the server ignores the key, a double tap, a network retry or a refresh can charge the customer twice. Test the Pay button with a double tap, a refresh during payment and a poor connection, and check the payments list afterwards.</p>
 {{bug:be-double-charge}}
 
+<h2 id="test-cases">Test cases for an e-commerce cart and checkout</h2>
+<p>Interviewers often ask “write test cases for an e-commerce checkout” or “test cases for add to cart”. Here is a set you can adapt. Each one names the input and the expected result, so it is clear when it passes. For the format behind them, see <a href="/articles/how-to-write-a-test-case.html">how to write a test case</a>.</p>
+<div class="tbl"><table><thead><tr><th>ID</th><th>Test case</th><th>Expected result</th></tr></thead><tbody>
+<tr><td>TC-01</td><td>Add one in-stock item to the cart</td><td>Cart badge shows 1, item, price and subtotal are correct</td></tr>
+<tr><td>TC-02</td><td>Add the same item twice</td><td>One line with quantity 2, not two separate lines (unless the design says so)</td></tr>
+<tr><td>TC-03</td><td>Change quantity to 0, −1, and above the stock limit</td><td>0 removes the item or is blocked; −1 is blocked; the stock limit is shown</td></tr>
+<tr><td>TC-04</td><td>Remove the last item</td><td>Empty cart message, badge 0, Checkout button disabled</td></tr>
+<tr><td>TC-05</td><td>Apply a valid coupon</td><td>Discount uses the right base; total and “You saved” both change by the same amount</td></tr>
+<tr><td>TC-06</td><td>Apply an expired, used or wrong-case coupon</td><td>Clear error, total unchanged</td></tr>
+<tr><td>TC-07</td><td>Cart just below and just above the free delivery limit (for example ₹498, ₹499, ₹500)</td><td>Delivery fee follows the stated rule exactly at the boundary</td></tr>
+<tr><td>TC-08</td><td>Price of an item changes while it is in the cart</td><td>The customer is told before paying; checkout never charges a price they did not see</td></tr>
+<tr><td>TC-09</td><td>Item goes out of stock between cart and payment</td><td>Payment is blocked with a clear message, no charge</td></tr>
+<tr><td>TC-10</td><td>Tax on a round amount and on an amount with paise</td><td>GST matches a hand calculation, rounded the same way on screen and invoice</td></tr>
+<tr><td>TC-11</td><td>Pay with a test card that succeeds, then one that is declined</td><td>One clear success screen with an order id; for the decline, a clear failure and no order</td></tr>
+<tr><td>TC-12</td><td>Double tap Pay, or refresh during payment</td><td>Exactly one charge and one order</td></tr>
+<tr><td>TC-13</td><td>Network drops after Pay is tapped</td><td>The app shows the real status once it reconnects, never “failed” for a paid order</td></tr>
+<tr><td>TC-14</td><td>Guest checkout, then sign in with items in the cart</td><td>Cart items are kept and merged, not lost or doubled</td></tr>
+<tr><td>TC-15</td><td>Compare product page, cart, checkout, confirmation email and invoice</td><td>Same items, prices, quantities and total everywhere</td></tr>
+</tbody></table></div>
+<p>The cases at a limit (TC-03, TC-07) come straight from <a href="/articles/boundary-value-analysis.html">boundary value analysis</a>, and the coupon cases group inputs into valid and invalid classes, which is <a href="/articles/equivalence-partitioning.html">equivalence partitioning</a>.</p>
+
 <section class="check"><h3>Your checkout test checklist</h3><ul>
 <li>Items + delivery + tax − discounts = total, added up by hand</li>
 <li>Every percentage worked out on the right base amount</li>
@@ -96,6 +116,12 @@ export default {
     ['What should I test first on a checkout page?', 'The maths. Add up the items, delivery, tax and discounts by hand and compare the result with the total on screen. Money bugs are the most serious and the easiest to miss.'],
     ['How do I test a payment without being charged?', 'Use the test or sandbox mode of the payment gateway, with its test card numbers. Never test payments with real cards on production unless your team has a process for it.'],
     ['What is an idempotency key?', 'A unique value sent with a payment request so the server can tell when the same request arrives twice, for example after a retry, and process it only once.'],
+    ['What are the most important test cases for a checkout page?', 'Totals and tax added up by hand, discounts and delivery fees at their limits, the same price on every screen, and a payment that charges exactly once even after a double tap, refresh or network drop.'],
     ['Why test checkout on a small phone?', 'Many customers pay on a phone. The keyboard, small screens and large text sizes cause layout bugs, such as a hidden Pay button, that never appear on a laptop.'],
+  ],
+  quiz: [
+    { q: 'Items cost ₹1,200 and there is a 15% discount. What should the customer pay before delivery?', options: ['₹1,080', '₹1,020', '₹1,180', '₹1,050'], answer: 1, why: '15% of ₹1,200 is ₹180, so the customer pays ₹1,020.' },
+    { q: 'Free delivery starts at ₹499. Which cart values test the boundary?', options: ['₹100 and ₹1,000', '₹498, ₹499 and ₹500', 'Only ₹499', '₹0 and ₹10,000'], answer: 1, why: 'Bugs hide at the limit, so test just below, on and just above it.' },
+    { q: 'A shopper double taps Pay. What is the expected result?', options: ['Two orders, one refunded later', 'An error message', 'Exactly one charge and one order', 'The app closes'], answer: 2, why: 'The server should use an idempotency key so a repeated request is processed once.' },
   ],
 };

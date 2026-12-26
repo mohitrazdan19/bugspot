@@ -8,7 +8,7 @@ export default {
   published: '2026-11-26',
   updated: '2026-12-22',
   lede: '“Write test cases for a login page” is the most asked practical question in QA interviews. Here are 40 test cases, grouped the way an experienced tester thinks about them.',
-  related: ['how-to-write-a-test-case', 'boundary-value-analysis', 'manual-testing-interview-questions', 'how-to-write-a-bug-report'],
+  related: ['test-scenarios-examples', 'how-to-write-a-test-case', 'checkout-bugs', 'boundary-value-analysis', 'manual-testing-interview-questions'],
   libraryLinks: [['/bugs/password-plain.html', 'Password visible while the field says hidden', 'Bug library'], ['/bugs/otp-shown.html', 'OTP shown on the verification screen', 'Bug library']],
   body: `
 <p>A login page has two fields and one button, which is exactly why interviewers love it. Anyone can list five test cases. A good tester lists forty, because they think about the data, the server, the attacker, the slow network and the person using a screen reader, not just the happy path.</p>
