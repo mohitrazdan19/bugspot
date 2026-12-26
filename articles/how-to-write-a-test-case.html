@@ -14,15 +14,15 @@
 <meta property="og:image" content="https://quizzifytech.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="article:published_time" content="2026-11-26">
-<meta property="article:modified_time" content="2026-11-26">
+<meta property="article:modified_time" content="2026-12-22">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/pages.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to write a test case, with format and examples","description":"Learn how to write test cases step by step: the standard format, a worked example for a cart, good vs bad test cases and a template to copy.","image":"https://quizzifytech.com/og.png","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Organization","name":"QuizzifyTech","url":"https://quizzifytech.com/"},"publisher":{"@type":"Organization","name":"QuizzifyTech","url":"https://quizzifytech.com/"},"mainEntityOfPage":"https://quizzifytech.com/articles/how-to-write-a-test-case.html","articleSection":"Testing basics","wordCount":1029}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to write a test case, with format and examples","description":"Learn how to write test cases step by step: the standard format, a worked example for a cart, good vs bad test cases and a template to copy.","image":"https://quizzifytech.com/og.png","datePublished":"2026-11-26","dateModified":"2026-12-22","author":{"@type":"Organization","name":"QuizzifyTech","url":"https://quizzifytech.com/"},"publisher":{"@type":"Organization","name":"QuizzifyTech","url":"https://quizzifytech.com/"},"mainEntityOfPage":"https://quizzifytech.com/articles/how-to-write-a-test-case.html","articleSection":"Testing basics","wordCount":1741}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Articles","item":"https://quizzifytech.com/articles/"},{"@type":"ListItem","position":2,"name":"How to write a test case, with format and examples","item":"https://quizzifytech.com/articles/how-to-write-a-test-case.html"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the format of a test case?","acceptedAnswer":{"@type":"Answer","text":"Test case ID, title, module or requirement, preconditions, test data, steps, expected result, actual result, status and priority."}},{"@type":"Question","name":"What is the difference between a test case and a test scenario?","acceptedAnswer":{"@type":"Answer","text":"A test scenario says what to test in one line, such as “check the cart total”. A test case says exactly how, with steps, data and an expected result. One scenario usually has several test cases."}},{"@type":"Question","name":"How many test cases should one feature have?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed number. Cover each requirement with positive cases, negative cases and boundary values. A simple form can need 20 to 40 cases."}},{"@type":"Question","name":"Which tools are used to write test cases?","acceptedAnswer":{"@type":"Answer","text":"Excel or Google Sheets for small teams, and TestRail, Zephyr, Xray or Azure Test Plans in larger companies."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the format of a test case?","acceptedAnswer":{"@type":"Answer","text":"Test case ID, title, module or requirement, preconditions, test data, steps, expected result, actual result, status and priority."}},{"@type":"Question","name":"What is the difference between a test case and a test scenario?","acceptedAnswer":{"@type":"Answer","text":"A test scenario says what to test in one line, such as “check the cart total”. A test case says exactly how, with steps, data and an expected result. One scenario usually has several test cases."}},{"@type":"Question","name":"How many test cases should one feature have?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed number. Cover each requirement with positive cases, negative cases and boundary values. A simple form can need 20 to 40 cases."}},{"@type":"Question","name":"What is a simple example of a test case?","acceptedAnswer":{"@type":"Answer","text":"Title: Search with no matches. Steps: type “zzqx” in the search box and press Enter. Expected result: a “No results” message with suggestions, and no error page."}},{"@type":"Question","name":"Which tools are used to write test cases?","acceptedAnswer":{"@type":"Answer","text":"Excel or Google Sheets for small teams, and TestRail, Zephyr, Xray or Azure Test Plans in larger companies."}}]}</script>
 <script src="/gtm.js"></script>
 <meta name="google-adsense-account" content="ca-pub-3028142354862663">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3028142354862663" crossorigin="anonymous"></script>
@@ -37,9 +37,9 @@
 <p class="eyebrow">Testing basics · Guide</p>
 <h1>How to write a test case, with format and examples</h1>
 <p class="lede">A test case is a small, repeatable experiment: do these steps with this data, and expect this result. Here is the standard format, a worked example and the habits that make test cases useful.</p>
-<div class="author"><i>Q</i><span><strong>QuizzifyTech team</strong><br><time datetime="2026-11-26">Published 26 Nov 2026</time> · 5 min read</span></div>
+<div class="author"><i>Q</i><span><strong>QuizzifyTech team</strong><br><time datetime="2026-12-22">Updated 22 Dec 2026</time> · 9 min read</span></div>
 <div class="cover c-career"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M7 8h1.5M7 11h1.5M15.5 8H17M15.5 11H17"/></svg><b>Testing basics</b></div>
-<nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#what">What is a test case?</a></li><li><a href="#format">The standard test case format</a></li><li><a href="#example">A worked example: the cart total</a></li><li><a href="#design">Where test cases come from</a></li><li><a href="#good-bad">Good vs bad test cases</a></li><li><a href="#tips">Tips that make test cases last</a></li><li><a href="#template">Test case template</a></li></ol></nav>
+<nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#what">What is a test case?</a></li><li><a href="#format">The standard test case format</a></li><li><a href="#example">A worked example: the cart total</a></li><li><a href="#simple">Simple test case examples for beginners</a></li><li><a href="#user-story">Writing test cases from a user story</a></li><li><a href="#design">Where test cases come from</a></li><li><a href="#good-bad">Good vs bad test cases</a></li><li><a href="#tips">Tips that make test cases last</a></li><li><a href="#template">Test case template</a></li><li><a href="#quiz">Quick check: 4 questions</a></li></ol></nav>
 
 <p>Many new testers think test cases are paperwork. They are not. A good test case is what lets anyone on the team, on any day, check the same thing the same way and get a clear pass or fail. It is also how you prove what was tested when a bug reaches production.</p>
 
@@ -82,6 +82,42 @@
 </tbody></table></div>
 <p>Notice that the expected result is a number you worked out yourself, not “the total is correct”. That is what turns a vague check into a real test. This exact case catches the bug below:</p>
 <div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/cart-total.html">Order total is ₹100 lower than the items plus delivery<br><span class="byline">P1 · Critical · Intermediate</span></a><a class="go" href="/?p=cart-total">Spot this bug →</a></div>
+
+<h2 id="simple">Simple test case examples for beginners</h2>
+<p>At work most teams keep test cases as rows in a sheet. Here is a small, complete set for a product search box. Each row checks one thing and has an expected result you can judge without asking anyone.</p>
+<div class="tbl"><table>
+<thead><tr><th>ID</th><th>Title</th><th>Steps and data</th><th>Expected result</th></tr></thead>
+<tbody>
+<tr><td>TC_SRCH_001</td><td>Search with an exact product name</td><td>Type “Blue cotton T-shirt”, press Enter</td><td>That product is in the results; result count matches the number of items shown</td></tr>
+<tr><td>TC_SRCH_002</td><td>Search is not case sensitive</td><td>Type “BLUE COTTON t-shirt”</td><td>Same results as TC_SRCH_001</td></tr>
+<tr><td>TC_SRCH_003</td><td>Search with no matches</td><td>Type “zzqx”</td><td>“No results for zzqx” message and suggestions; no error</td></tr>
+<tr><td>TC_SRCH_004</td><td>Empty search</td><td>Leave the box empty, press Enter</td><td>Nothing happens, or a hint “Type something to search”; no error page</td></tr>
+<tr><td>TC_SRCH_005</td><td>Leading and trailing spaces</td><td>Type “  shoes  ”</td><td>Same results as “shoes”</td></tr>
+<tr><td>TC_SRCH_006</td><td>Special characters</td><td>Type <code>&lt;script&gt;</code> and <code>' OR 1=1</code></td><td>Shown as plain text, no script runs, no database error</td></tr>
+<tr><td>TC_SRCH_007</td><td>Sort results by price</td><td>Search “shoes”, sort Low to High</td><td>Each price is less than or equal to the next one</td></tr>
+</tbody></table></div>
+<p>TC_SRCH_001 has a second check hidden in it: the count. Apps often get this wrong, as in this bug:</p>
+<div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/zero-results.html">Search says “0 results” but lists three products<br><span class="byline">P3 · Minor · Intermediate</span></a><a class="go" href="/?p=zero-results">Spot this bug →</a></div>
+<div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/api-sort-ignored.html">Sort by price (low to high) puts ₹899 after ₹1,299<br><span class="byline">P3 · Minor · Intermediate</span></a><a class="go" href="/?p=api-sort-ignored">Spot this bug →</a></div>
+
+<h2 id="user-story">Writing test cases from a user story</h2>
+<p>In Agile teams you rarely get a long requirement document. You get a user story with acceptance criteria, and you turn each criterion into one or more test cases.</p>
+<pre class="http tpl"><code>User story: As a shopper, I want to apply a coupon so that I pay less.
+Acceptance criteria:
+1. A valid coupon reduces the total by its value.
+2. An expired coupon shows "This coupon has expired".
+3. Only one coupon can be applied per order.
+4. The coupon only applies if the cart is ₹499 or more.</code></pre>
+<div class="tbl"><table>
+<thead><tr><th>Criterion</th><th>Test cases</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Apply SAVE100 on a ₹1,000 cart: total ₹900. Remove it: total back to ₹1,000.</td></tr>
+<tr><td>2</td><td>Apply a coupon that expired yesterday: message shown, total unchanged. Apply one that expires today: still works.</td></tr>
+<tr><td>3</td><td>Apply SAVE100, then try FLAT50: second coupon refused with a message, or it replaces the first. Never both.</td></tr>
+<tr><td>4</td><td>Boundary values: cart ₹498 (refused), ₹499 (works), ₹500 (works). Then remove an item so the cart drops below ₹499: coupon removed or total recalculated.</td></tr>
+</tbody></table></div>
+<p>The last case in row 4 is the one most people miss, and it is where real bugs hide. Asking “what happens after?” is how you get from four criteria to ten useful test cases.</p>
+<div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/fe-expired-coupon.html">Coupon that expired on 15 Nov is still applied<br><span class="byline">P2 · Major · Intermediate</span></a><a class="go" href="/?p=fe-expired-coupon">Spot this bug →</a></div>
 
 <h2 id="design">Where test cases come from</h2>
 <p>You do not have to invent test cases from nothing. Four simple techniques produce most of them:</p>
@@ -133,15 +169,21 @@ Actual result:
 Status: Pass / Fail / Blocked / Not run
 Priority: High / Medium / Low</code></pre>
 <p>Want to practise? Take any bug from the <a href="/bugs/">Bug library</a> and write the test case that would have caught it. Then try the full set in our <a href="/articles/test-cases-for-login-page.html">40 login page test cases</a>.</p>
-
+<section class="quiz" aria-labelledby="quiz"><h2 id="quiz">Quick check: 4 questions</h2>
+<p class="byline">Pick your answer, then tap “Show answer”.</p>
+<ol><li><p class="q">Which expected result is written well?</p><ol class="opts" type="A"><li>The discount is correct</li><li>The page works</li><li>15% of ₹1,200 = ₹180 off, You pay ₹1,020</li><li>Check the total</li></ol><details><summary>Show answer</summary><p><strong>C. 15% of ₹1,200 = ₹180 off, You pay ₹1,020</strong> Anyone can compare the screen with it and agree on pass or fail.</p></details></li>
+<li><p class="q">An age field accepts 18 to 60. Which set uses boundary value analysis?</p><ol class="opts" type="A"><li>25, 30, 35</li><li>17, 18, 60, 61</li><li>0, 100, 1000</li><li>18 only</li></ol><details><summary>Show answer</summary><p><strong>B. 17, 18, 60, 61</strong> Bugs hide at the edges, so test just inside and just outside each limit.</p></details></li>
+<li><p class="q">“Check that the cart total is correct” is a…</p><ol class="opts" type="A"><li>Test case</li><li>Test script</li><li>Test scenario</li><li>Bug report</li></ol><details><summary>Show answer</summary><p><strong>C. Test scenario</strong> It says what to test in one line. Test cases add the steps, data and expected result.</p></details></li>
+<li><p class="q">One test case checks login, profile edit and logout. What is the problem?</p><ol class="opts" type="A"><li>Nothing, it saves time</li><li>A failure will not show which part broke</li><li>It has no test data</li><li>It should be automated</li></ol><details><summary>Show answer</summary><p><strong>B. A failure will not show which part broke</strong> Keep one check per test case so a failure points to one place.</p></details></li></ol></section>
 <h2 id="faq">Frequently asked questions</h2>
 <details class="faq" open><summary>What is the format of a test case?</summary><p>Test case ID, title, module or requirement, preconditions, test data, steps, expected result, actual result, status and priority.</p></details>
 <details class="faq"><summary>What is the difference between a test case and a test scenario?</summary><p>A test scenario says what to test in one line, such as “check the cart total”. A test case says exactly how, with steps, data and an expected result. One scenario usually has several test cases.</p></details>
 <details class="faq"><summary>How many test cases should one feature have?</summary><p>There is no fixed number. Cover each requirement with positive cases, negative cases and boundary values. A simple form can need 20 to 40 cases.</p></details>
+<details class="faq"><summary>What is a simple example of a test case?</summary><p>Title: Search with no matches. Steps: type “zzqx” in the search box and press Enter. Expected result: a “No results” message with suggestions, and no error page.</p></details>
 <details class="faq"><summary>Which tools are used to write test cases?</summary><p>Excel or Google Sheets for small teams, and TestRail, Zephyr, Xray or Azure Test Plans in larger companies.</p></details>
 </article>
 <section class="more related"><h2>Keep reading</h2>
-<ul class="buglist"><li><a href="/articles/test-cases-for-login-page.html">40 test cases for a login page (functional, negative, security and UI)</a><span>Testing basics · 6 min</span></li><li><a href="/articles/how-to-write-a-bug-report.html">How to write a bug report, with a real example and template</a><span>Testing basics · 7 min</span></li><li><a href="/articles/manual-testing-interview-questions.html">35 manual testing interview questions for freshers, with answers</a><span>Testing basics · 8 min</span></li><li><a href="/bugs/#frontend">Frontend bugs to turn into test cases</a><span>Bug library</span></li></ul></section>
+<ul class="buglist"><li><a href="/articles/test-cases-for-login-page.html">40 test cases for a login page (functional, negative, security and UI)</a><span>Testing basics · 10 min</span></li><li><a href="/articles/how-to-write-a-bug-report.html">How to write a bug report, with a real example and template</a><span>Testing basics · 7 min</span></li><li><a href="/articles/manual-testing-interview-questions.html">35 manual testing interview questions for freshers, with answers</a><span>Testing basics · 11 min</span></li><li><a href="/bugs/#frontend">Frontend bugs to turn into test cases</a><span>Bug library</span></li></ul></section>
 </main>
 <footer class="site">
   <nav aria-label="Site"><a href="/">Play</a><a href="/articles/">Articles</a><a href="/bugs/">Bug library</a><a href="/about.html">About</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></nav>
