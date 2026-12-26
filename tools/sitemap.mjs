@@ -3,6 +3,9 @@
 import fs from 'node:fs';
 
 const SITE = 'https://quizzifytech.com/';
+// Articles carry their updated date, so Google sees when one changed (it uses lastmod, not changefreq or priority).
+const modified = u => (u.startsWith('articles/') && u.endsWith('.html') && fs.existsSync(u)
+  ? (fs.readFileSync(u, 'utf8').match(/<meta property="article:modified_time" content="([\d-]+)">/) || [])[1] : '') || '';
 const list = dir => fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'index.html').sort() : [];
 
 export function writeSitemap(bugIds) {
@@ -11,6 +14,6 @@ export function writeSitemap(bugIds) {
     .concat(list('articles').map(f => ['articles/' + f, 'monthly', '0.7']))
     .concat(bugs.map(f => ['bugs/' + f, 'monthly', '0.6']));
   fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls.map(([u, f, pr]) => `  <url><loc>${SITE}${u}</loc><changefreq>${f}</changefreq><priority>${pr}</priority></url>`).join('\n') + '\n</urlset>\n');
+    urls.map(([u, f, pr]) => `  <url><loc>${SITE}${u}</loc>${modified(u) ? `<lastmod>${modified(u)}</lastmod>` : ''}<changefreq>${f}</changefreq><priority>${pr}</priority></url>`).join('\n') + '\n</urlset>\n');
   return urls.length;
 }

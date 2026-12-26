@@ -7,14 +7,14 @@
   <url><loc>https://quizzifytech.com/contact.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://quizzifytech.com/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://quizzifytech.com/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://quizzifytech.com/articles/bug-life-cycle.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://quizzifytech.com/articles/bug-severity-vs-priority.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://quizzifytech.com/articles/common-api-bugs.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://quizzifytech.com/articles/error-defect-bug-failure.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://quizzifytech.com/articles/how-to-write-a-bug-report.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://quizzifytech.com/articles/how-to-write-a-test-case.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://quizzifytech.com/articles/manual-testing-interview-questions.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://quizzifytech.com/articles/test-cases-for-login-page.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://quizzifytech.com/articles/bug-life-cycle.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://quizzifytech.com/articles/bug-severity-vs-priority.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://quizzifytech.com/articles/common-api-bugs.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://quizzifytech.com/articles/error-defect-bug-failure.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://quizzifytech.com/articles/how-to-write-a-bug-report.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://quizzifytech.com/articles/how-to-write-a-test-case.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://quizzifytech.com/articles/manual-testing-interview-questions.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://quizzifytech.com/articles/test-cases-for-login-page.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://quizzifytech.com/bugs/greeting.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://quizzifytech.com/bugs/cta-typo.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://quizzifytech.com/bugs/pagination.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
