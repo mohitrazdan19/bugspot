@@ -9,7 +9,7 @@ export default {
   updated: '2026-12-22',
   featured: true,
   lede: 'These are the questions freshers are asked most often in manual testing and QA interviews, with short answers you can say out loud and real bugs you can use as examples.',
-  related: ['error-defect-bug-failure', 'bug-severity-vs-priority', 'test-cases-for-login-page', 'bug-life-cycle', 'how-to-write-a-bug-report', 'how-to-write-a-test-case'],
+  related: ['api-testing-interview-questions', 'smoke-vs-sanity-testing', 'error-defect-bug-failure', 'bug-severity-vs-priority', 'test-cases-for-login-page', 'bug-life-cycle', 'how-to-write-a-bug-report', 'how-to-write-a-test-case'],
   libraryLinks: [['/', 'Practise spotting bugs: today’s 8-bug quiz', 'Free, no sign-up']],
   body: `
 <p>Most fresher interviews for QA, manual testing and software tester roles follow the same pattern: basics first, then test cases and bugs, then process, then one or two “how would you test this?” scenarios. The answers below are short on purpose. Say the one-line answer, then add an example. Examples are what make an interviewer remember you.</p>
@@ -27,9 +27,9 @@ export default {
 <p><strong>8. What are the levels of testing?</strong><br>Unit testing (single function, by developers), integration testing (modules working together), system testing (the whole product) and acceptance testing (by the client or users, also called UAT).</p>
 <p><strong>9. What is the difference between functional and non-functional testing?</strong><br>Functional testing checks what the system does (login, payment, search). Non-functional testing checks how well it does it (speed, security, usability, compatibility).</p>
 <p><strong>10. What is black box, white box and grey box testing?</strong><br>Black box: test without seeing the code. White box: test with knowledge of the code, such as paths and conditions. Grey box: some knowledge, for example checking the database or API while testing the screen.</p>
-<p><strong>11. What is the difference between smoke and sanity testing?</strong><br>Smoke testing is a quick, broad check that a new build is stable enough to test at all. Sanity testing is a quick, narrow check that a specific fix or feature works before deeper testing.</p>
+<p><strong>11. What is the difference between smoke and sanity testing?</strong><br>Smoke testing is a quick, broad check that a new build is stable enough to test at all. Sanity testing is a quick, narrow check that a specific fix or feature works before deeper testing. <a href="/articles/smoke-vs-sanity-testing.html">Smoke vs sanity testing explained</a>.</p>
 <p><strong>12. What is regression testing?</strong><br>Re-testing existing features after a change, to make sure the change did not break something that used to work.</p>
-<p><strong>13. What is the difference between retesting and regression testing?</strong><br>Retesting checks that a specific bug is fixed, using the same steps. Regression checks that the fix did not break anything else.</p>
+<p><strong>13. What is the difference between retesting and regression testing?</strong><br>Retesting checks that a specific bug is fixed, using the same steps. Regression checks that the fix did not break anything else. <a href="/articles/retesting-vs-regression-testing.html">Retesting vs regression testing explained</a>.</p>
 <p><strong>14. What is exploratory testing?</strong><br>Learning, designing and running tests at the same time, without written test cases, guided by curiosity and experience. It finds bugs that scripted tests miss.</p>
 <p><strong>15. What is ad hoc testing?</strong><br>Informal testing without any plan or documentation, often trying random inputs to break the product.</p>
 
@@ -38,7 +38,7 @@ export default {
 <h2 id="cases">Test cases and test design</h2>
 <p><strong>16. What is a test case? What fields does it have?</strong><br>Steps, data and an expected result that check one thing. Fields: ID, title, preconditions, test data, steps, expected result, actual result, status, priority. <a href="/articles/how-to-write-a-test-case.html">How to write a test case</a>.</p>
 <p><strong>17. What is the difference between a test case and a test scenario?</strong><br>A scenario is what to test in one line. A test case is exactly how, with steps and an expected result.</p>
-<p><strong>18. What is boundary value analysis?</strong><br>Testing at the edges of allowed ranges, because that is where bugs hide. For an age field of 18 to 60, test 17, 18, 60 and 61.</p>
+<p><strong>18. What is boundary value analysis?</strong><br>Testing at the edges of allowed ranges, because that is where bugs hide. For an age field of 18 to 60, test 17, 18, 60 and 61. <a href="/articles/boundary-value-analysis.html">Boundary value analysis with examples</a>.</p>
 {{bug:age-250}}
 <p><strong>19. What is equivalence partitioning?</strong><br>Dividing inputs into groups that should behave the same and testing one value from each group, to cut the number of tests without losing coverage.</p>
 <p><strong>20. What is a traceability matrix (RTM)?</strong><br>A table that maps each requirement to its test cases, so you can prove every requirement was tested.</p>

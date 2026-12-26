@@ -1,7 +1,7 @@
 export default {
   slug: 'api-testing-interview-questions',
   title: 'API testing interview questions and answers, with real bug examples',
-  seoTitle: 'API testing interview questions and answers (with examples)',
+  seoTitle: 'API testing interview questions and answers',
   description: 'API testing interview questions for freshers and experienced testers: HTTP methods, status codes, auth, Postman, security and the bugs interviewers love.',
   topic: 'api',
   kind: 'Interview prep',

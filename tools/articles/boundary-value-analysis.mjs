@@ -1,8 +1,8 @@
 export default {
   slug: 'boundary-value-analysis',
   title: 'Boundary value analysis and equivalence partitioning, with worked examples',
-  seoTitle: 'Boundary value analysis with examples (and equivalence partitioning)',
-  description: 'Learn boundary value analysis and equivalence partitioning with worked examples: age fields, cart limits, free delivery rules and dates, plus interview answers.',
+  seoTitle: 'Boundary value analysis with examples',
+  description: 'Boundary value analysis and equivalence partitioning with worked examples: age fields, cart limits, delivery rules, dates and interview answers.',
   topic: 'basics',
   kind: 'Guide',
   published: '2026-12-26',
