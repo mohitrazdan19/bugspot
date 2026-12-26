@@ -140,6 +140,21 @@ details.faq { border: 1px solid var(--line); border-radius: 14px; padding: 12px 
 details.faq summary { font-weight: 700; cursor: pointer; }
 details.faq p { margin: 8px 0 2px; }
 .related h2 { margin: 0 0 4px; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 12px 0; }
+.flow .st { font: 700 14px/1 var(--body); padding: 9px 12px; border-radius: 999px; background: #f6f2ff; border: 1px solid var(--line); color: var(--ink); }
+.flow .st.end { background: #e9fbf3; border-color: #c7ecdc; }
+.flow .st.side { background: #fff0f3; border-color: #f7cfd9; }
+.flow .ar { color: #7c5cff; font-weight: 700; padding: 0 2px; }
+.flow .lbl { flex-basis: 100%; font: 700 11px/1.2 var(--body); letter-spacing: 1px; text-transform: uppercase; color: #5b3fe0; margin-top: 6px; }
+.flow .lbl:first-child { margin-top: 0; }
+.quiz { margin-top: 30px; background: linear-gradient(135deg, #f3eeff, #fff0f6); border: 1px solid var(--line); border-radius: 18px; padding: 4px 20px 16px; }
+.quiz h2 { margin-top: 18px; }
+.quiz > ol { padding-left: 22px; }
+.quiz > ol > li { margin: 0 0 16px; }
+.quiz .q { font-weight: 700; margin: 0 0 6px; }
+.quiz .opts { margin: 0 0 8px; padding-left: 24px; }
+.quiz details summary { cursor: pointer; font: 700 14px/1 var(--body); color: #5b3fe0; display: inline-block; padding: 8px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+.quiz details p { margin: 8px 0 0; background: #fff; border-radius: 12px; padding: 10px 12px; border: 1px solid var(--line); }
 @media (max-width: 640px) { .post article { padding: 22px 16px; } .post h1 { font-size: 29px; } .post .lede { font-size: 17px; } .post h2 { font-size: 22px; } .toc ol { columns: 1; } .example { grid-template-columns: 1fr; gap: 6px; } .example a.go { justify-self: start; } .tryit { flex-direction: column; align-items: flex-start; } .tryit .play { margin-left: 0; } .post .cover { aspect-ratio: 16/9; } }
 .card .cover b { display: none; } .card .cover { aspect-ratio: 16/8; }
 @media (max-width: 640px) {

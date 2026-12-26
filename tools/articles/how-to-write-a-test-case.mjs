@@ -6,6 +6,7 @@ export default {
   topic: 'basics',
   kind: 'Guide',
   published: '2026-11-26',
+  updated: '2026-12-22',
   lede: 'A test case is a small, repeatable experiment: do these steps with this data, and expect this result. Here is the standard format, a worked example and the habits that make test cases useful.',
   related: ['test-cases-for-login-page', 'how-to-write-a-bug-report', 'manual-testing-interview-questions'],
   libraryLinks: [['/bugs/#frontend', 'Frontend bugs to turn into test cases', 'Bug library']],
@@ -51,6 +52,42 @@ export default {
 </tbody></table></div>
 <p>Notice that the expected result is a number you worked out yourself, not “the total is correct”. That is what turns a vague check into a real test. This exact case catches the bug below:</p>
 {{bug:cart-total}}
+
+<h2 id="simple">Simple test case examples for beginners</h2>
+<p>At work most teams keep test cases as rows in a sheet. Here is a small, complete set for a product search box. Each row checks one thing and has an expected result you can judge without asking anyone.</p>
+<div class="tbl"><table>
+<thead><tr><th>ID</th><th>Title</th><th>Steps and data</th><th>Expected result</th></tr></thead>
+<tbody>
+<tr><td>TC_SRCH_001</td><td>Search with an exact product name</td><td>Type “Blue cotton T-shirt”, press Enter</td><td>That product is in the results; result count matches the number of items shown</td></tr>
+<tr><td>TC_SRCH_002</td><td>Search is not case sensitive</td><td>Type “BLUE COTTON t-shirt”</td><td>Same results as TC_SRCH_001</td></tr>
+<tr><td>TC_SRCH_003</td><td>Search with no matches</td><td>Type “zzqx”</td><td>“No results for zzqx” message and suggestions; no error</td></tr>
+<tr><td>TC_SRCH_004</td><td>Empty search</td><td>Leave the box empty, press Enter</td><td>Nothing happens, or a hint “Type something to search”; no error page</td></tr>
+<tr><td>TC_SRCH_005</td><td>Leading and trailing spaces</td><td>Type “  shoes  ”</td><td>Same results as “shoes”</td></tr>
+<tr><td>TC_SRCH_006</td><td>Special characters</td><td>Type <code>&lt;script&gt;</code> and <code>' OR 1=1</code></td><td>Shown as plain text, no script runs, no database error</td></tr>
+<tr><td>TC_SRCH_007</td><td>Sort results by price</td><td>Search “shoes”, sort Low to High</td><td>Each price is less than or equal to the next one</td></tr>
+</tbody></table></div>
+<p>TC_SRCH_001 has a second check hidden in it: the count. Apps often get this wrong, as in this bug:</p>
+{{bug:zero-results}}
+{{bug:api-sort-ignored}}
+
+<h2 id="user-story">Writing test cases from a user story</h2>
+<p>In Agile teams you rarely get a long requirement document. You get a user story with acceptance criteria, and you turn each criterion into one or more test cases.</p>
+<pre class="http tpl"><code>User story: As a shopper, I want to apply a coupon so that I pay less.
+Acceptance criteria:
+1. A valid coupon reduces the total by its value.
+2. An expired coupon shows "This coupon has expired".
+3. Only one coupon can be applied per order.
+4. The coupon only applies if the cart is ₹499 or more.</code></pre>
+<div class="tbl"><table>
+<thead><tr><th>Criterion</th><th>Test cases</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Apply SAVE100 on a ₹1,000 cart: total ₹900. Remove it: total back to ₹1,000.</td></tr>
+<tr><td>2</td><td>Apply a coupon that expired yesterday: message shown, total unchanged. Apply one that expires today: still works.</td></tr>
+<tr><td>3</td><td>Apply SAVE100, then try FLAT50: second coupon refused with a message, or it replaces the first. Never both.</td></tr>
+<tr><td>4</td><td>Boundary values: cart ₹498 (refused), ₹499 (works), ₹500 (works). Then remove an item so the cart drops below ₹499: coupon removed or total recalculated.</td></tr>
+</tbody></table></div>
+<p>The last case in row 4 is the one most people miss, and it is where real bugs hide. Asking “what happens after?” is how you get from four criteria to ten useful test cases.</p>
+{{bug:fe-expired-coupon}}
 
 <h2 id="design">Where test cases come from</h2>
 <p>You do not have to invent test cases from nothing. Four simple techniques produce most of them:</p>
@@ -107,6 +144,13 @@ Priority: High / Medium / Low</code></pre>
     ['What is the format of a test case?', 'Test case ID, title, module or requirement, preconditions, test data, steps, expected result, actual result, status and priority.'],
     ['What is the difference between a test case and a test scenario?', 'A test scenario says what to test in one line, such as “check the cart total”. A test case says exactly how, with steps, data and an expected result. One scenario usually has several test cases.'],
     ['How many test cases should one feature have?', 'There is no fixed number. Cover each requirement with positive cases, negative cases and boundary values. A simple form can need 20 to 40 cases.'],
+    ['What is a simple example of a test case?', 'Title: Search with no matches. Steps: type “zzqx” in the search box and press Enter. Expected result: a “No results” message with suggestions, and no error page.'],
     ['Which tools are used to write test cases?', 'Excel or Google Sheets for small teams, and TestRail, Zephyr, Xray or Azure Test Plans in larger companies.'],
+  ],
+  quiz: [
+    { q: 'Which expected result is written well?', options: ['The discount is correct', 'The page works', '15% of ₹1,200 = ₹180 off, You pay ₹1,020', 'Check the total'], answer: 2, why: 'Anyone can compare the screen with it and agree on pass or fail.' },
+    { q: 'An age field accepts 18 to 60. Which set uses boundary value analysis?', options: ['25, 30, 35', '17, 18, 60, 61', '0, 100, 1000', '18 only'], answer: 1, why: 'Bugs hide at the edges, so test just inside and just outside each limit.' },
+    { q: '“Check that the cart total is correct” is a…', options: ['Test case', 'Test script', 'Test scenario', 'Bug report'], answer: 2, why: 'It says what to test in one line. Test cases add the steps, data and expected result.' },
+    { q: 'One test case checks login, profile edit and logout. What is the problem?', options: ['Nothing, it saves time', 'A failure will not show which part broke', 'It has no test data', 'It should be automated'], answer: 1, why: 'Keep one check per test case so a failure points to one place.' },
   ],
 };

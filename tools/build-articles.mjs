@@ -5,6 +5,7 @@
 // Inside an article body you can use:
 //   {{bug:<puzzle id>}}  a "Real example" card linking to the Bug library page and the playable puzzle
 //   {{try}}              the "Play today's quiz" banner
+//   {{quiz}}             the "Quick check" questions from the article's quiz field (added before the FAQ if not placed)
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { writeSitemap } from './sitemap.mjs';
@@ -91,6 +92,14 @@ function bugCard(id) {
 }
 const TRY = `<div class="tryit"><span class="bugicon">${LOGO}</span><p><strong>Think you would catch these?</strong><br>Today’s quiz hides 8 bugs in fake app screens. Free, no sign-up.</p><a class="play" href="/">Play today’s quiz</a></div>`;
 
+// Quick check: a few multiple choice questions. The answer opens on tap, so it works without JavaScript.
+function quizBlock(quiz) {
+  if (!quiz || !quiz.length) return '';
+  return `<section class="quiz" aria-labelledby="quiz"><h2 id="quiz">Quick check: ${quiz.length} questions</h2>
+<p class="byline">Pick your answer, then tap “Show answer”.</p>
+<ol>${quiz.map(x => `<li><p class="q">${x.q}</p><ol class="opts" type="A">${x.options.map(o => `<li>${o}</li>`).join('')}</ol><details><summary>Show answer</summary><p><strong>${String.fromCharCode(65 + x.answer)}. ${x.options[x.answer]}</strong> ${x.why}</p></details></li>`).join('\n')}</ol></section>`;
+}
+
 const files = fs.readdirSync('tools/articles').filter(f => f.endsWith('.mjs')).sort();
 const ARTICLES = [];
 for (const f of files) {
@@ -99,7 +108,9 @@ for (const f of files) {
   for (const k of ['slug', 'title', 'description', 'topic', 'published', 'lede', 'body']) if (!a[k]) throw new Error(f + ': missing ' + k);
   if (!TOPICS[a.topic]) throw new Error(f + ': unknown topic ' + a.topic);
   if (a.description.length > 160) console.warn(`warning: ${f} description is ${a.description.length} chars (Google shows about 155)`);
-  const body = a.body.replace(/\{\{bug:([\w-]+)\}\}/g, (_, id) => bugCard(id)).replace(/\{\{try\}\}/g, TRY);
+  for (const x of a.quiz || []) if (!(x.answer >= 0 && x.answer < x.options.length)) throw new Error(f + ': quiz answer out of range for ' + x.q);
+  let body = a.body.replace(/\{\{bug:([\w-]+)\}\}/g, (_, id) => bugCard(id)).replace(/\{\{try\}\}/g, TRY);
+  body = body.includes('{{quiz}}') ? body.replace('{{quiz}}', quizBlock(a.quiz)) : body + quizBlock(a.quiz);
   const words = (body.replace(/<[^>]+>/g, ' ') + ' ' + (a.faq || []).flat().join(' ')).split(/\s+/).filter(Boolean).length;
   ARTICLES.push({ ...a, html: body, words, mins: Math.max(3, Math.round(words / 200)), updated: a.updated || a.published });
 }
