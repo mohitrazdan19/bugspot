@@ -3,7 +3,7 @@
 // No packages needed. It reads the PUZZLES data straight out of index.html.
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { writeSitemap } from './sitemap.mjs';
+import { writeSitemap, INDEX_BUG_PAGES } from './sitemap.mjs';
 
 const SITE = 'https://quizzifytech.com/';
 const src = fs.readFileSync('index.html', 'utf8');
@@ -80,6 +80,7 @@ function fitDesc(...parts) {
 }
 
 function page(path, title, desc, body, ld, type = 'article') {
+  const single = path !== 'bugs/';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -88,7 +89,7 @@ function page(path, title, desc, body, ld, type = 'article') {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}${path}">
-<meta property="og:type" content="${type}">
+${single && !INDEX_BUG_PAGES ? '<meta name="robots" content="noindex,follow">\n' : ''}<meta property="og:type" content="${type}">
 <meta property="og:site_name" content="QuizzifyTech">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -107,7 +108,7 @@ ${FAV}
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/pages.css">
 ${ld ? '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>\n' : ''}<script src="/gtm.js"></script>
-${ADS}
+${single && !INDEX_BUG_PAGES ? '' : ADS}
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i></div>

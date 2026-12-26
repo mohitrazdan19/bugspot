@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retesting vs regression testing: difference with examples | QuizzifyTech</title>
+<meta name="description" content="Retesting checks that a fixed bug is really fixed. Regression testing checks the fix did not break anything else. Examples, a table and interview answers.">
+<link rel="canonical" href="https://quizzifytech.com/articles/retesting-vs-regression-testing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QuizzifyTech">
+<meta property="og:title" content="Retesting vs regression testing: difference with examples">
+<meta property="og:description" content="Retesting checks that a fixed bug is really fixed. Regression testing checks the fix did not break anything else. Examples, a table and interview answers.">
+<meta property="og:url" content="https://quizzifytech.com/articles/retesting-vs-regression-testing.html">
+<meta property="og:image" content="https://quizzifytech.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:modified_time" content="2026-12-26">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Retesting vs regression testing: what each one checks, with examples","description":"Retesting checks that a fixed bug is really fixed. Regression testing checks the fix did not break anything else. Examples, a table and interview answers.","image":"https://quizzifytech.com/og.png","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@type":"Organization","name":"QuizzifyTech","url":"https://quizzifytech.com/"},"publisher":{"@type":"Organization","name":"QuizzifyTech","url":"https://quizzifytech.com/"},"mainEntityOfPage":"https://quizzifytech.com/articles/retesting-vs-regression-testing.html","articleSection":"Testing basics","wordCount":1494}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Articles","item":"https://quizzifytech.com/articles/"},{"@type":"ListItem","position":2,"name":"Retesting vs regression testing: what each one checks, with examples","item":"https://quizzifytech.com/articles/retesting-vs-regression-testing.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is retesting in software testing?","acceptedAnswer":{"@type":"Answer","text":"Retesting, or confirmation testing, is running the test that failed again on a new build to confirm that a specific bug has been fixed."}},{"@type":"Question","name":"What is regression testing?","acceptedAnswer":{"@type":"Answer","text":"Regression testing is re-running tests on features that already worked, after any change, to make sure the change has not broken them."}},{"@type":"Question","name":"Is retesting part of regression testing?","acceptedAnswer":{"@type":"Answer","text":"No. They are separate activities that often happen in the same cycle. Retesting checks the fixed bug; regression checks the rest of the product."}},{"@type":"Question","name":"Can regression testing be automated?","acceptedAnswer":{"@type":"Answer","text":"Yes, and it usually should be, because the same tests run on every release. Retesting is usually manual."}},{"@type":"Question","name":"What is risk-based regression testing?","acceptedAnswer":{"@type":"Answer","text":"Choosing regression tests by risk when there is no time to run everything: the changed area, anything that shares its data, the most critical features and areas with a history of bugs."}}]}</script>
+<script src="/gtm.js"></script>
+<meta name="google-adsense-account" content="ca-pub-3028142354862663">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3028142354862663" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+<div class="wrap">
+<header class="top"><a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.2c-2.6 0-4.4 1.9-4.4 4.6S9.4 19 12 19s4.4-3.6 4.4-6.2S14.6 8.2 12 8.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 8.2V19M9.3 6.4a2.7 2.7 0 0 1 5.4 0M7.6 12.3 4 10.6M16.4 12.3 20 10.6M8 16.4l-3.4 1.6M16 16.4l3.4 1.6"/></svg>QuizzifyTech</a><nav class="topnav"><a class="lnk lib" href="/bugs/">Bug library</a><a class="lnk" href="/articles/" aria-current="page">Articles</a><a class="play" href="/">Play<span class="long"> today’s quiz</span></a></nav></header>
+<main class="post">
+<p class="crumbs"><a href="/articles/">Articles</a> › <a href="/articles/#basics">Testing basics</a></p>
+<article>
+<p class="eyebrow">Testing basics · Explainer</p>
+<h1>Retesting vs regression testing: what each one checks, with examples</h1>
+<p class="lede">Retesting and regression testing both happen after a change, and both reuse tests you have run before. But they look in opposite directions. Retesting looks at the bug that was fixed. Regression testing looks at everything around it.</p>
+<div class="author"><i>Q</i><span><strong>QuizzifyTech team</strong><br><time datetime="2026-12-26">Published 26 Dec 2026</time> · 7 min read</span></div>
+<div class="cover c-career"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M7 8h1.5M7 11h1.5M15.5 8H17M15.5 11H17"/></svg><b>Testing basics</b></div>
+<nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#short">The short answer</a></li><li><a href="#example">One example: a refund fix in a banking app</a></li><li><a href="#table">Retesting vs regression testing: side by side</a></li><li><a href="#choose">How to pick regression tests when you cannot run them all</a></li><li><a href="#types">Kinds of regression testing you will hear about</a></li><li><a href="#automation">Why regression is where automation pays off</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#interview">How to answer in an interview</a></li><li><a href="#quiz">Quick check: 3 questions</a></li></ol></nav>
+
+<p>If you have ever fixed one thing at home and broken another, such as tightening a tap and loosening the pipe behind it, you already understand why software teams need both kinds of testing. This guide explains the difference with one banking app example, shows how to choose regression tests when there is no time to run everything, and ends with interview answers you can use.</p>
+
+<h2 id="short">The short answer</h2>
+<p><strong>Retesting</strong> (also called confirmation testing) means running the failed test again on the new build to confirm that a specific bug is now fixed. It is planned, it uses the exact steps from the bug report and it only happens for bugs that were found and fixed.</p>
+<p><strong>Regression testing</strong> means re-running tests on parts of the product that used to work, to make sure a change, such as a bug fix, a new feature or a library upgrade, has not broken them. It looks for <em>new</em> problems in <em>old</em> areas.</p>
+<p>Memory trick: <strong>retest the bug, regress the rest.</strong></p>
+
+<h2 id="example">One example: a refund fix in a banking app</h2>
+<p>A tester finds this bug in a payments app: a customer paid ₹899 using a coupon, cancelled the order and was refunded ₹1,099, the full price before the coupon. The developer changes the refund rule to “refund the amount actually charged” and ships build 7.3.2.</p>
+<div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/refund-more.html">Refund (₹1,099) is higher than the amount paid (₹899)<br><span class="byline">P1 · Critical · Intermediate</span></a><a class="go" href="/?p=refund-more">Spot this bug →</a></div>
+
+<h3><span class="n">1</span> Retesting the bug</h3>
+<p>The tester follows the original steps on build 7.3.2: pay ₹899 with the coupon, cancel, check the refund. It is now ₹899. The retest <strong>passes</strong>, and the bug can move to Verified.</p>
+<p>A careful tester does not stop at the one example in the ticket. They also try an order with no coupon, an order with two coupons and a partial refund, because a fix that only handles the reported case is a common reason bugs get reopened.</p>
+
+<h3><span class="n">2</span> Regression testing around the fix</h3>
+<p>The refund code also touches the wallet balance, the transaction history and the monthly statement. So the tester re-runs the existing tests for those areas:</p>
+<ul>
+  <li>Normal payments without a refund still charge the right amount.</li>
+  <li>The wallet balance goes up by the refund, once.</li>
+  <li>The transaction list shows the payment and the refund as separate lines.</li>
+  <li>The monthly statement totals still add up.</li>
+  <li>Cash-back offers that use the same amount field still work.</li>
+</ul>
+<p>The transaction list now shows the refund twice. The refund fix did not break refunds; it broke something next to them. That is a <strong>regression</strong>, and it gets its own new bug report, linked to the original.</p>
+<div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/dup-row.html">Order ORD-5521 appears twice in the order history<br><span class="byline">P2 · Major · Intermediate</span></a><a class="go" href="/?p=dup-row">Spot this bug →</a></div>
+
+<div class="tryit"><span class="bugicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.2c-2.6 0-4.4 1.9-4.4 4.6S9.4 19 12 19s4.4-3.6 4.4-6.2S14.6 8.2 12 8.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 8.2V19M9.3 6.4a2.7 2.7 0 0 1 5.4 0M7.6 12.3 4 10.6M16.4 12.3 20 10.6M8 16.4l-3.4 1.6M16 16.4l3.4 1.6"/></svg></span><p><strong>Think you would catch these?</strong><br>Today’s quiz hides 8 bugs in fake app screens. Free, no sign-up.</p><a class="play" href="/">Play today’s quiz</a></div>
+
+<h2 id="table">Retesting vs regression testing: side by side</h2>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Retesting</th><th>Regression testing</th></tr></thead>
+<tbody>
+<tr><td><strong>Purpose</strong></td><td>Confirm a specific bug is fixed</td><td>Confirm nothing else broke because of a change</td></tr>
+<tr><td><strong>Which tests</strong></td><td>The test cases that failed</td><td>Tests that passed before, in affected and critical areas</td></tr>
+<tr><td><strong>When</strong></td><td>After a bug fix</td><td>After any change: fix, feature, configuration, upgrade</td></tr>
+<tr><td><strong>Known bug?</strong></td><td>Yes, you know exactly what to look for</td><td>No, you are looking for unexpected side effects</td></tr>
+<tr><td><strong>Automation</strong></td><td>Usually manual, often a one-off</td><td>A strong candidate for automation because it repeats</td></tr>
+<tr><td><strong>Priority</strong></td><td>Done first, because the fix must work</td><td>Done after, or in parallel on larger releases</td></tr>
+<tr><td><strong>Also called</strong></td><td>Confirmation testing</td><td>Regression suite, regression run</td></tr>
+</tbody></table></div>
+
+<h2 id="choose">How to pick regression tests when you cannot run them all</h2>
+<p>Few teams have time to run every test after every change. Experienced testers pick a regression set using four questions:</p>
+<ol>
+  <li><strong>What did the change touch?</strong> Ask the developer which modules, tables or APIs were changed. Test those areas first.</li>
+  <li><strong>What shares data with it?</strong> The refund rule shares the amount field with wallets, statements and cash-back. Anything that reads or writes the same data is at risk.</li>
+  <li><strong>What would hurt most if it broke?</strong> Sign-in, payments and anything that moves money or personal data stay in every regression run, even if they look unrelated.</li>
+  <li><strong>What has broken before?</strong> Areas with a history of bugs tend to keep producing them. Keep their tests in the set.</li>
+</ol>
+<p>This is often called <strong>risk-based regression</strong>. It is the honest answer when an interviewer asks “what do you do if there is no time for full regression?”</p>
+
+<h2 id="types">Kinds of regression testing you will hear about</h2>
+<ul>
+  <li><strong>Full regression:</strong> run the whole suite, usually before a major release.</li>
+  <li><strong>Partial or selective regression:</strong> run tests for the changed area and its neighbours, as in the refund example.</li>
+  <li><strong>Unit regression:</strong> developers re-run unit tests for the changed code, usually automatically on every commit.</li>
+  <li><strong>Sanity testing:</strong> a very small, focused check of one change, often described as a narrow kind of regression. See <a href="/articles/smoke-vs-sanity-testing.html">smoke vs sanity testing</a>.</li>
+</ul>
+
+<h2 id="automation">Why regression is where automation pays off</h2>
+<p>A regression suite runs again and again, on every release, with the same steps and the same expected results. That is exactly what automated tests are good at. Retesting, on the other hand, is usually a one-time check of a specific fix, so automating it is rarely worth the effort, with one exception: when a bug is fixed, add a test for it to the regression suite so that it can never quietly come back. Many teams make this a rule: no bug is closed without a test that would have caught it.</p>
+<div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/be-double-charge.html">Retry with the same idempotency key charges the customer twice<br><span class="byline">P1 · Critical · Experienced</span></a><a class="go" href="/?p=be-double-charge">Spot this bug →</a></div>
+
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+  <li><strong>Closing a bug after retesting only the exact example.</strong> Try nearby values and the opposite case too.</li>
+  <li><strong>Logging a regression as a reopen.</strong> If the original bug is fixed but something else broke, that is a new bug. Reopening the old ticket hides the new problem.</li>
+  <li><strong>Skipping regression for “small” fixes.</strong> A one-line change to a shared function can break ten screens.</li>
+  <li><strong>Never pruning the regression suite.</strong> Tests for removed features waste time and make the suite slow and flaky.</li>
+</ul>
+
+<h2 id="interview">How to answer in an interview</h2>
+<p><strong>Q: What is the difference between retesting and regression testing?</strong> “Retesting confirms that a specific bug is fixed by running the failed test again. Regression testing checks that the fix, or any other change, has not broken features that used to work. Retesting looks at the bug; regression looks at everything around it.” Add one example, like the refund fix.</p>
+<p><strong>Q: Which one is done first?</strong> Retesting, because there is no point checking side effects of a fix that does not work.</p>
+<p><strong>Q: Can retesting be automated?</strong> It can, but it is usually a one-off manual check. The test you write for the fix should then join the automated regression suite.</p>
+<p><strong>Q: You found a new problem while retesting a fix. Do you reopen the bug?</strong> Only if the original bug still happens. A different problem caused by the fix is a regression and gets a new ticket, linked to the old one.</p>
+<section class="quiz" aria-labelledby="quiz"><h2 id="quiz">Quick check: 3 questions</h2>
+<p class="byline">Pick your answer, then tap “Show answer”.</p>
+<ol><li><p class="q">You run the steps from a bug report on the new build to see if the bug is gone. What is this?</p><ol class="opts" type="A"><li>Regression testing</li><li>Retesting</li><li>Smoke testing</li><li>Load testing</li></ol><details><summary>Show answer</summary><p><strong>B. Retesting</strong> Running the failed test again to confirm a specific fix is retesting (confirmation testing).</p></details></li>
+<li><p class="q">The refund bug is fixed, but now the history shows the refund twice. What do you do?</p><ol class="opts" type="A"><li>Reopen the refund bug</li><li>Ignore it, it is a different area</li><li>Log a new regression bug and link it</li><li>Mark the refund bug Deferred</li></ol><details><summary>Show answer</summary><p><strong>C. Log a new regression bug and link it</strong> The original bug is fixed. The new problem is a regression, so it gets its own ticket linked to the first.</p></details></li>
+<li><p class="q">Which is the better candidate for automation?</p><ol class="opts" type="A"><li>Retesting a one-off fix</li><li>The regression suite</li><li>Both equally</li><li>Neither</li></ol><details><summary>Show answer</summary><p><strong>B. The regression suite</strong> Regression tests repeat on every release, so automating them saves the most time.</p></details></li></ol></section>
+<h2 id="faq">Frequently asked questions</h2>
+<details class="faq" open><summary>What is retesting in software testing?</summary><p>Retesting, or confirmation testing, is running the test that failed again on a new build to confirm that a specific bug has been fixed.</p></details>
+<details class="faq"><summary>What is regression testing?</summary><p>Regression testing is re-running tests on features that already worked, after any change, to make sure the change has not broken them.</p></details>
+<details class="faq"><summary>Is retesting part of regression testing?</summary><p>No. They are separate activities that often happen in the same cycle. Retesting checks the fixed bug; regression checks the rest of the product.</p></details>
+<details class="faq"><summary>Can regression testing be automated?</summary><p>Yes, and it usually should be, because the same tests run on every release. Retesting is usually manual.</p></details>
+<details class="faq"><summary>What is risk-based regression testing?</summary><p>Choosing regression tests by risk when there is no time to run everything: the changed area, anything that shares its data, the most critical features and areas with a history of bugs.</p></details>
+</article>
+<section class="more related"><h2>Keep reading</h2>
+<ul class="buglist"><li><a href="/articles/smoke-vs-sanity-testing.html">Smoke vs sanity testing: the difference, with a real release example</a><span>Testing basics · 9 min</span></li><li><a href="/articles/bug-life-cycle.html">Bug life cycle (defect life cycle) explained with every status</a><span>Testing basics · 9 min</span></li><li><a href="/articles/how-to-write-a-test-case.html">How to write a test case, with format and examples</a><span>Testing basics · 9 min</span></li><li><a href="/bugs/">Real bugs to practise on</a><span>Bug library</span></li></ul></section>
+</main>
+<footer class="site">
+  <nav aria-label="Site"><a href="/">Play</a><a href="/articles/">Articles</a><a href="/bugs/">Bug library</a><a href="/about.html">About</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></nav>
+  <p>© 2026 QuizzifyTech. Free daily tech quizzes for testers and developers.</p>
+</footer>
+</div>
+<script src="/notice.js" defer></script>
+</body>
+</html>

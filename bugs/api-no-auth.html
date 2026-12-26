@@ -6,6 +6,7 @@
 <title>Admin users API returns every user without any login</title>
 <meta name="description" content="Admin users API returns every user without any login. Expected: 401 Unauthorized. Actual: 200 OK with all 4,814 users and their emails.">
 <link rel="canonical" href="https://quizzifytech.com/bugs/api-no-auth.html">
+<meta name="robots" content="noindex,follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="QuizzifyTech">
 <meta property="og:title" content="Admin users API returns every user without any login">
@@ -26,8 +27,7 @@
 <link rel="stylesheet" href="/pages.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Admin users API returns every user without any login","description":"Admin users API returns every user without any login. Expected: 401 Unauthorized. Actual: 200 OK with all 4,814 users and their emails.","url":"https://quizzifytech.com/bugs/api-no-auth.html","about":"API testing","isPartOf":{"@type":"WebSite","name":"QuizzifyTech","url":"https://quizzifytech.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bug library","item":"https://quizzifytech.com/bugs/"},{"@type":"ListItem","position":2,"name":"API testing","item":"https://quizzifytech.com/bugs/#api"},{"@type":"ListItem","position":3,"name":"Admin users API returns every user without any login","item":"https://quizzifytech.com/bugs/api-no-auth.html"}]}]}</script>
 <script src="/gtm.js"></script>
-<meta name="google-adsense-account" content="ca-pub-3028142354862663">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3028142354862663" crossorigin="anonymous"></script>
+
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i></div>
@@ -65,6 +65,10 @@
 <ul><li>Read the whole response body, not only the status code.</li><li>Ask for other users’ records on purpose.</li><li>Look for fields that should never leave the server.</li><li>Send values at and past every limit.</li></ul>
 </article>
 
+<section class="more">
+<h2>Learn more in our guides</h2>
+<ul class="buglist"><li><a href="/articles/api-testing-interview-questions.html">API testing interview questions and answers, with real bug examples</a><span>Article</span></li></ul>
+</section>
 <section class="more">
 <h2>More API testing bugs</h2>
 <ul class="buglist"><li><a href="/bugs/api-next-page.html">Last page of orders still gives a “next” link to page 6</a><span>P3 · Intermediate</span></li><li><a href="/bugs/api-500-login.html">Wrong password returns 500 Internal Server Error instead of 401</a><span>P3 · Intermediate</span></li><li><a href="/bugs/api-mass-assign.html">Normal user makes themselves admin by adding &quot;role&quot; to a profile update</a><span>P1 · Experienced</span></li></ul>
