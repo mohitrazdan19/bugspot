@@ -7,7 +7,7 @@ export default {
   kind: 'Explainer',
   published: '2026-12-26',
   lede: 'Smoke testing and sanity testing are both quick, shallow checks, which is why people mix them up. The difference is the question each one answers. Smoke asks “is this build worth testing at all?” Sanity asks “does this one change make sense?”',
-  related: ['retesting-vs-regression-testing', 'bug-life-cycle', 'manual-testing-interview-questions'],
+  related: ['retesting-vs-regression-testing', 'stlc-phases', 'bug-life-cycle', 'manual-testing-interview-questions'],
   libraryLinks: [['/bugs/', 'Practise on real bugs in the Bug library', 'Bug library']],
   body: `
 <p>Almost every manual testing interview for freshers includes this question, and many experienced testers still answer it by repeating textbook lines they do not use at work. This guide explains both terms with one food delivery app that we follow through a week of releases, so you can see when each kind of test happens, who does it and what it looks like on a real checklist.</p>

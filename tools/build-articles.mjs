@@ -46,7 +46,8 @@ const FOOT = `<footer class="site">
   <nav aria-label="Site"><a href="/">Play</a><a href="/articles/">Articles</a><a href="/bugs/">Bug library</a><a href="/about.html">About</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></nav>
   <p>© 2026 QuizzifyTech. Free daily tech quizzes for testers and developers.</p>
 </footer>`;
-const ORG = { '@type': 'Organization', name: 'QuizzifyTech', url: SITE };
+// Same @id as the Organization on the homepage, so Google joins them into one entity.
+const ORG = { '@type': 'Organization', '@id': SITE + '#organization', name: 'QuizzifyTech', url: SITE, logo: { '@type': 'ImageObject', url: SITE + 'logo-512.png', width: 512, height: 512 } };
 
 function page({ path, title, desc, type = 'website', ld = [], wide, body, extraHead = '' }) {
   return `<!doctype html>
@@ -124,16 +125,19 @@ for (const a of ARTICLES) {
   const path = `articles/${a.slug}.html`;
   const toc = [...a.html.matchAll(/<h2 id="([\w-]+)">(?:<span class="n">\d+<\/span>)?(.*?)<\/h2>/g)].map(m => [m[1], m[2].replace(/<[^>]+>/g, '')]);
   const faq = a.faq || [];
+  // Hand-picked related guides first, then the newest guides on the same topic, so every page links to at least 4 others.
   const related = (a.related || []).map(s => bySlug[s]).filter(Boolean);
+  for (const b of ARTICLES) if (related.length < 4 && b !== a && b.topic === a.topic && !related.includes(b)) related.push(b);
   const ld = [
     { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, image: SITE + 'og.png', datePublished: a.published, dateModified: a.updated, author: ORG, publisher: ORG, mainEntityOfPage: SITE + path, articleSection: TOPICS[a.topic], wordCount: a.words },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Articles', item: SITE + 'articles/' },
-      { '@type': 'ListItem', position: 2, name: a.title, item: SITE + path }] },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'Articles', item: SITE + 'articles/' },
+      { '@type': 'ListItem', position: 3, name: a.title, item: SITE + path }] },
   ];
   if (faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans.replace(/<[^>]+>/g, '') } })) });
   const body = `<main class="post">
-<p class="crumbs"><a href="/articles/">Articles</a> › <a href="/articles/#${a.topic}">${esc(TOPICS[a.topic])}</a></p>
+<p class="crumbs"><a href="/">Home</a> › <a href="/articles/">Articles</a> › <a href="/articles/#${a.topic}">${esc(TOPICS[a.topic])}</a></p>
 <article>
 <p class="eyebrow">${esc(TOPICS[a.topic])} · ${esc(a.kind || 'Guide')}</p>
 <h1>${esc(a.title)}</h1>
@@ -193,7 +197,7 @@ ${rest.length ? '' : '<p class="byline">More guides are on the way. New articles
 })();
 </script>`;
 fs.writeFileSync('articles/index.html', page({ path: 'articles/', title: 'Software testing articles and guides', desc: 'Practical software testing guides for QA engineers and developers: common bugs, checklists, severity, interview prep and how to test APIs and checkouts.', wide: true, body: idx,
-  ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'QuizzifyTech articles', url: SITE + 'articles/', hasPart: ARTICLES.map(a => ({ '@type': 'Article', headline: a.title, url: SITE + 'articles/' + a.slug + '.html' })) }] }));
+  ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'QuizzifyTech articles', url: SITE + 'articles/', isPartOf: { '@id': SITE + '#website' }, publisher: { '@id': SITE + '#organization' }, hasPart: ARTICLES.map(a => ({ '@type': 'Article', headline: a.title, url: SITE + 'articles/' + a.slug + '.html' })) }] }));
 
 const n = writeSitemap();
 console.log(`Built ${ARTICLES.length} articles (${ARTICLES.map(a => a.slug + ' ' + a.words + 'w').join(', ')}), articles/index.html and sitemap.xml (${n} URLs)`);

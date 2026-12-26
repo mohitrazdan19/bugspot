@@ -8,7 +8,7 @@ export default {
   published: '2026-11-26',
   updated: '2026-12-22',
   lede: 'Every bug goes on a journey from the moment a tester finds it to the moment it is closed. This guide walks through each status, who owns it and the questions interviewers ask about it.',
-  related: ['how-to-write-a-bug-report', 'bug-severity-vs-priority', 'error-defect-bug-failure'],
+  related: ['how-to-write-a-bug-report', 'stlc-phases', 'bug-severity-vs-priority', 'error-defect-bug-failure'],
   libraryLinks: [['/bugs/', 'Real bugs to practise with', 'Bug library']],
   body: `
 <p>The <strong>bug life cycle</strong>, also called the <strong>defect life cycle</strong>, is the set of statuses a bug moves through in a tracker such as Jira, from New to Closed. Knowing it helps you in two ways: at work you always know whose turn it is, and in interviews it is one of the most asked manual testing questions.</p>

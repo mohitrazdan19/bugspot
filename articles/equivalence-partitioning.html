@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equivalence partitioning with examples and test cases | QuizzifyTech</title>
+<meta name="description" content="Equivalence partitioning explained with age, ticket, phone and email examples, valid and invalid classes, how it pairs with BVA, and error guessing.">
+<link rel="canonical" href="https://quizzifytech.com/articles/equivalence-partitioning.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QuizzifyTech">
+<meta property="og:title" content="Equivalence partitioning with examples and test cases">
+<meta property="og:description" content="Equivalence partitioning explained with age, ticket, phone and email examples, valid and invalid classes, how it pairs with BVA, and error guessing.">
+<meta property="og:url" content="https://quizzifytech.com/articles/equivalence-partitioning.html">
+<meta property="og:image" content="https://quizzifytech.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:modified_time" content="2026-12-26">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Equivalence partitioning with examples (plus error guessing)","description":"Equivalence partitioning explained with age, ticket, phone and email examples, valid and invalid classes, how it pairs with BVA, and error guessing.","image":"https://quizzifytech.com/og.png","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@type":"Organization","@id":"https://quizzifytech.com/#organization","name":"QuizzifyTech","url":"https://quizzifytech.com/","logo":{"@type":"ImageObject","url":"https://quizzifytech.com/logo-512.png","width":512,"height":512}},"publisher":{"@type":"Organization","@id":"https://quizzifytech.com/#organization","name":"QuizzifyTech","url":"https://quizzifytech.com/","logo":{"@type":"ImageObject","url":"https://quizzifytech.com/logo-512.png","width":512,"height":512}},"mainEntityOfPage":"https://quizzifytech.com/articles/equivalence-partitioning.html","articleSection":"Testing basics","wordCount":1346}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quizzifytech.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://quizzifytech.com/articles/"},{"@type":"ListItem","position":3,"name":"Equivalence partitioning with examples (plus error guessing)","item":"https://quizzifytech.com/articles/equivalence-partitioning.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is equivalence partitioning in software testing?","acceptedAnswer":{"@type":"Answer","text":"A black-box test design technique that divides inputs into groups the system should treat the same way, then tests one value from each group."}},{"@type":"Question","name":"What is the difference between equivalence partitioning and boundary value analysis?","acceptedAnswer":{"@type":"Answer","text":"Equivalence partitioning tests one value from inside each group. Boundary value analysis tests the values on and next to the edges between groups. They are used together."}},{"@type":"Question","name":"How many test cases does equivalence partitioning give for a range of 1 to 100?","acceptedAnswer":{"@type":"Answer","text":"Three: one valid value inside the range, one invalid value below it and one invalid value above it. Add type and empty checks if the field allows any text."}},{"@type":"Question","name":"What is error guessing?","acceptedAnswer":{"@type":"Answer","text":"An experience-based technique where the tester guesses inputs that often cause bugs, such as empty values, spaces, very long text, special characters and impossible dates."}},{"@type":"Question","name":"Is equivalence partitioning black-box or white-box testing?","acceptedAnswer":{"@type":"Answer","text":"Black-box. It is based on the requirements, not on the code."}}]}</script>
+<script src="/gtm.js"></script>
+<meta name="google-adsense-account" content="ca-pub-3028142354862663">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3028142354862663" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+<div class="wrap">
+<header class="top"><a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.2c-2.6 0-4.4 1.9-4.4 4.6S9.4 19 12 19s4.4-3.6 4.4-6.2S14.6 8.2 12 8.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 8.2V19M9.3 6.4a2.7 2.7 0 0 1 5.4 0M7.6 12.3 4 10.6M16.4 12.3 20 10.6M8 16.4l-3.4 1.6M16 16.4l3.4 1.6"/></svg>QuizzifyTech</a><nav class="topnav"><a class="lnk lib" href="/bugs/">Bug library</a><a class="lnk" href="/articles/" aria-current="page">Articles</a><a class="play" href="/">Play<span class="long"> today’s quiz</span></a></nav></header>
+<main class="post">
+<p class="crumbs"><a href="/">Home</a> › <a href="/articles/">Articles</a> › <a href="/articles/#basics">Testing basics</a></p>
+<article>
+<p class="eyebrow">Testing basics · Guide</p>
+<h1>Equivalence partitioning with examples (plus error guessing)</h1>
+<p class="lede">You cannot test every possible input, so you group inputs that the system should treat the same way and test one value from each group. That is equivalence partitioning, the test design technique that cuts hundreds of possible tests down to a handful without losing the bugs.</p>
+<div class="author"><i>Q</i><span><strong>QuizzifyTech team</strong><br><time datetime="2026-12-26">Published 26 Dec 2026</time> · 7 min read</span></div>
+<div class="cover c-career"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M7 8h1.5M7 11h1.5M15.5 8H17M15.5 11H17"/></svg><b>Testing basics</b></div>
+<nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#what">What is equivalence partitioning?</a></li><li><a href="#age-example">Example 1: an age field (18 to 60)</a></li><li><a href="#ticket-example">Example 2: ticket prices by age</a></li><li><a href="#text-example">Example 3: phone number and email</a></li><li><a href="#with-bva">Equivalence partitioning and boundary value analysis</a></li><li><a href="#steps">How to apply it, step by step</a></li><li><a href="#error-guessing">Error guessing: the technique that fills the gaps</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#quiz">Quick check: 3 questions</a></li></ol></nav>
+
+<p>An age field that accepts 18 to 60 has 43 valid whole numbers and an endless supply of invalid ones: 17, 61, 250, −5, 0, 3.5, “abc”, an empty box. Testing all of them is impossible and pointless. Equivalence partitioning (also called <strong>equivalence class partitioning</strong> or ECP) gives you a rule for picking just enough of them.</p>
+
+<h2 id="what">What is equivalence partitioning?</h2>
+<p><strong>Equivalence partitioning</strong> is a black-box test design technique. You divide all possible inputs into groups, called <strong>partitions</strong> or <strong>classes</strong>, where every value in a group should be handled the same way by the system. Then you test one representative value from each group. If one value in a group works, the others should too; if one fails, the others probably fail the same way.</p>
+<p>There are two kinds of partitions:</p>
+<ul>
+  <li><strong>Valid partitions:</strong> inputs the system should accept.</li>
+  <li><strong>Invalid partitions:</strong> inputs the system should reject, usually with a clear message.</li>
+</ul>
+
+<h2 id="age-example">Example 1: an age field (18 to 60)</h2>
+<p>Requirement: “Age must be a whole number from 18 to 60.”</p>
+<div class="tbl"><table><thead><tr><th>Partition</th><th>Type</th><th>Test value</th><th>Expected result</th></tr></thead><tbody>
+<tr><td>Below 18</td><td>Invalid</td><td>10</td><td>Error: age must be 18 to 60</td></tr>
+<tr><td>18 to 60</td><td>Valid</td><td>35</td><td>Accepted</td></tr>
+<tr><td>Above 60</td><td>Invalid</td><td>75</td><td>Error</td></tr>
+<tr><td>Not a number</td><td>Invalid</td><td>abc</td><td>Error, or letters cannot be typed</td></tr>
+<tr><td>Decimal</td><td>Invalid</td><td>25.5</td><td>Error</td></tr>
+<tr><td>Empty</td><td>Invalid (if required)</td><td>(blank)</td><td>Error: age is required</td></tr>
+</tbody></table></div>
+<p>Six tests instead of hundreds. Notice that the partitions are not only about the range: “not a number”, “decimal” and “empty” are separate groups, because the code handles them differently. Missing those groups is how bugs like this one get through:</p>
+<div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/age-250.html">Age field accepts 250 and marks it valid<br><span class="byline">P2 · Major · Intermediate</span></a><a class="go" href="/?p=age-250">Spot this bug →</a></div>
+
+<h2 id="ticket-example">Example 2: ticket prices by age</h2>
+<p>Requirement: “Children under 12 pay the child fare, ages 12 to 59 pay the adult fare, 60 and above pay the senior fare.” Here the valid inputs split into three valid partitions, because each gets a different result:</p>
+<ul>
+  <li>Child: 0 to 11, test with 7</li>
+  <li>Adult: 12 to 59, test with 30</li>
+  <li>Senior: 60 and above, test with 68</li>
+  <li>Invalid: negative ages, test with −1; impossible ages, test with 150</li>
+</ul>
+<p>If a 14-year-old can buy a child ticket, the child partition has the wrong upper limit.</p>
+<div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/fe-m-child-ticket.html">A 14-year-old is accepted on a “Child (under 12)” ticket<br><span class="byline">P2 · Major · Intermediate</span></a><a class="go" href="/?p=fe-m-child-ticket">Spot this bug →</a></div>
+
+<h2 id="text-example">Example 3: phone number and email</h2>
+<p>Partitions work for text too. For an Indian mobile number field (10 digits, starting with 6 to 9):</p>
+<ul>
+  <li>Valid: 10 digits starting with 6–9, for example 9876543210</li>
+  <li>Invalid: fewer than 10 digits (98765)</li>
+  <li>Invalid: more than 10 digits (98765432101)</li>
+  <li>Invalid: 10 digits starting with 0–5 (1234567890)</li>
+  <li>Invalid: contains letters or symbols (98765abcde)</li>
+  <li>Invalid: empty</li>
+</ul>
+<div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/phone-letters.html">Phone field accepts letters and shows “Valid number”<br><span class="byline">P3 · Minor · Experienced</span></a><a class="go" href="/?p=phone-letters">Spot this bug →</a></div>
+<p>For an email field the invalid partitions include: no @, two @ signs, nothing before the @, no dot in the domain, two dots in a row, spaces. One value from each catches most validation bugs.</p>
+<div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/email-val.html">Invalid email “riya@@mail..com” is accepted as valid<br><span class="byline">P3 · Minor · Intermediate</span></a><a class="go" href="/?p=email-val">Spot this bug →</a></div>
+
+<h2 id="with-bva">Equivalence partitioning and boundary value analysis</h2>
+<p>The two techniques are used together. Equivalence partitioning picks one value from the <strong>middle</strong> of each group. <a href="/articles/boundary-value-analysis.html">Boundary value analysis</a> then tests the <strong>edges</strong> between groups, because that is where developers make off-by-one mistakes (writing <code>&lt;</code> instead of <code>&lt;=</code>).</p>
+<p>For the 18 to 60 age field, partitioning gives 10, 35 and 75. Boundary analysis adds 17, 18, 60 and 61. Together that is seven tests that cover both the groups and the edges.</p>
+<div class="tbl"><table><thead><tr><th></th><th>Equivalence partitioning</th><th>Boundary value analysis</th></tr></thead><tbody>
+<tr><td><strong>Picks</strong></td><td>One value from inside each group</td><td>Values on and next to each edge</td></tr>
+<tr><td><strong>Finds</strong></td><td>Whole groups handled wrongly</td><td>Off-by-one and limit mistakes</td></tr>
+<tr><td><strong>Number of tests</strong></td><td>One per partition</td><td>Two or three per boundary</td></tr>
+</tbody></table></div>
+
+<div class="tryit"><span class="bugicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.2c-2.6 0-4.4 1.9-4.4 4.6S9.4 19 12 19s4.4-3.6 4.4-6.2S14.6 8.2 12 8.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 8.2V19M9.3 6.4a2.7 2.7 0 0 1 5.4 0M7.6 12.3 4 10.6M16.4 12.3 20 10.6M8 16.4l-3.4 1.6M16 16.4l3.4 1.6"/></svg></span><p><strong>Think you would catch these?</strong><br>Today’s quiz hides 8 bugs in fake app screens. Free, no sign-up.</p><a class="play" href="/">Play today’s quiz</a></div>
+
+<h2 id="steps">How to apply it, step by step</h2>
+<ol>
+  <li><strong>Read the rule</strong> and underline every condition: range, length, type, format, required or optional.</li>
+  <li><strong>List the valid partitions.</strong> If different valid values give different results (child, adult, senior), each is its own partition.</li>
+  <li><strong>List the invalid partitions:</strong> below, above, wrong type, wrong format, empty, too long.</li>
+  <li><strong>Pick one clear value</strong> from the middle of each partition.</li>
+  <li><strong>Write one test case per partition</strong> with the expected result. Test one invalid value at a time, so you know which one caused the error.</li>
+  <li><strong>Add boundary values</strong> at each edge.</li>
+</ol>
+<p>A common interview follow-up: “How many test cases for a field that accepts 1 to 100?” With partitioning alone, three: one valid (50) and two invalid (0 or below, 101 or above). Add type and empty checks if the field allows typing.</p>
+
+<h2 id="error-guessing">Error guessing: the technique that fills the gaps</h2>
+<p><strong>Error guessing</strong> is an experience-based technique where the tester uses knowledge of common mistakes to guess inputs that are likely to break the system, beyond what the rules say. Partitioning and BVA test what the requirement describes; error guessing tests what the developer probably forgot.</p>
+<p>Good error guesses for almost any form:</p>
+<ul>
+  <li>Spaces only, or leading and trailing spaces (“ riya@mail.com ”)</li>
+  <li>Very long input: 500 characters in a name field</li>
+  <li>Special characters and emoji: O’Brien, José, 😀</li>
+  <li>Zero, negative numbers and decimals where only whole numbers make sense</li>
+  <li>Dates that do not exist: 31 February, 29 February in a non-leap year</li>
+  <li>Pasting text instead of typing it, and double tapping Submit</li>
+  <li>Copying a value with a hidden character from another app</li>
+</ul>
+<div class="example"><span class="lbl">Real example</span><a class="t" href="/bugs/db-trailing-space.html">Email saved with a trailing space, so the user can never sign in<br><span class="byline">P3 · Minor · Experienced</span></a><a class="go" href="/?p=db-trailing-space">Spot this bug →</a></div>
+<p>Error guessing is not random. It improves as you see more bugs, which is exactly why practising on real bug examples helps.</p>
+
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+  <li><strong>Only testing valid partitions.</strong> Most bugs live in the invalid ones.</li>
+  <li><strong>Combining several invalid values in one test.</strong> If the name is empty and the age is 250, you do not know which one the error is about, or whether both are checked.</li>
+  <li><strong>Forgetting non-range partitions:</strong> type, format, empty and length.</li>
+  <li><strong>Assuming the API checks what the screen checks.</strong> Repeat the important partitions against the API directly; the screen’s limits do not apply there.</li>
+</ul>
+<section class="quiz" aria-labelledby="quiz"><h2 id="quiz">Quick check: 3 questions</h2>
+<p class="byline">Pick your answer, then tap “Show answer”.</p>
+<ol><li><p class="q">A field accepts 1 to 100. Which set covers all three partitions?</p><ol class="opts" type="A"><li>1, 2, 3</li><li>50, 0, 101</li><li>1, 100</li><li>99, 100, 101</li></ol><details><summary>Show answer</summary><p><strong>B. 50, 0, 101</strong> One valid value from the middle and one invalid value from each side.</p></details></li>
+<li><p class="q">Fares: child under 12, adult 12–59, senior 60+. How many valid partitions are there?</p><ol class="opts" type="A"><li>1</li><li>2</li><li>3</li><li>4</li></ol><details><summary>Show answer</summary><p><strong>C. 3</strong> Each fare is a different result, so child, adult and senior are separate valid partitions.</p></details></li>
+<li><p class="q">Typing “ riya@mail.com ” with spaces around it is an example of which technique?</p><ol class="opts" type="A"><li>Boundary value analysis</li><li>Error guessing</li><li>Decision table testing</li><li>State transition testing</li></ol><details><summary>Show answer</summary><p><strong>B. Error guessing</strong> Trailing spaces are a classic experience-based guess that rules often forget.</p></details></li></ol></section>
+<h2 id="faq">Frequently asked questions</h2>
+<details class="faq" open><summary>What is equivalence partitioning in software testing?</summary><p>A black-box test design technique that divides inputs into groups the system should treat the same way, then tests one value from each group.</p></details>
+<details class="faq"><summary>What is the difference between equivalence partitioning and boundary value analysis?</summary><p>Equivalence partitioning tests one value from inside each group. Boundary value analysis tests the values on and next to the edges between groups. They are used together.</p></details>
+<details class="faq"><summary>How many test cases does equivalence partitioning give for a range of 1 to 100?</summary><p>Three: one valid value inside the range, one invalid value below it and one invalid value above it. Add type and empty checks if the field allows any text.</p></details>
+<details class="faq"><summary>What is error guessing?</summary><p>An experience-based technique where the tester guesses inputs that often cause bugs, such as empty values, spaces, very long text, special characters and impossible dates.</p></details>
+<details class="faq"><summary>Is equivalence partitioning black-box or white-box testing?</summary><p>Black-box. It is based on the requirements, not on the code.</p></details>
+</article>
+<section class="more related"><h2>Keep reading</h2>
+<ul class="buglist"><li><a href="/articles/boundary-value-analysis.html">Boundary value analysis and equivalence partitioning, with worked examples</a><span>Testing basics · 9 min</span></li><li><a href="/articles/how-to-write-a-test-case.html">How to write a test case, with format and examples</a><span>Testing basics · 9 min</span></li><li><a href="/articles/test-cases-for-login-page.html">40 test cases for a login page (functional, negative, security and UI)</a><span>Testing basics · 10 min</span></li><li><a href="/articles/stlc-phases.html">STLC phases: the software testing life cycle explained with one real project</a><span>Testing basics · 9 min</span></li><li><a href="/bugs/#frontend">Form and validation bugs in the Bug library</a><span>Bug library</span></li></ul></section>
+</main>
+<footer class="site">
+  <nav aria-label="Site"><a href="/">Play</a><a href="/articles/">Articles</a><a href="/bugs/">Bug library</a><a href="/about.html">About</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></nav>
+  <p>© 2026 QuizzifyTech. Free daily tech quizzes for testers and developers.</p>
+</footer>
+</div>
+<script src="/notice.js" defer></script>
+</body>
+</html>

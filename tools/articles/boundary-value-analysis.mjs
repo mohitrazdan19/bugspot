@@ -7,7 +7,7 @@ export default {
   kind: 'Guide',
   published: '2026-12-26',
   lede: 'Most input bugs hide at the edges: the last allowed value, the first value that should be refused, the exact amount where a rule switches on. Boundary value analysis is the simple, repeatable way to find them with very few test cases.',
-  related: ['how-to-write-a-test-case', 'test-cases-for-login-page', 'smoke-vs-sanity-testing'],
+  related: ['equivalence-partitioning', 'how-to-write-a-test-case', 'test-cases-for-login-page', 'checkout-bugs'],
   libraryLinks: [['/bugs/#frontend', 'Frontend bugs with wrong limits and values', 'Bug library']],
   body: `
 <p>A field that accepts ages from 18 to 60 has 43 valid whole-number values and an endless number of invalid ones. You cannot test them all, and you do not need to. Two black-box techniques tell you which few values are worth trying: <strong>equivalence partitioning</strong>, which groups values that should behave the same, and <strong>boundary value analysis</strong>, which tests the edges of those groups. Together they are usually the first test design techniques asked about in a QA interview, and the most useful ones in daily work.</p>
@@ -17,7 +17,7 @@ export default {
 {{bug:age-250}}
 
 <h2 id="ep">Step 1: equivalence partitioning</h2>
-<p>Split all possible inputs into groups (partitions) where every value should get the same result. Then test one value from each group, because if one value in a group works, the others should too.</p>
+<p>Split all possible inputs into groups (partitions) where every value should get the same result. Then test one value from each group, because if one value in a group works, the others should too. (For more examples with phone, email and ticket fields, and error guessing, read the full <a href="/articles/equivalence-partitioning.html">equivalence partitioning guide</a>.)</p>
 <p>Example: a sign-up form says “Age must be 18 to 60”. The partitions are:</p>
 <div class="tbl"><table>
 <thead><tr><th>Partition</th><th>Values</th><th>Expected</th><th>One test value</th></tr></thead>

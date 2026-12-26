@@ -7,7 +7,7 @@ export default {
   kind: 'Explainer',
   published: '2026-12-26',
   lede: 'Retesting and regression testing both happen after a change, and both reuse tests you have run before. But they look in opposite directions. Retesting looks at the bug that was fixed. Regression testing looks at everything around it.',
-  related: ['smoke-vs-sanity-testing', 'bug-life-cycle', 'how-to-write-a-test-case'],
+  related: ['smoke-vs-sanity-testing', 'stlc-phases', 'bug-life-cycle', 'how-to-write-a-test-case'],
   libraryLinks: [['/bugs/', 'Real bugs to practise on', 'Bug library']],
   body: `
 <p>If you have ever fixed one thing at home and broken another, such as tightening a tap and loosening the pipe behind it, you already understand why software teams need both kinds of testing. This guide explains the difference with one banking app example, shows how to choose regression tests when there is no time to run everything, and ends with interview answers you can use.</p>
