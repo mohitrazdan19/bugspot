@@ -81,6 +81,7 @@ ${body}
 ${FOOT}
 </div>
 <script src="/notice.js" defer></script>
+<script src="/qt-track.js" defer></script>
 </body>
 </html>
 `;

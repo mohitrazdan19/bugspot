@@ -866,6 +866,36 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); }
   .wc-steps li > div > span { display: none; }
   .wc-ic { width: 28px; height: 28px; }
 }
+
+/* ---------- Growth bundle (Jan 2027): first-tap coach, hint nudge, challenge banner, come-back card ---------- */
+.coach { margin: 12px auto 0; pointer-events: none;
+  display: flex; align-items: center; gap: 10px; width: max-content; max-width: 100%; box-sizing: border-box; padding: 10px 16px 10px 12px;
+  border-radius: 18px; background: rgba(45, 35, 80, .92); color: #fff; box-shadow: 0 12px 28px rgba(45, 35, 80, .35);
+  font: 600 14px/1.3 var(--body); animation: coachIn .45s var(--ease) both; }
+.coach b { display: block; font-size: 15px; }
+.coach span.s { display: block; font-weight: 500; opacity: .8; font-size: 12.5px; }
+.coach .hand { font-size: 26px; display: inline-block; animation: coachTap 1.2s ease-in-out infinite; }
+@keyframes coachIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes coachTap { 0%, 100% { transform: translateY(0) scale(1); } 45% { transform: translateY(5px) scale(.9); } }
+.ticket .link.nudge { background: linear-gradient(110deg, var(--a1), var(--a2)); color: #fff; border-radius: 999px; padding: 6px 12px;
+  text-decoration: none; animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(124, 92, 255, .45); } 50% { box-shadow: 0 0 0 8px rgba(124, 92, 255, 0); } }
+.chal { display: flex; gap: 12px; align-items: center; margin: 0 0 14px; padding: 12px 14px; border-radius: 18px;
+  background: linear-gradient(110deg, #fff4d6, #ffe3f0); border: 1px solid #ffd9a8; color: var(--ink); font: 500 14px/1.35 var(--body); }
+.chal .ci { font-size: 26px; }
+.chal b { font-weight: 800; }
+.vs { display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.vs span { padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .85); color: var(--ink); font: 700 13px var(--body); }
+.vs .win { background: #d4f7e6; color: #0f6b4a; }
+.vsr { margin: 8px 0 0; text-align: center; font: 700 15px/1.35 var(--body); color: var(--ink); }
+.back { margin-top: 14px; padding: 16px; border-radius: 22px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--shadow); color: var(--ink); }
+.back h2 { margin: 0; font: 800 19px/1.2 var(--display, var(--body)); }
+.back p { margin: 6px 0 12px; color: var(--dim); font: 500 14px/1.4 var(--body); }
+.back .cd2 { font: 800 19px/1 var(--display, var(--body)); color: var(--a-ink); letter-spacing: -.5px; }
+.back .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.back .row > * { flex: 1 1 150px; }
+.back .btn-s, .back .btn-p { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; min-height: 46px; }
+@media (prefers-reduced-motion: reduce) { .coach, .coach .hand, .ticket .link.nudge { animation: none; } }
 </style>
 
 <div class="lab-bg" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -6232,6 +6262,8 @@ const CONFIG = {
   // Everything is free: all daily bugs and practice levels, no sign-in (sign-in was removed from the public site).
   OPEN_ACCESS: true,
   SITE: 'https://quizzifytech.com/',
+  // "Get tomorrow's quiz" buttons. Paste the channel invite links here; an empty one hides its button.
+  CHANNELS: { whatsapp: '', telegram: '' },
 };
 const BRAND = 'QuizzifyTech'; // game name shown in the share text and share image
 const SLOTS = 8;      // bugs in the daily set
@@ -6517,6 +6549,32 @@ const LINK_SRC = (() => {
     return s;
   } catch (e) { return ''; }
 })();
+// "Beat my score" links: the share link carries ?c=640-x-20270101 (points, level, date of the quiz).
+// The friend who opens it sees that score on Today's Quiz and, after finishing, who won.
+let CHAL = null, CHAL_NEW = false;
+try {
+  const q = new URLSearchParams(location.search), raw = q.get('c') || '';
+  const m = /^(\d{1,4})-([bx])-(\d{8})$/.exec(raw);
+  if (q.has('c')) {
+    q.delete('c'); const rest = q.toString();
+    history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+  }
+  if (m && +m[1] <= SLOTS * MAX_PTS) {
+    CHAL = { pts: +m[1], lv: m[2], d: m[3].slice(0, 4) + '-' + m[3].slice(4, 6) + '-' + m[3].slice(6) };
+    CHAL_NEW = true;
+    localStorage.setItem('bugspot.chal', JSON.stringify(CHAL));
+  } else {
+    const o = JSON.parse(localStorage.getItem('bugspot.chal') || 'null');
+    if (o && DAILY_LV[o.lv] && typeof o.pts === 'number' && typeof o.d === 'string') CHAL = o;
+  }
+  // A challenge only matters on the day of that quiz (the same 8 bugs). Older ones are dropped.
+  if (CHAL && CHAL.d !== dayKey(new Date())) {
+    if (!CHAL_NEW) { CHAL = null; localStorage.removeItem('bugspot.chal'); }
+  }
+} catch (e) { CHAL = null; }
+const chalToday = () => !!CHAL && CHAL.d === dayKey(new Date());
+function chalDate() { const [y, m, d] = CHAL.d.split('-').map(Number); return dayLabel(new Date(y, m - 1, d)); }
+
 function track(event, props) {
   pushLayer(event, props);
   if (!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_KEY) return;
@@ -6551,13 +6609,15 @@ function rerender() { if (S.view !== 'play') setView(S.view); }
 try { localStorage.removeItem('bugspot.join'); } catch (e) { /* ignore */ } // old team invite codes
 
 // ---------- state ----------
-const S = { view: 'daily', idx: 0, from: 'daily', slot: 0, dayKey: '', lv: '', used: 0, hint: false, t0: 0, done: false, found: false, tickTimer: 0 };
+let tappedOnce = false;
+try { tappedOnce = !!localStorage.getItem('bugspot.tapped'); } catch (e) { /* ignore */ }
+const S = { idleTimer: 0, view: 'daily', idx: 0, from: 'daily', slot: 0, dayKey: '', lv: '', used: 0, hint: false, t0: 0, done: false, found: false, tickTimer: 0 };
 
 function say(t) { $('live').textContent = t; }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
 function setView(v) {
-  clearInterval(S.tickTimer);
+  clearInterval(S.tickTimer); clearTimeout(S.idleTimer);
   S.view = v;
   closeSheet();
   const play = v === 'play';
@@ -6623,10 +6683,12 @@ function renderDaily() {
       (r ? '<span class="n">#' + p2(i + 1) + '</span><span class="a">' + p.area : '<span class="a">Puzzle ' + p2(i + 1)) + '</span><span class="d">' + tl(trk(p)) + ' · ' + dl(p.diff) + '</span><span class="stt ' + stc + '">' + (r || locked ? status : 'Play ›') + '</span></button>';
   }).join('');
   $('view').innerHTML =
+    chalBanner(t, n) +
     '<section class="card hero"><p class="eyebrow">Today’s Quiz · ' + dayLabel(today) + '</p>' + levelSwitch(lv) +
     '<div class="slots" role="img" aria-label="' + t.found + ' of ' + n + ' found">' + sq + '</div>' + head + lede +
     '<div class="stack" style="margin-top:16px">' + primary + second + '</div>' +
     '<p class="meta" style="margin-top:14px">Next set in <b id="cd">' + nextBugIn() + '</b> · Streak <b>' + liveStreak() + '</b> ' + (liveStreak() === 1 ? 'day' : 'days') + '</p></section>' +
+    (next < 0 ? comeBackHtml() : '') +
     '<div class="sumrow"><h2>Today’s bugs</h2><span class="meta"><b>' + t.done + '</b> / ' + n + ' played</span></div>' +
     '<div class="grid">' + tiles + '</div>' +
     (gated() ? '<p class="note callout" style="margin-top:12px">Guests play ' + FREE + ' bugs a day. Sign in free to play all ' + SLOTS + ' and unlock practice levels.</p>' : '');
@@ -6646,7 +6708,16 @@ function renderDaily() {
     else if (r) showReport(set[i], r.f, r.t, r.ms, 'daily', i);
     else startPlay(set[i], 'daily', i);
   }));
-  S.tickTimer = setInterval(() => { const c = $('cd'); if (c) c.textContent = nextBugIn(); }, 30000);
+  wireComeBack($('view'));
+  S.tickTimer = setInterval(() => { const c = $('cd'), c2 = $('cd2'); if (c) c.textContent = nextBugIn(); if (c2) c2.textContent = nextBugIn(); }, 30000);
+}
+function chalBanner(t, n) {
+  if (!CHAL) return '';
+  const lvName = DAILY_LV[CHAL.lv].name, same = CHAL.lv === curLv();
+  if (!chalToday()) return '<div class="chal"><span class="ci" aria-hidden="true">🏁</span><div>A friend scored <b>' + CHAL.pts + ' points</b> on the ' + chalDate() + ' quiz. Play today’s ' + lvName + ' quiz and send them your score.</div></div>';
+  if (same && t.done >= n) return '';
+  return '<div class="chal"><span class="ci" aria-hidden="true">🏁</span><div>A friend scored <b>' + CHAL.pts + ' / ' + SLOTS * MAX_PTS + '</b> on today’s ' + lvName + ' quiz. ' +
+    (same ? (t.done ? 'Keep going, you have ' + t.pts + ' so far.' : 'Can you beat it?') : 'Switch to ' + lvName + ' above to play the same bugs.') + '</div></div>';
 }
 
 // Beginner / Expert switch on the Today's Quiz card. Each level keeps its own progress for the day.
@@ -6659,11 +6730,17 @@ function levelSwitch(lv) {
 // and counts the visit as WhatsApp. The pages live in /wa, /li ... (made by tools/make-short-links.py).
 const SHORT = { whatsapp: 'wa', friends: 'f', linkedin: 'li', x: 'x', telegram: 'tg', reddit: 'r', facebook: 'fb', instagram: 'ig', share: 's' };
 const siteFor = src => CONFIG.SITE.replace(/\/?$/, '/') + (SHORT[src] || '');
+// The share link with this player's score, so friends get a score to beat.
+function chalCode() {
+  const t = tally(getDay(dKey(new Date())));
+  return t.done ? t.pts + '-' + curLv() + '-' + dayKey(new Date()).replace(/-/g, '') : '';
+}
+const linkFor = src => { const c = chalCode(); return siteFor(src) + (c ? '?c=' + c : ''); };
 function shareText(src) {
   const today = new Date(), day = getDay(dKey(today)), set = dailySet(today, curLv()), n = avail(), t = tally(day);
   const sq = set.map((x, i) => { const r = day.r[i]; return r ? (r.f ? '🟩' : '🟥') : (i >= n ? '🔒' : '⬜'); }).join('');
   return BRAND + ' · Today’s Quiz (' + DAILY_LV[curLv()].name + ') · ' + dayLabel(today) + '\n' + sq + '\n🏆 ' + t.pts + '/' + n * MAX_PTS + ' points · ' + t.found + ' of ' + n + ' bugs found' +
-    '\nCan you spot them? ' + siteFor(src || 'share');
+    '\n' + (t.done ? 'Can you beat my ' + t.pts + '? ' : 'Can you spot them? ') + linkFor(src || 'share');
 }
 
 function copyText(text, btn) {
@@ -6738,12 +6815,12 @@ async function shareImage(btn) {
 
 // Share links for the networks testers use. The picture card (drawShareCard) is kept for later.
 function shareTargets() {
-  const u = s => encodeURIComponent(siteFor(s)), t = s => encodeURIComponent(shareText(s));
+  const u = s => encodeURIComponent(linkFor(s)), t = s => encodeURIComponent(shareText(s));
   return [
     ['Share on LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u('linkedin')],
     ['Share on X', 'https://twitter.com/intent/tweet?text=' + t('x')],
     ['Share on WhatsApp', 'https://wa.me/?text=' + t('whatsapp')],
-    ['Share on Telegram', 'https://t.me/share/url?url=' + u('telegram') + '&text=' + encodeURIComponent(shareText('telegram').replace(siteFor('telegram'), '').trim())],
+    ['Share on Telegram', 'https://t.me/share/url?url=' + u('telegram') + '&text=' + encodeURIComponent(shareText('telegram').replace(linkFor('telegram'), '').trim())],
     ['Share on Reddit', 'https://www.reddit.com/submit?url=' + u('reddit') + '&title=' + encodeURIComponent(BRAND + ' · Today’s Quiz result')],
   ];
 }
@@ -6757,14 +6834,50 @@ function scoreCard() {
   return '<section class="card hero scard">' + (t.found ? '<div class="conf" aria-hidden="true">' + '<i></i>'.repeat(12) + '</div>' : '') + '<p class="eyebrow">Today’s Quiz · ' + DAILY_LV[curLv()].name + ' · ' + dayLabel(today) + '</p>' +
     '<div class="big">' + t.pts + '<small>/' + max + ' pts</small></div><div class="verdict">' + verdict + ' · ' + t.found + ' of ' + n + ' found</div>' +
     '<div class="sqs" aria-hidden="true">' + sq + '</div>' +
-    (streak ? '<div class="hchips"><span class="hchip">🔥 <b>' + streak + '</b> day streak</span></div>' : '') + '</section>';
+    (streak ? '<div class="hchips"><span class="hchip">🔥 <b>' + streak + '</b> day streak</span></div>' : '') + vsHtml(t, n) + '</section>';
 }
+// After a friend's challenge: who is ahead (once the player has finished all of today's bugs on that level).
+function vsHtml(t, n) {
+  if (!chalToday() || CHAL.lv !== curLv() || t.done < n) return '';
+  const d = t.pts - CHAL.pts;
+  return '<div class="vs"><span' + (d >= 0 ? ' class="win"' : '') + '>You ' + t.pts + '</span><span' + (d < 0 ? ' class="win"' : '') + '>Friend ' + CHAL.pts + '</span></div>' +
+    '<p class="vsr">' + (d > 0 ? 'You beat your friend by ' + d + ' points 🎉' : d === 0 ? 'A tie! Share it back.' : 'Your friend wins by ' + (-d) + '. New bugs tomorrow.') + '</p>';
+}
+
+// ---------- come back tomorrow ----------
+// A daily calendar reminder (no sign-up, nothing stored on our side) and the channel links, when set.
+function remindLink() {
+  const t = new Date(), d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1), ds = dayKey(d).replace(/-/g, '');
+  const title = BRAND + ': Today’s Quiz', url = CONFIG.SITE + '?src=reminder';
+  const details = '8 new bugs to spot today. Takes about 2 minutes. ' + url;
+  if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent || '')) {
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//QuizzifyTech//Reminder//EN', 'BEGIN:VEVENT',
+      'UID:daily-quiz-' + Date.now() + '@quizzifytech.com', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''),
+      'DTSTART:' + ds + 'T090000', 'DTEND:' + ds + 'T091000', 'RRULE:FREQ=DAILY', 'SUMMARY:' + title, 'DESCRIPTION:' + details, 'URL:' + url,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    return { href: 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics), dl: 'quizzifytech-reminder.ics' };
+  }
+  return { href: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) +
+    '&dates=' + ds + 'T090000/' + ds + 'T091000&recur=' + encodeURIComponent('RRULE:FREQ=DAILY') + '&details=' + encodeURIComponent(details) };
+}
+function comeBackHtml() {
+  const r = remindLink(), ch = CONFIG.CHANNELS || {};
+  const chan = [['whatsapp', 'WhatsApp'], ['telegram', 'Telegram']].filter(([k]) => ch[k])
+    .map(([k, name]) => '<a class="btn-s cb-ch" data-via="' + k + '" href="' + esc(ch[k]) + '" target="_blank" rel="noopener">Join on ' + name + '</a>').join('');
+  return '<section class="back" aria-label="Tomorrow’s quiz"><h2>Get tomorrow’s quiz</h2>' +
+    '<p>8 new bugs in <span class="cd2" id="cd2">' + nextBugIn() + '</span>. Keep your streak going.</p>' +
+    '<div class="row"><a class="btn-p cb-rem" data-via="calendar" href="' + esc(r.href) + '"' + (r.dl ? ' download="' + r.dl + '"' : ' target="_blank" rel="noopener"') + '>📅 Remind me daily</a>' + chan + '</div></section>';
+}
+function wireComeBack(root) {
+  root.querySelectorAll('.back a').forEach(a => a.addEventListener('click', () => track('reminder', { via: a.dataset.via })));
+}
+
 function showShare() {
   track('share', { lv: curLv() });
   const text = shareText();
   openSheet({
     sev: null, id: 'Today’s Quiz result', status: '', title: 'Share your result',
-    body: scoreCard(), cls: 'share',
+    body: scoreCard() + comeBackHtml(), cls: 'share',
     buttons: [
       { label: 'Copy result', primary: true, fn: btn => copyText(text, btn) },
       ...shareTargets().map(([label, url]) => {
@@ -6775,6 +6888,7 @@ function showShare() {
     ],
     onClose: goHome,
   });
+  wireComeBack($('shBody'));
 }
 
 // ---------- practice (signed-in players) ----------
@@ -6873,12 +6987,13 @@ function renderPlay() {
     '<div class="ptitle">Puzzle ' + (S.from === 'daily' ? (S.slot + 1) + ' of ' + SLOTS : '#' + p2(S.idx + 1)) + '</div>' +
     '<div id="tries" class="tries" role="img" aria-label="' + (3 - S.used) + ' tries left">' + triesHtml() + '</div></div>' +
     '<div class="ticket"><span class="tid">QA-' + (104 + S.idx) + '</span><span class="trk t-' + trk(p) + '">' + tl(trk(p)) + '</span><span id="note" class="grow">Something on this screen is wrong. Tap it.</span><button id="hintBtn" class="link" type="button">Hint</button><button id="howBtn" class="link how" type="button">How to play</button></div>' +
+    (!tappedOnce && !S.used ? '<div class="coach" id="coach" aria-hidden="true"><span class="hand">👇</span><span><b>Tap the part of this screen that looks wrong</b><span class="s">A wrong total, a typo, a broken button…</span></span></div>' : '') +
     '<div class="phone" id="phone"><div class="screen" id="screen" style="--ac:' + p.ac + '">' + p.html + '</div></div>' +
     '<div id="after" class="after" hidden></div>';
   $('back').addEventListener('click', () => setView(S.from === 'daily' ? 'daily' : 'practice'));
   $('hintBtn').addEventListener('click', () => {
     if (S.done || S.hint) return;
-    S.hint = true;
+    S.hint = true; clearTimeout(S.idleTimer);
     $('note').textContent = 'Hint: ' + p.hint;
     $('hintBtn').hidden = true;
     if (S.from === 'daily') { const d = getDay(S.dayKey); if (d.p) { d.p.hint = true; persist(); } }
@@ -6886,10 +7001,25 @@ function renderPlay() {
   $('howBtn').addEventListener('click', () => showWelcome(true));
   $('screen').addEventListener('click', onTap);
   if (S.hint) { $('note').textContent = 'Hint: ' + p.hint; $('hintBtn').hidden = true; }
+  armNudge();
+}
+// Stuck for a while with no tap: point at the Hint button.
+function armNudge() {
+  clearTimeout(S.idleTimer);
+  if (S.done || S.hint) return;
+  S.idleTimer = setTimeout(() => {
+    const hb = $('hintBtn');
+    if (S.view !== 'play' || S.done || S.hint || !hb) return;
+    hb.classList.add('nudge');
+    $('note').textContent = 'Stuck? Tap Hint for a clue (costs ' + HINT_COST + ' points).';
+    say('Stuck? The Hint button gives a clue.');
+  }, S.used ? 20000 : 12000);
 }
 
 function onTap(e) {
   if (S.done) return;
+  if (!tappedOnce) { tappedOnce = true; try { localStorage.setItem('bugspot.tapped', '1'); } catch (err) { /* ignore */ } }
+  const co = $('coach'); if (co) co.remove();
   const hit = e.target.closest('[data-bug]');
   if (hit) { finish(true); return; }
   S.used++;
@@ -6906,7 +7036,7 @@ function onTap(e) {
   $('tries').setAttribute('aria-label', (3 - S.used) + ' tries left');
   say('Not it. ' + (3 - S.used) + ' tries left.');
   if (S.from === 'daily' && S.used < 3) { const d = getDay(S.dayKey); if (d.p) { d.p.used = S.used; persist(); } }
-  if (S.used >= 3) finish(false);
+  if (S.used >= 3) finish(false); else armNudge();
 }
 
 // What the main button does after a bug is finished.
@@ -6923,7 +7053,7 @@ function afterAction(from, idx, slot) {
 }
 
 function finish(found) {
-  S.done = true; S.found = found;
+  S.done = true; S.found = found; clearTimeout(S.idleTimer);
   const time = performance.now() - S.t0;
   const p = PUZZLES[S.idx];
   const tries = found ? S.used + 1 : 3;
@@ -7037,11 +7167,11 @@ function loadPlayersToday() {
   }).then(r => r.ok ? r.json() : 0).then(n => {
     wcCount = Number(n) || 0;
     // A small number looks empty, so only show it once a few people have played.
-    if (wcCount >= 3) $('wcLive').textContent = wcCount + ' testers played today';
+    if (wcCount >= 3 && !wcChal) $('wcLive').textContent = wcCount + ' testers played today';
   }).catch(() => {});
 }
 // mode: true = "How to play" again; 'pick' = ask the level (first visit, or a returning player with no level yet).
-let wcPickMode = false;
+let wcPickMode = false, wcChal = false;
 function showWelcome(again) {
   const w = $('welcome');
   loadPlayersToday();
@@ -7050,9 +7180,11 @@ function showWelcome(again) {
   $('wcPick').hidden = !wcPickMode;
   $('wcGo').hidden = wcPickMode;
   $('wcSteps').hidden = returning;
-  $('wcT').innerHTML = returning ? 'New: Beginner<br>or Expert? 🐞' : 'Can you spot<br>the bug? 🐞';
+  $('wcT').innerHTML = again === 'chal' ? 'Can you beat<br>' + CHAL.pts + ' points? 🏁' : returning ? 'New: Beginner<br>or Expert? 🐞' : 'Can you spot<br>the bug? 🐞';
   $('wcFoot').textContent = wcPickMode ? 'Free · No sign-up · Switch level any time' : 'Free · No sign-up';
-  $('wcGo').textContent = again === true ? 'Got it' : 'Start today\'s 8 bugs →';
+  $('wcGo').textContent = again === true ? 'Got it' : again === 'chal' ? 'Take the challenge →' : 'Start today\'s 8 bugs →';
+  wcChal = again === 'chal';
+  if (wcChal) $('wcLive').textContent = 'A friend challenged you · ' + DAILY_LV[CHAL.lv].name;
   w.hidden = false;
   document.documentElement.classList.add('wc-open'); // the page behind the card must not scroll
   requestAnimationFrame(() => w.classList.add('show'));
@@ -7066,8 +7198,8 @@ function hideWelcome() {
 // After the level is picked (or the card is closed without a pick, which plays Beginner for now and asks
 // again next visit), Today's Quiz shows that level. First-time players go straight into puzzle 1.
 function afterPick(v) {
-  const was = wcPickMode;
-  wcPickMode = false;
+  const was = wcPickMode || wcChal;
+  wcPickMode = false; wcChal = false;
   hideWelcome();
   if (!was) return;
   if (v) { setLevel(v); track('level_pick', { lv: v, from: firstVisit ? 'first' : 'returning' }); }
@@ -7082,7 +7214,13 @@ $('wcGo').addEventListener('click', () => afterPick());
 $('welcome').addEventListener('click', e => { if (e.target === $('welcome')) afterPick(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('welcome').hidden) afterPick(); });
 
-track('visit', firstVisit ? { first: 1 } : (LV ? { lv: LV } : undefined));
+{
+  const vp = firstVisit ? { first: 1 } : (LV ? { lv: LV } : {});
+  if (CHAL_NEW) vp.c = 1;
+  track('visit', Object.keys(vp).length ? vp : undefined);
+}
+// A friend's challenge link picks that level for a new player, so both play the same 8 bugs.
+if (CHAL_NEW && !LV && DAILY_LV[CHAL.lv]) setLevel(CHAL.lv);
 setView('daily');
 // New players go straight into puzzle 1 so the game itself is the first thing they see.
 // Back returns to the daily list.
@@ -7095,6 +7233,9 @@ try {
 if (deepIdx >= 0) {
   setView('practice');
   startPlay(deepIdx, 'practice', 0);
+} else if (firstVisit && chalToday()) {
+  // A new player from a friend's "beat my score" link: the level is the friend's, so skip the level question.
+  showWelcome('chal');
 } else if (firstVisit || !LV) {
   // A short welcome card explains the game and asks the level once; the choice is kept in this browser.
   // First-time players then go straight into puzzle 1 of that level (see afterPick).
