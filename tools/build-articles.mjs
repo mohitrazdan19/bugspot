@@ -43,11 +43,11 @@ const ADS = adsStart < 0 ? '' : src.slice(adsStart, src.indexOf('</script>', ads
 const LOGO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8.2c-2.6 0-4.4 1.9-4.4 4.6S9.4 19 12 19s4.4-3.6 4.4-6.2S14.6 8.2 12 8.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 8.2V19M9.3 6.4a2.7 2.7 0 0 1 5.4 0M7.6 12.3 4 10.6M16.4 12.3 20 10.6M8 16.4l-3.4 1.6M16 16.4l3.4 1.6"/></svg>';
 const HEADER = `<header class="top"><a class="brand" href="/">${LOGO}QuizzifyTech</a><nav class="topnav"><a class="lnk lib" href="/bugs/">Bug library</a><a class="lnk" href="/articles/" aria-current="page">Articles</a><a class="play" href="/">Play<span class="long"> today’s quiz</span></a></nav></header>`;
 const FOOT = `<footer class="site">
-  <nav aria-label="Site"><a href="/">Play</a><a href="/articles/">Articles</a><a href="/bugs/">Bug library</a><a href="/about.html">About</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></nav>
+  <nav aria-label="Site"><a href="/">Play</a><a href="/articles/">Articles</a><a href="/bugs/">Bug library</a><a href="/about.html">About</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a><a href="https://www.instagram.com/quizzifytech/" target="_blank" rel="noopener me">Instagram</a></nav>
   <p>© 2026 QuizzifyTech. Free daily tech quizzes for testers and developers.</p>
 </footer>`;
 // Same @id as the Organization on the homepage, so Google joins them into one entity.
-const ORG = { '@type': 'Organization', '@id': SITE + '#organization', name: 'QuizzifyTech', url: SITE, logo: { '@type': 'ImageObject', url: SITE + 'logo-512.png', width: 512, height: 512 } };
+const ORG = { '@type': 'Organization', '@id': SITE + '#organization', name: 'QuizzifyTech', url: SITE, logo: { '@type': 'ImageObject', url: SITE + 'logo-512.png', width: 512, height: 512 }, sameAs: ['https://www.instagram.com/quizzifytech/'] };
 
 function page({ path, title, desc, type = 'website', ld = [], wide, body, extraHead = '' }) {
   return `<!doctype html>
